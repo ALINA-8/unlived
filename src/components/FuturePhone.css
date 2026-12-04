@@ -1,0 +1,1698 @@
+/* =========================================
+   UNLIVED 4.0 — PERSONAL DEVICE
+========================================= */
+
+.fp-layout {
+  --phone-paper: #f0e9df;
+  --phone-ink: #292321;
+  --phone-muted: #81736a;
+  --phone-accent: #80505a;
+  --phone-line: #d4c7b9;
+
+  display: grid;
+  grid-template-columns: minmax(0, 380px) minmax(0, 1fr);
+  gap: clamp(30px, 6vw, 85px);
+  align-items: start;
+  padding: 25px 0 45px;
+}
+
+/* =========================================
+   PHONE BODY
+========================================= */
+
+.fp-device {
+  position: sticky;
+  top: 25px;
+  align-self: start;
+
+  width: 100%;
+  max-width: 380px;
+  margin: 0 auto;
+  padding: 9px;
+
+  background:
+    linear-gradient(
+      145deg,
+      #49423e,
+      #171615 25%,
+      #171615 75%,
+      #49423e
+    );
+
+  border: 2px solid #8b7e74;
+  border-radius: 46px;
+
+  box-shadow:
+    0 35px 65px #30272235,
+    0 10px 20px #30272225,
+    inset 0 0 0 2px #ffffff0c;
+}
+
+.fp-device::before {
+  content: "";
+  position: absolute;
+  left: -5px;
+  top: 115px;
+  width: 3px;
+  height: 45px;
+  background: #514843;
+  border-radius: 3px 0 0 3px;
+}
+
+.fp-device::after {
+  content: "";
+  position: absolute;
+  right: -5px;
+  top: 145px;
+  width: 3px;
+  height: 65px;
+  background: #514843;
+  border-radius: 0 3px 3px 0;
+}
+
+.fp-screen {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  height: 690px;
+  min-width: 0;
+
+  overflow: hidden;
+  border-radius: 35px;
+
+  background: var(--phone-paper);
+  color: var(--phone-ink);
+
+  font-family:
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+}
+
+.fp-layout button {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.fp-layout button:focus-visible {
+  outline: 2px solid #a45d69;
+  outline-offset: 2px;
+}
+
+.fp-home {
+  color: #fff5e9;
+  background-color: #302927;
+  background-size: cover;
+  background-position: center;
+  background-blend-mode: normal;
+}
+
+/* =========================================
+   STATUS BAR
+========================================= */
+
+.fp-status {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  flex-shrink: 0;
+
+  padding: 16px 22px 8px;
+
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.fp-status svg {
+  display: block;
+}
+
+.fp-island {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+
+  width: 88px;
+  height: 22px;
+
+  transform: translateX(-50%);
+
+  background: #121110;
+  border-radius: 20px;
+
+  z-index: 5;
+  pointer-events: none;
+}
+
+.fp-island::after {
+  content: "";
+  position: absolute;
+  top: 7px;
+  right: 10px;
+
+  width: 7px;
+  height: 7px;
+
+  border-radius: 50%;
+  background: #222a30;
+  box-shadow: inset 0 0 2px #556477;
+}
+
+/* =========================================
+   HOME CLOCK
+========================================= */
+
+.fp-clock {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+
+  padding: 30px 12px 24px;
+  text-align: center;
+}
+
+.fp-home .fp-clock {
+  padding: 30px 12px 24px;
+}
+
+.fp-clock small {
+  font-size: 12px;
+  font-weight: 400;
+  color: #ffffffd4;
+}
+
+.fp-clock strong,
+.fp-home .fp-clock strong {
+  font-size: 74px;
+  font-weight: 200;
+  line-height: 1;
+  letter-spacing: -5px;
+  text-shadow: 0 3px 20px #0003;
+}
+
+.fp-clock > span {
+  font-size: 11px;
+  color: #ffffffc4;
+  letter-spacing: .5px;
+}
+
+/* =========================================
+   APPLICATION GRID
+========================================= */
+
+.fp-apps,
+.fp-home .fp-apps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  gap: 20px 12px;
+  padding: 8px 24px 18px;
+}
+
+.fp-apps button,
+.fp-dock button,
+.fp-home .fp-apps button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 7px;
+
+  min-width: 0;
+  padding: 0;
+
+  background: transparent;
+  border: none;
+  color: inherit;
+
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 1.4;
+
+  transition: transform .2s ease;
+}
+
+.fp-apps button:hover,
+.fp-dock button:hover {
+  transform: translateY(-3px);
+}
+
+.fp-apps button:active,
+.fp-dock button:active {
+  transform: scale(.94);
+}
+
+/* =========================================
+   APP ICONS
+========================================= */
+
+.fp-icon,
+.fp-home .fp-icon {
+  display: grid;
+  place-items: center;
+
+  width: 54px;
+  height: 54px;
+
+  border: 1px solid #ffffff24;
+  border-radius: 16px;
+
+  color: #fff8ef;
+
+  box-shadow:
+    0 5px 12px #0003,
+    inset 0 1px 0 #ffffff20;
+
+  background:
+    linear-gradient(
+      145deg,
+      #a77880,
+      #67434b
+    );
+}
+
+.fp-icon svg {
+  width: 26px;
+  height: 26px;
+}
+
+.fp-icon.fp-gallery {
+  background:
+    linear-gradient(
+      145deg,
+      #c4a88c,
+      #806650
+    );
+}
+
+.fp-icon.fp-messages {
+  background:
+    linear-gradient(
+      145deg,
+      #809783,
+      #435e50
+    );
+}
+
+.fp-icon.fp-notes {
+  background:
+    linear-gradient(
+      145deg,
+      #c1a46e,
+      #917647
+    );
+}
+
+.fp-icon.fp-calendar {
+  background:
+    linear-gradient(
+      145deg,
+      #bc7b84,
+      #82434f
+    );
+}
+
+.fp-icon.fp-places {
+  background:
+    linear-gradient(
+      145deg,
+      #8b9da3,
+      #4c6570
+    );
+}
+
+.fp-icon.fp-timeline {
+  background:
+    linear-gradient(
+      145deg,
+      #a094b0,
+      #61556f
+    );
+}
+
+.fp-icon.fp-day {
+  background:
+    linear-gradient(
+      145deg,
+      #cba47d,
+      #946c4b
+    );
+}
+
+.fp-icon.fp-wallet {
+  background:
+    linear-gradient(
+      145deg,
+      #929c87,
+      #505f4c
+    );
+}
+
+.fp-icon.fp-weather {
+  background:
+    linear-gradient(
+      145deg,
+      #9caeb9,
+      #61798b
+    );
+}
+
+.fp-icon.fp-continue {
+  background:
+    linear-gradient(
+      145deg,
+      #b18c98,
+      #73505d
+    );
+}
+
+/* =========================================
+   NOTIFICATIONS
+========================================= */
+
+.fp-notification,
+.fp-home .fp-notification {
+  display: grid;
+  gap: 5px;
+
+  flex-shrink: 0;
+
+  margin: 10px 17px;
+  padding: 12px 14px;
+
+  background: #262222b8;
+  border: 1px solid #ffffff20;
+  border-radius: 16px;
+
+  color: #fff5e8;
+  text-align: left;
+
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+
+  transition: background .2s;
+}
+
+.fp-notification:hover {
+  background: #3b3030db;
+}
+
+.fp-notification small {
+  font-size: 8px;
+  letter-spacing: 1.4px;
+  color: #ffffffa6;
+}
+
+.fp-notification strong {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.fp-notification > span {
+  display: -webkit-box;
+
+  overflow: hidden;
+
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+
+  font-size: 11px;
+  line-height: 1.5;
+  color: #ffffffd6;
+}
+
+/* =========================================
+   PACKAGE NOTIFICATION
+========================================= */
+
+.fp-package-notification,
+.fp-home .fp-package-notification {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+
+  flex-shrink: 0;
+
+  margin: 0 17px 10px;
+  padding: 11px;
+
+  background: #50353bd9;
+  border: 1px solid #c49ca733;
+  border-radius: 16px;
+
+  color: #fff5e8;
+  text-align: left;
+
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+
+  transition: background .2s;
+}
+
+.fp-package-notification:hover {
+  background: #68434be8;
+}
+
+.fp-package-notification > span {
+  display: grid;
+  place-items: center;
+
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+
+  background: #a16d78;
+  border-radius: 11px;
+
+  font-size: 22px;
+}
+
+.fp-package-notification > div {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.fp-package-notification small {
+  color: #e4c5cd;
+  font-size: 7px;
+  letter-spacing: 1px;
+}
+
+.fp-package-notification strong {
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.fp-package-notification div > span {
+  color: #ffffffb3;
+  font-size: 10px;
+}
+
+/* =========================================
+   DOCK
+========================================= */
+
+.fp-dock,
+.fp-home .fp-dock {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+
+  margin: auto 14px 8px;
+  padding: 13px 8px 10px;
+
+  background: #ffffff20;
+  border: 1px solid #ffffff24;
+  border-radius: 25px;
+
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+}
+
+.fp-dock .fp-icon {
+  width: 50px;
+  height: 50px;
+}
+
+.fp-homebar {
+  display: block;
+
+  flex-shrink: 0;
+
+  width: 110px;
+  height: 5px;
+
+  padding: 0;
+  margin: 8px auto 10px;
+
+  background: currentColor;
+  border: none;
+  border-radius: 10px;
+
+  opacity: .7;
+}
+
+/* =========================================
+   APPLICATION HEADER
+========================================= */
+
+.fp-appbar {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+
+  flex-shrink: 0;
+
+  padding: 17px 15px 14px;
+
+  background: #f0e9df;
+  border-bottom: 1px solid var(--phone-line);
+}
+
+.fp-appbar button {
+  flex-shrink: 0;
+
+  padding: 0;
+
+  background: none;
+  border: none;
+
+  color: var(--phone-accent);
+  font-size: 12px;
+}
+
+.fp-appbar strong {
+  min-width: 0;
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* =========================================
+   APPLICATION CONTENT
+========================================= */
+
+.fp-content {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+  overflow-wrap: anywhere;
+
+  padding: 17px 14px;
+
+  scrollbar-width: thin;
+  scrollbar-color: #b4a394 transparent;
+
+  animation: fpReveal .22s ease-out;
+}
+
+.fp-content::-webkit-scrollbar {
+  width: 3px;
+}
+
+.fp-content::-webkit-scrollbar-thumb {
+  background: #b4a394;
+  border-radius: 10px;
+}
+
+.fp-content img {
+  max-width: 100%;
+
+  filter:
+    saturate(.83)
+    contrast(.98)
+    sepia(.05);
+}
+
+@keyframes fpReveal {
+  from {
+    opacity: .35;
+    transform: translateY(5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fp-section-title {
+  margin: 5px 0 8px;
+
+  color: var(--phone-ink);
+  font-size: 27px;
+  font-weight: 650;
+  line-height: 1.15;
+  letter-spacing: -.8px;
+}
+
+.fp-muted {
+  margin: 5px 0 16px;
+
+  color: var(--phone-muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+/* =========================================
+   PHOTOS
+========================================= */
+
+.fp-photo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  gap: 4px;
+  margin-top: 20px;
+}
+
+.fp-photo-grid button {
+  min-width: 0;
+  padding: 0;
+
+  overflow: hidden;
+
+  background: #d9cdbf;
+  border: none;
+  border-radius: 3px;
+}
+
+.fp-photo-grid img {
+  display: block;
+
+  width: 100%;
+  aspect-ratio: 1;
+
+  object-fit: cover;
+
+  transition: transform .3s;
+}
+
+.fp-photo-grid button:hover img {
+  transform: scale(1.07);
+}
+
+.fp-photo-detail img {
+  display: block;
+
+  width: 100%;
+  max-height: 390px;
+
+  margin-bottom: 18px;
+
+  background: #292321;
+  border-radius: 5px;
+
+  object-fit: contain;
+}
+
+.fp-photo-detail small {
+  display: block;
+
+  color: var(--phone-accent);
+  font-size: 10px;
+  letter-spacing: .5px;
+}
+
+.fp-photo-detail h3 {
+  margin: 12px 0;
+
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.fp-photo-detail p {
+  color: #675c54;
+
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+.fp-photo-detail a {
+  display: inline-block;
+
+  margin-top: 15px;
+
+  color: var(--phone-accent);
+  font-size: 9px;
+  text-decoration: underline;
+}
+
+/* =========================================
+   MESSAGES
+========================================= */
+
+.fp-thread {
+  display: grid;
+  grid-template-columns: 43px minmax(0, 1fr) 10px;
+
+  align-items: center;
+  gap: 11px;
+
+  width: 100%;
+  padding: 16px 0;
+
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--phone-line);
+
+  color: var(--phone-ink);
+  text-align: left;
+}
+
+.fp-thread > span:nth-child(2) {
+  display: grid;
+  gap: 5px;
+
+  min-width: 0;
+}
+
+.fp-thread strong {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.fp-thread small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  color: var(--phone-muted);
+  font-size: 11px;
+}
+
+.fp-thread > span:last-child {
+  color: #9d8b7e;
+  font-size: 18px;
+}
+
+.fp-avatar {
+  display: grid;
+  place-items: center;
+
+  width: 43px;
+  height: 43px;
+
+  flex-shrink: 0;
+
+  background:
+    linear-gradient(
+      145deg,
+      #b28a91,
+      #795057
+    );
+
+  border-radius: 50%;
+
+  color: #fff5eb;
+  font-size: 17px;
+  font-weight: 400;
+}
+
+.fp-thread:nth-of-type(3n + 1) .fp-avatar {
+  background:
+    linear-gradient(
+      145deg,
+      #9ba997,
+      #5d7363
+    );
+}
+
+.fp-thread:nth-of-type(3n + 2) .fp-avatar {
+  background:
+    linear-gradient(
+      145deg,
+      #b9a58c,
+      #8b7359
+    );
+}
+
+/* =========================================
+   CONVERSATION
+========================================= */
+
+.fp-chat {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.fp-chat-person {
+  display: grid;
+  justify-items: center;
+  gap: 7px;
+
+  margin: 3px 0 18px;
+  padding-bottom: 18px;
+
+  border-bottom: 1px solid var(--phone-line);
+}
+
+.fp-chat-person .fp-avatar {
+  width: 52px;
+  height: 52px;
+  font-size: 21px;
+}
+
+.fp-chat-person strong {
+  font-size: 14px;
+}
+
+.fp-chat-person small {
+  color: var(--phone-muted);
+  font-size: 10px;
+}
+
+.fp-bubble {
+  max-width: 84%;
+
+  padding: 11px 13px;
+
+  border-radius: 17px;
+
+  font-size: 13px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+}
+
+.fp-bubble.mine {
+  align-self: flex-end;
+
+  background: #5e7767;
+  color: #fff;
+
+  border-bottom-right-radius: 4px;
+}
+
+.fp-bubble.theirs {
+  align-self: flex-start;
+
+  background: #e0d5c8;
+  color: #302927;
+
+  border-bottom-left-radius: 4px;
+}
+
+.fp-chat > .fp-muted {
+  align-self: center;
+  margin-top: 15px;
+  font-size: 9px;
+}
+
+/* =========================================
+   NOTES
+========================================= */
+
+.fp-notes-list {
+  display: grid;
+  gap: 9px;
+
+  margin-top: 20px;
+}
+
+.fp-note-preview {
+  display: grid;
+  gap: 7px;
+
+  width: 100%;
+  padding: 16px 14px;
+
+  background: #e8ddcd;
+  border: 1px solid #d9cbb9;
+  border-radius: 9px;
+
+  color: var(--phone-ink);
+  text-align: left;
+
+  transition: background .2s;
+}
+
+.fp-note-preview:hover {
+  background: #dfd1bf;
+}
+
+.fp-note-preview strong {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.fp-note-preview small {
+  color: #8c7b6d;
+  font-size: 10px;
+}
+
+.fp-note-preview p {
+  display: -webkit-box;
+  overflow: hidden;
+
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+
+  margin: 0;
+
+  color: #766b64;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.fp-note-detail {
+  padding: 15px 5px;
+}
+
+.fp-note-detail > small {
+  color: #9b826e;
+  font-size: 10px;
+  letter-spacing: .5px;
+}
+
+.fp-note-detail h2 {
+  margin: 20px 0 25px;
+
+  font-size: 25px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.fp-note-detail p {
+  margin-bottom: 35px;
+
+  color: #554a43;
+
+  font-size: 14px;
+  line-height: 1.95;
+  white-space: pre-wrap;
+}
+
+/* =========================================
+   CALENDAR
+========================================= */
+
+.fp-calendar {
+  width: 100%;
+  min-width: 0;
+}
+
+.fp-month {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  margin: 5px 0 20px;
+}
+
+.fp-month strong {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.fp-month button {
+  padding: 0 8px;
+
+  background: none;
+  border: none;
+
+  color: var(--phone-accent);
+  font-size: 27px;
+}
+
+.fp-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.fp-days > small {
+  padding-bottom: 10px;
+
+  color: #9c8a7c;
+  font-size: 10px;
+  text-align: center;
+}
+
+.fp-day {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 5px;
+
+  min-height: 40px;
+  min-width: 0;
+
+  padding: 5px 0;
+
+  background: transparent;
+  border: none;
+  border-radius: 10px;
+
+  color: var(--phone-ink);
+  font-size: 12px;
+}
+
+.fp-day:hover {
+  background: #e1d4c6;
+}
+
+.fp-day.chosen {
+  background: #80505a;
+  color: #fff5e9;
+}
+
+.fp-dots {
+  display: flex;
+  justify-content: center;
+  gap: 3px;
+
+  height: 5px;
+}
+
+.fp-dots i {
+  width: 4px;
+  height: 4px;
+
+  background: #a4616a;
+  border-radius: 50%;
+}
+
+.fp-dots i.work {
+  background: #617c8a;
+}
+
+.fp-dots i.social {
+  background: #66806a;
+}
+
+.fp-dots i.personal {
+  background: #b19a6a;
+}
+
+.fp-day.chosen i {
+  background: #fff;
+}
+
+.fp-agenda {
+  display: grid;
+  gap: 8px;
+
+  margin-top: 25px;
+}
+
+.fp-agenda-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding-bottom: 8px;
+}
+
+.fp-agenda-head strong {
+  font-size: 13px;
+}
+
+.fp-agenda-head button {
+  background: none;
+  border: none;
+
+  color: var(--phone-accent);
+  font-size: 11px;
+}
+
+.fp-agenda-event {
+  display: grid;
+  gap: 5px;
+
+  padding: 12px;
+
+  background: #e5d9cb;
+  border: none;
+  border-left: 3px solid #a4616a;
+  border-radius: 0 7px 7px 0;
+
+  color: var(--phone-ink);
+  text-align: left;
+}
+
+.fp-agenda-event small {
+  color: #89796c;
+  font-size: 10px;
+}
+
+.fp-agenda-event strong {
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.fp-agenda > p {
+  color: #89796c;
+  font-size: 12px;
+}
+
+/* =========================================
+   CALENDAR EVENT DETAILS
+========================================= */
+
+.fp-event-detail {
+  padding: 20px 8px;
+}
+
+.fp-event-detail > small {
+  color: var(--phone-accent);
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.fp-event-number {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+
+  margin: 30px 0;
+
+  color: var(--phone-accent);
+}
+
+.fp-event-number strong {
+  font-size: 76px;
+  font-weight: 200;
+  line-height: 1;
+}
+
+.fp-event-number span {
+  font-size: 21px;
+}
+
+.fp-event-detail h2 {
+  font-size: 25px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.fp-event-detail p {
+  color: var(--phone-muted);
+  font-size: 14px;
+}
+
+/* =========================================
+   SAVED PLACES
+========================================= */
+
+.fp-places-list {
+  display: grid;
+  gap: 15px;
+
+  margin-top: 20px;
+}
+
+.fp-place-card {
+  display: grid;
+  gap: 8px;
+
+  width: 100%;
+  padding: 0 0 13px;
+
+  overflow: hidden;
+
+  background: #e9dfd2;
+  border: 1px solid #d2c3b4;
+  border-radius: 10px;
+
+  color: var(--phone-ink);
+  text-align: left;
+}
+
+.fp-place-card img {
+  display: block;
+
+  width: 100%;
+  height: 140px;
+
+  object-fit: cover;
+}
+
+.fp-place-card strong {
+  padding: 0 12px;
+
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.fp-place-card small {
+  padding: 0 12px;
+
+  color: var(--phone-accent);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+/* =========================================
+   MY DAY
+========================================= */
+
+.fp-day-story {
+  position: relative;
+
+  min-height: 460px;
+
+  overflow: hidden;
+
+  background: #302927;
+  border-radius: 12px;
+
+  color: #fff5e9;
+}
+
+.fp-day-story img {
+  display: block;
+
+  width: 100%;
+  height: 330px;
+
+  object-fit: cover;
+}
+
+.fp-day-story > div {
+  padding: 18px;
+}
+
+.fp-day-story h2 {
+  font-family: Georgia, serif;
+  font-size: 26px;
+  font-weight: 400;
+}
+
+.fp-day-story p {
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.fp-day-story small {
+  display: block;
+
+  color: #e0c8b6;
+  font-size: 10px;
+}
+
+.fp-day-story button {
+  margin: 8px;
+  padding: 10px 15px;
+
+  background: #80505a;
+  border: none;
+  border-radius: 5px;
+
+  color: #fff;
+}
+
+/* =========================================
+   TIMELINE / LEGACY CONTENT
+========================================= */
+
+.fp-content .archive-notes,
+.fp-content .archive-places,
+.fp-content .archive-gallery {
+  grid-template-columns: 1fr;
+}
+
+.fp-content .note-item {
+  padding: 14px;
+  border-radius: 9px;
+}
+
+.fp-content .note-item p {
+  display: -webkit-box;
+
+  overflow: hidden;
+
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+
+.fp-content .archive-empty {
+  padding: 30px 12px;
+}
+
+/* =========================================
+   CORRESPONDENCE
+========================================= */
+
+.fp-story {
+  width: 100%;
+  min-width: 0;
+
+  padding-top: 35px;
+}
+
+.fp-story > small {
+  color: #98616a;
+
+  font-size: 9px;
+  line-height: 1.6;
+  letter-spacing: 2px;
+}
+
+.fp-story h3 {
+  margin: 22px 0;
+
+  color: #302927;
+
+  font-family:
+    "Cormorant Garamond",
+    Georgia,
+    serif;
+
+  font-size: clamp(40px, 5vw, 68px);
+  font-weight: 400;
+  line-height: .98;
+  letter-spacing: -1.5px;
+}
+
+.fp-story h3 em {
+  color: #98616a;
+  font-weight: 400;
+}
+
+.fp-story > p {
+  max-width: 380px;
+
+  margin-bottom: 30px;
+
+  color: #766b64;
+
+  font-size: 13px;
+  line-height: 1.85;
+}
+
+.fp-story .pkg-section,
+.fp-story .pkg-empty {
+  margin: 30px 0;
+}
+
+.fp-story .pkg-letter-body {
+  white-space: pre-wrap;
+}
+
+.fp-envelope {
+  margin: 30px 0;
+  padding: 24px;
+
+  background: #dcd1c4;
+  border: 1px solid #bdb1a4;
+}
+
+.fp-envelope > span {
+  display: block;
+
+  color: #93515a;
+  font-size: 38px;
+}
+
+.fp-envelope h4 {
+  margin: 12px 0;
+
+  font: 400 27px Georgia, serif;
+}
+
+.fp-envelope small {
+  color: #93515a;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+}
+
+/* =========================================
+   RECEIPT VIEWER
+========================================= */
+
+.fp-receipt-overlay {
+  position: fixed;
+  inset: 0;
+
+  z-index: 1000;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 25px;
+
+  background: #171615c9;
+
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.fp-receipt-paper {
+  position: relative;
+
+  width: min(100%, 340px);
+  max-height: 85vh;
+
+  overflow-y: auto;
+
+  padding: 40px 24px 30px;
+
+  background: #f7f1e5;
+  color: #302927;
+
+  box-shadow: 0 20px 50px #0005;
+
+  font-family: monospace;
+
+  animation: fpReveal .3s ease;
+}
+
+.fp-receipt-paper > button {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+
+  background: transparent;
+  border: none;
+
+  color: #80505a;
+  font-size: 24px;
+}
+
+.fp-receipt-paper h4 {
+  margin: 10px 0 18px;
+  padding-bottom: 18px;
+
+  border-bottom: 1px dashed #b7a894;
+
+  font-size: 16px;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.fp-receipt-paper small {
+  display: block;
+
+  color: #8a796a;
+  font-size: 11px;
+  text-align: center;
+}
+
+.fp-receipt-paper pre {
+  margin: 20px 0;
+  padding-bottom: 20px;
+
+  border-bottom: 1px dashed #b7a894;
+
+  font-family: monospace;
+  font-size: 12px;
+  line-height: 1.8;
+
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.fp-receipt-bars {
+  width: 80%;
+  height: 35px;
+
+  margin: 20px auto 0;
+
+  background:
+    repeating-linear-gradient(
+      90deg,
+      #302927 0,
+      #302927 2px,
+      transparent 2px,
+      transparent 4px,
+      #302927 4px,
+      #302927 5px,
+      transparent 5px,
+      transparent 8px
+    );
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1100px) {
+  .fp-layout {
+    grid-template-columns:
+      minmax(0, 340px)
+      minmax(0, 1fr);
+
+    gap: 35px;
+  }
+
+  .fp-story h3 {
+    font-size: 47px;
+  }
+}
+
+@media (max-width: 900px) {
+  .fp-layout {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .fp-device {
+    position: relative;
+    top: auto;
+
+    max-width: 380px;
+  }
+
+  .fp-story {
+    max-width: 560px;
+
+    margin: 0 auto;
+    padding-top: 0;
+  }
+
+  .fp-story h3 {
+    font-size: 55px;
+  }
+}
+
+@media (max-width: 480px) {
+  .fp-layout {
+    gap: 30px;
+    padding: 10px 0 25px;
+  }
+
+  .fp-device {
+    padding: 6px;
+    border-radius: 37px;
+  }
+
+  .fp-screen {
+    height: 650px;
+    border-radius: 29px;
+  }
+
+  .fp-status {
+    padding: 15px 17px 8px;
+  }
+
+  .fp-island {
+    width: 76px;
+    height: 19px;
+  }
+
+  .fp-clock,
+  .fp-home .fp-clock {
+    padding: 22px 8px 18px;
+  }
+
+  .fp-clock strong,
+  .fp-home .fp-clock strong {
+    font-size: 62px;
+  }
+
+  .fp-apps,
+  .fp-home .fp-apps {
+    gap: 15px 8px;
+    padding: 8px 14px 15px;
+  }
+
+  .fp-icon,
+  .fp-home .fp-icon {
+    width: 47px;
+    height: 47px;
+    border-radius: 14px;
+  }
+
+  .fp-icon svg {
+    width: 23px;
+    height: 23px;
+  }
+
+  .fp-dock .fp-icon {
+    width: 45px;
+    height: 45px;
+  }
+
+  .fp-notification,
+  .fp-home .fp-notification {
+    margin: 7px 12px;
+    padding: 10px;
+  }
+
+  .fp-package-notification,
+  .fp-home .fp-package-notification {
+    margin: 0 12px 7px;
+    padding: 9px;
+  }
+
+  .fp-dock,
+  .fp-home .fp-dock {
+    margin: auto 10px 7px;
+    padding: 10px 5px;
+  }
+
+  .fp-content {
+    padding: 14px 11px;
+  }
+
+  .fp-story h3 {
+    font-size: 43px;
+  }
+}
+
+/* =========================================
+   SMALL DEVICES
+========================================= */
+
+@media (max-width: 360px) {
+  .fp-screen {
+    height: 620px;
+  }
+
+  .fp-clock strong,
+  .fp-home .fp-clock strong {
+    font-size: 54px;
+  }
+
+  .fp-clock,
+  .fp-home .fp-clock {
+    padding-top: 17px;
+  }
+
+  .fp-icon,
+  .fp-home .fp-icon {
+    width: 42px;
+    height: 42px;
+  }
+
+  .fp-apps,
+  .fp-home .fp-apps {
+    gap: 12px 6px;
+  }
+
+  .fp-apps button,
+  .fp-dock button {
+    font-size: 9px;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .fp-layout *,
+  .fp-layout *::before,
+  .fp-layout *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

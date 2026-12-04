@@ -1,0 +1,281 @@
+/* UNLIVED 7.6 — Emotional Fragments */
+
+.ef76-editor {
+  margin-top: 20px;
+  padding-top: 15px;
+  border-top: 1px solid #a69a8845;
+}
+
+.ef76-open {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  padding: 8px 0;
+  color: #80505a;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.ef76-content {
+  padding: 10px 0 0;
+  animation: ef76-enter .25s ease;
+}
+
+@keyframes ef76-enter {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ef76-content > p {
+  color: #776b5e;
+  font-size: 12px;
+  margin: 0 0 12px;
+}
+
+.ef76-options,
+.ef76-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ef76-options button,
+.ef76-tags span {
+  padding: 7px 11px;
+  border: 1px solid #a69a8855;
+  border-radius: 30px;
+  background: #e8dfd1;
+  color: #64564b;
+  font: inherit;
+  font-size: 11px;
+}
+
+.ef76-options button {
+  cursor: pointer;
+  transition: background .2s, color .2s;
+}
+
+.ef76-options button:hover {
+  border-color: #80505a;
+}
+
+.ef76-options button.selected {
+  background: #80505a;
+  border-color: #80505a;
+  color: #fff8ed;
+}
+
+.ef76-tags span {
+  color: #80505a;
+  background: #80505a0d;
+  border-color: #80505a33;
+}
+
+.ef76-custom {
+  display: flex;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.ef76-custom input,
+.ef76-note-label textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #a69a8866;
+  border-radius: 7px;
+  background: #f7f1e8;
+  color: #39302a;
+  font: inherit;
+  font-size: 12px;
+  padding: 10px;
+  outline: none;
+}
+
+.ef76-custom input:focus,
+.ef76-note-label textarea:focus {
+  border-color: #80505a;
+}
+
+.ef76-custom button,
+.ef76-footer button {
+  border: 1px solid #80505a66;
+  border-radius: 7px;
+  background: transparent;
+  color: #80505a;
+  padding: 8px 13px;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.ef76-custom button:disabled {
+  opacity: .4;
+  cursor: default;
+}
+
+.ef76-note-label {
+  display: block;
+  margin-top: 17px;
+  color: #776b5e;
+  font-size: 12px;
+}
+
+.ef76-note-label textarea {
+  display: block;
+  min-height: 85px;
+  margin-top: 8px;
+  line-height: 1.6;
+  resize: vertical;
+}
+
+.ef76-personal-note {
+  padding: 10px 0 0;
+  color: #80505a;
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.ef76-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.ef76-footer small {
+  color: #918475;
+  font-size: 10px;
+}
+
+.ef76-footer button {
+  background: #80505a;
+  color: #fff8ed;
+}
+
+.ef76-overview {
+  padding: 25px;
+  margin: 25px 0;
+  border: 1px solid #a69a8855;
+  border-radius: 4px;
+  background: #e9e0d3;
+  color: #39302a;
+}
+
+.ef76-overview-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.ef76-overview-heading small {
+  color: #80505a;
+  letter-spacing: 1.5px;
+  font-size: 9px;
+}
+
+.ef76-overview-heading h3 {
+  font-family: Georgia, serif;
+  font-size: 25px;
+  font-weight: 400;
+  margin: 8px 0;
+}
+
+.ef76-overview-heading > span {
+  color: #918475;
+  font-size: 11px;
+}
+
+.ef76-overview > p {
+  color: #776b5e;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.ef76-distribution {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit, minmax(210px, 1fr)
+  );
+  gap: 8px 25px;
+  margin-top: 20px;
+}
+
+.ef76-distribution button {
+  display: grid;
+  grid-template-columns: 90px 1fr 22px;
+  align-items: center;
+  gap: 10px;
+  padding: 8px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: transparent;
+  color: #64564b;
+  text-align: left;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.ef76-distribution button.selected {
+  border-color: #80505a66;
+  background: #80505a0b;
+}
+
+.ef76-track {
+  height: 5px;
+  background: #d3c7b5;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.ef76-track > span {
+  display: block;
+  height: 100%;
+  background: #80505a;
+  border-radius: inherit;
+}
+
+.ef76-reset {
+  margin-top: 15px;
+  border: 0;
+  background: transparent;
+  color: #80505a;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  .ef76-overview {
+    padding: 16px;
+  }
+
+  .ef76-distribution {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ef76-content {
+    animation: none;
+  }
+}

@@ -1,0 +1,111 @@
+
+/* UNLIVED — RELEASE 9.0 */
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+}
+
+button,
+a,
+input,
+textarea,
+select {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid #a87a84;
+  outline-offset: 4px;
+}
+
+/* Leave space below the archive so the
+   fixed navigation cannot cover its ending. */
+
+body:has(.rd53) {
+  padding-bottom: 120px !important;
+}
+
+.rd53 {
+  bottom: max(14px, env(safe-area-inset-bottom)) !important;
+  width: min(1100px, calc(100% - 32px)) !important;
+}
+
+.rd53-inner,
+.rd53-lives {
+  min-width: 0;
+}
+
+.rd53-lives > * {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 900px) {
+  .rd53 {
+    padding: 6px !important;
+  }
+
+  .rd53-inner {
+    gap: 8px !important;
+  }
+
+  .rd53-label {
+    display: none !important;
+  }
+
+  body:has(.rd53) {
+    padding-bottom: 150px !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .rd53 {
+    width: calc(100% - 20px) !important;
+    bottom: max(8px, env(safe-area-inset-bottom)) !important;
+  }
+
+  .rd53-inner {
+    flex-wrap: wrap;
+  }
+
+  .rd53-lives {
+    width: 100%;
+    flex-basis: 100%;
+  }
+
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+  }
+
+  body:has(.rd53) {
+    padding-bottom: 190px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

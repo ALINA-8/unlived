@@ -1,0 +1,410 @@
+/* UNLIVED 3.4 — PHONE UTILITIES */
+
+.util-wallet {
+  color: #392e28;
+  padding-bottom: 15px;
+}
+
+.util-bank-card {
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+  min-height: 205px;
+  border-radius: 17px;
+  padding: 22px;
+  color: #f6ead9;
+  background:
+    radial-gradient(
+      circle at 90% 10%,
+      #a77e80,
+      transparent 55%
+    ),
+    linear-gradient(
+      135deg,
+      #66444c,
+      #302426
+    );
+  box-shadow: 0 8px 20px #37252230;
+}
+
+.util-bank-top,
+.util-card-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 9px;
+  letter-spacing: 1.8px;
+}
+
+.util-bank-top > span:last-child {
+  font-size: 26px;
+}
+
+.util-chip {
+  width: 32px;
+  height: 25px;
+  border-radius: 5px;
+  background: linear-gradient(
+    135deg,
+    #e2c698,
+    #a49173
+  );
+  border: 1px solid #ffffff40;
+  margin: 16px 0;
+}
+
+.util-bank-card > small {
+  display: block;
+  font-size: 11px;
+  color: #e5d3c4;
+}
+
+.util-balance {
+  display: block;
+  font: 400 32px/1.3 Georgia, serif;
+  margin: 4px 0 19px;
+  overflow-wrap: anywhere;
+}
+
+.util-finances {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 16px 0 24px;
+}
+
+.util-finances > div {
+  background: #e0d6c7;
+  border-radius: 10px;
+  padding: 14px;
+  min-width: 0;
+}
+
+.util-finances small {
+  display: block;
+  color: #8b7768;
+  font-size: 11px;
+  margin-bottom: 7px;
+}
+
+.util-finances strong {
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+.util-positive {
+  color: #52745b !important;
+}
+
+.util-wallet h3 {
+  font-size: 16px;
+  margin: 23px 0 15px;
+}
+
+.util-chart-card {
+  background: #e5dbcd;
+  border-radius: 13px;
+  padding: 20px;
+}
+
+.util-donut {
+  width: 155px;
+  height: 155px;
+  margin: 0 auto 23px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+
+.util-donut-hole {
+  width: 109px;
+  height: 109px;
+  border-radius: 50%;
+  background: #e5dbcd;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.util-donut-hole small {
+  font-size: 10px;
+  color: #857468;
+}
+
+.util-donut-hole strong {
+  font-size: 15px;
+}
+
+.util-category {
+  display: grid;
+  grid-template-columns: 8px 1fr auto;
+  align-items: center;
+  gap: 9px;
+  font-size: 11px;
+  padding: 8px 0;
+}
+
+.util-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.util-transaction {
+  width: 100%;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid #d1c3b2;
+  padding: 13px 0;
+  text-align: left;
+  color: inherit;
+}
+
+.util-transaction-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: #dcd0bf;
+  font-size: 19px;
+}
+
+.util-transaction-name {
+  display: grid;
+  gap: 4px;
+}
+
+.util-transaction strong {
+  font-size: 12px;
+}
+
+.util-transaction-name small {
+  color: #8b7768;
+  font-size: 10px;
+}
+
+.util-transaction-detail {
+  position: relative;
+  background: #e2d6c5;
+  border: 1px solid #c7b7a5;
+  border-radius: 12px;
+  padding: 20px;
+  margin-top: 15px;
+}
+
+.util-transaction-detail > small {
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: #8d5862;
+}
+
+.util-transaction-detail > strong {
+  font: 400 28px Georgia, serif;
+}
+
+.util-transaction-detail p {
+  font-size: 12px;
+}
+
+.util-close {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  background: transparent;
+  border: 0;
+  font-size: 20px;
+  color: #8d5862;
+}
+
+.util-receipt-button {
+  border: 0;
+  border-radius: 5px;
+  background: #895760;
+  color: #fff4e4;
+  padding: 10px 14px;
+  font-size: 11px;
+}
+
+.util-disclaimer {
+  font-size: 9px;
+  color: #8b7768;
+  margin: 20px 0;
+}
+
+/* WEATHER */
+
+.util-weather {
+  min-height: 520px;
+  padding: 14px;
+  border-radius: 15px;
+  color: #fff7eb;
+  background: linear-gradient(
+    165deg,
+    #8c9ba5,
+    #52626c 75%,
+    #3a454e
+  );
+}
+
+.util-weather-sunny {
+  background: linear-gradient(
+    155deg,
+    #b5a587,
+    #7596a4 60%,
+    #536f84
+  );
+}
+
+.util-weather-partly-cloudy {
+  background: linear-gradient(
+    155deg,
+    #aab2ad,
+    #718b98,
+    #465e71
+  );
+}
+
+.util-weather-rain,
+.util-weather-storm {
+  background: linear-gradient(
+    155deg,
+    #7b838e,
+    #485360,
+    #343943
+  );
+}
+
+.util-weather-clear-night {
+  background: linear-gradient(
+    155deg,
+    #4e5069,
+    #292b40,
+    #1e202e
+  );
+}
+
+.util-weather-main {
+  text-align: center;
+  padding: 14px 0 22px;
+}
+
+.util-weather-main > small {
+  font-size: 10px;
+  opacity: .75;
+}
+
+.util-weather-main h2 {
+  font: 400 24px Georgia, serif;
+  margin: 12px 0 8px;
+}
+
+.util-weather-big-icon {
+  display: block;
+  font-size: 60px;
+  line-height: 1.2;
+  text-shadow: 0 4px 25px #ffffff44;
+}
+
+.util-temperature {
+  display: block;
+  font-size: 76px;
+  font-weight: 200;
+  line-height: 1.1;
+  letter-spacing: -5px;
+  margin-bottom: 6px;
+}
+
+.util-weather-main p {
+  font-size: 12px;
+  opacity: .8;
+}
+
+.util-weather-panel {
+  padding: 14px;
+  border: 1px solid #ffffff22;
+  border-radius: 13px;
+  background: #ffffff14;
+  backdrop-filter: blur(12px);
+}
+
+.util-weather-panel > small {
+  display: block;
+  font-size: 9px;
+  letter-spacing: .8px;
+  opacity: .75;
+}
+
+.util-hourly {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  margin-top: 18px;
+}
+
+.util-hourly > div {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.util-hourly span {
+  font-size: 10px;
+}
+
+.util-hourly strong {
+  font-size: 24px;
+}
+
+.util-weather-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.util-weather-grid .util-weather-panel {
+  min-height: 72px;
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+.util-weather-grid strong {
+  display: block;
+  font-weight: 400;
+  font-size: 22px;
+  margin-top: 12px;
+}
+
+.util-weather-grid .util-location {
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.util-weather-disclaimer {
+  text-align: center;
+  opacity: .65;
+  font-size: 9px;
+  line-height: 1.5;
+  margin: 18px 0 4px;
+}
+
+.util-empty {
+  text-align: center;
+  padding: 55px 10px;
+  color: #857468;
+}
+
+.util-empty h3 {
+  font: 400 26px Georgia, serif;
+  color: #392e28;
+}

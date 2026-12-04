@@ -1,0 +1,1345 @@
+/* =========================================
+   UNLIVED 4.0 — FUTURE CORRESPONDENCE
+========================================= */
+
+.pkg-section {
+  --pkg-paper: #e9ddc8;
+  --pkg-ink: #40352e;
+  --pkg-wine: #80505a;
+  --pkg-muted: #958171;
+
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+.pkg-section *,
+.pkg-section *::before,
+.pkg-section *::after {
+  box-sizing: border-box;
+}
+
+.pkg-section button {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.pkg-section button:focus-visible {
+  outline: 2px solid #98515a;
+  outline-offset: 4px;
+}
+
+/* =========================================
+   CLOSED ENVELOPE
+========================================= */
+
+.pkg-envelope {
+  display: block;
+
+  width: 100%;
+  padding: 0;
+
+  background: transparent;
+  border: none;
+
+  color: var(--pkg-ink);
+  text-align: left;
+}
+
+.pkg-envelope-paper {
+  position: relative;
+
+  width: 100%;
+  min-height: 255px;
+  aspect-ratio: 1.65;
+
+  overflow: hidden;
+
+  background:
+    repeating-linear-gradient(
+      35deg,
+      transparent 0,
+      transparent 3px,
+      #745b3d07 4px
+    ),
+    radial-gradient(
+      ellipse at 30% 20%,
+      #f3e8d5,
+      #dfcfb5 80%
+    );
+
+  border: 1px solid #bfa98d;
+  border-radius: 3px;
+
+  box-shadow:
+    0 20px 35px #47362426,
+    0 5px 10px #47362415,
+    inset 0 0 30px #94744c18;
+
+  transition:
+    transform .45s ease,
+    box-shadow .45s ease;
+}
+
+.pkg-envelope:hover .pkg-envelope-paper {
+  transform: translateY(-7px) rotate(-1deg);
+
+  box-shadow:
+    0 30px 45px #47362430,
+    0 8px 15px #47362420;
+}
+
+/* =========================================
+   PAPER FOLDS
+========================================= */
+
+.pkg-envelope-paper::before {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  background: #cbb697;
+
+  clip-path: polygon(
+    0 0,
+    51% 60%,
+    0 100%
+  );
+
+  opacity: .5;
+}
+
+.pkg-envelope-paper::after {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  background: #bca585;
+
+  clip-path: polygon(
+    100% 0,
+    49% 60%,
+    100% 100%
+  );
+
+  opacity: .25;
+}
+
+.pkg-envelope-fold {
+  position: absolute;
+  inset: 0;
+
+  z-index: 1;
+
+  background:
+    linear-gradient(
+      180deg,
+      #f2e7d4,
+      #d9c5a7
+    );
+
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    50% 65%
+  );
+
+  filter: drop-shadow(0 3px 4px #745b3d30);
+}
+
+/* =========================================
+   HANDWRITTEN ADDRESS
+========================================= */
+
+.pkg-address {
+  position: absolute;
+  bottom: 22px;
+  left: 24px;
+
+  z-index: 3;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+
+  max-width: 65%;
+
+  color: #675345;
+}
+
+.pkg-address small {
+  margin-top: 7px;
+
+  color: #927e68;
+
+  font-family: monospace;
+  font-size: 8px;
+  letter-spacing: 1.5px;
+}
+
+.pkg-address strong {
+  font-family: Georgia, serif;
+  font-size: 21px;
+  font-weight: 400;
+  font-style: italic;
+}
+
+.pkg-address > span {
+  font-family: Georgia, serif;
+  font-size: 12px;
+  font-style: italic;
+  line-height: 1.4;
+}
+
+/* =========================================
+   WAX SEAL
+========================================= */
+
+.pkg-seal {
+  position: absolute;
+  top: 53%;
+  left: 50%;
+
+  z-index: 4;
+
+  display: grid;
+  place-items: center;
+
+  width: 65px;
+  height: 65px;
+
+  transform: translate(-50%, -50%) rotate(-8deg);
+
+  border-radius:
+    46% 54% 48% 52% /
+    53% 45% 55% 47%;
+
+  background:
+    radial-gradient(
+      circle at 35% 25%,
+      #ad626a,
+      #82404b 50%,
+      #632a35 90%
+    );
+
+  border: 2px solid #98515a;
+
+  box-shadow:
+    0 5px 8px #4c242b45,
+    inset 2px 3px 4px #ffffff20,
+    inset -3px -3px 5px #38121d55;
+
+  color: #d5a0a5;
+
+  font-family: Georgia, serif;
+  font-size: 30px;
+  font-weight: 400;
+
+  text-shadow:
+    1px 1px 1px #3d1720,
+    -1px -1px 1px #ffffff20;
+
+  transition:
+    transform .4s ease,
+    filter .4s ease;
+}
+
+.pkg-seal::before {
+  content: "";
+
+  position: absolute;
+  inset: 7px;
+
+  border: 1px solid #d19a9d65;
+  border-radius: 50%;
+
+  box-shadow:
+    inset 0 0 3px #3d172050;
+}
+
+.pkg-seal::after {
+  content: "";
+
+  position: absolute;
+  inset: 11px;
+
+  border: 1px solid #54242e80;
+  border-radius: 50%;
+}
+
+.pkg-envelope:hover .pkg-seal {
+  transform:
+    translate(-50%, -50%)
+    rotate(0)
+    scale(1.06);
+
+  filter: brightness(1.1);
+}
+
+.pkg-envelope:active .pkg-seal {
+  transform:
+    translate(-50%, -50%)
+    rotate(12deg)
+    scale(.9);
+}
+
+/* =========================================
+   POSTMARK
+========================================= */
+
+.pkg-postmark {
+  position: absolute;
+  top: 17px;
+  right: 18px;
+
+  z-index: 3;
+
+  display: grid;
+  place-content: center;
+
+  width: 61px;
+  height: 61px;
+
+  transform: rotate(13deg);
+
+  border: 2px solid #89576170;
+  border-radius: 50%;
+
+  color: #895761a0;
+
+  font-family: monospace;
+  font-size: 8px;
+  line-height: 1.5;
+  letter-spacing: 1px;
+  text-align: center;
+}
+
+/* =========================================
+   OPEN PACKAGE BUTTON
+========================================= */
+
+.pkg-open-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  padding: 16px;
+
+  margin-top: 20px;
+
+  background: transparent;
+  border: 1px solid #ac8d89;
+  border-radius: 2px;
+
+  color: #80505a;
+
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+
+  transition:
+    background .3s,
+    color .3s;
+}
+
+.pkg-envelope:hover .pkg-open-button {
+  background: #80505a;
+  color: #f6e9dc;
+}
+
+/* =========================================
+   PACKAGE OPENING ANIMATION
+========================================= */
+
+.pkg-reveal {
+  animation: pkgReveal .65s ease-out both;
+}
+
+@keyframes pkgReveal {
+  from {
+    opacity: 0;
+    transform:
+      translateY(20px)
+      scale(.97);
+  }
+
+  to {
+    opacity: 1;
+    transform:
+      translateY(0)
+      scale(1);
+  }
+}
+
+@keyframes pkgUnfold {
+  from {
+    opacity: 0;
+    transform:
+      translateY(-8px)
+      rotateX(-12deg);
+  }
+
+  to {
+    opacity: 1;
+    transform:
+      translateY(0)
+      rotateX(0);
+  }
+}
+
+@keyframes pkgObjectAppear {
+  from {
+    opacity: 0;
+    transform:
+      translateY(15px)
+      scale(.96);
+  }
+
+  to {
+    opacity: 1;
+    transform:
+      translateY(0)
+      scale(1);
+  }
+}
+
+/* =========================================
+   OPENED PACKAGE HEADER
+========================================= */
+
+.pkg-open-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.pkg-open-heading h4 {
+  margin: 0;
+
+  color: #4d3d34;
+
+  font-family: Georgia, serif;
+  font-size: clamp(23px, 3vw, 32px);
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.pkg-link {
+  flex-shrink: 0;
+
+  padding: 5px 0;
+
+  background: transparent;
+  border: none;
+
+  color: #98515a;
+
+  font-size: 10px;
+  letter-spacing: .8px;
+  text-transform: uppercase;
+}
+
+/* =========================================
+   MEMORY BOX
+========================================= */
+
+.pkg-memory-box {
+  position: relative;
+
+  padding: 23px;
+
+  background:
+    repeating-linear-gradient(
+      45deg,
+      transparent 0,
+      transparent 3px,
+      #58442c08 4px
+    ),
+    radial-gradient(
+      ellipse at center,
+      #d4c4ad,
+      #c0ab8f
+    );
+
+  border: 1px solid #b7a184;
+  border-radius: 4px;
+
+  box-shadow:
+    inset 0 0 35px #59412d30,
+    0 10px 25px #392a2018;
+}
+
+/* =========================================
+   LETTER PREVIEW
+========================================= */
+
+.pkg-letter-preview {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  width: 100%;
+  padding: 19px 15px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #f3e8d5,
+      #e8d9bf
+    );
+
+  border: 1px solid #bda98d;
+  border-radius: 2px;
+
+  color: #554338;
+  text-align: left;
+
+  box-shadow:
+    2px 5px 10px #4b36291a;
+
+  transition:
+    transform .3s,
+    box-shadow .3s;
+}
+
+.pkg-letter-preview:hover {
+  transform: translateY(-3px);
+
+  box-shadow:
+    2px 8px 15px #4b362925;
+}
+
+.pkg-letter-symbol {
+  display: grid;
+  place-items: center;
+
+  width: 43px;
+  height: 43px;
+
+  flex-shrink: 0;
+
+  background: #80505a;
+  border-radius: 50%;
+
+  color: #f1ded3;
+  font-size: 23px;
+}
+
+.pkg-letter-preview > div {
+  display: grid;
+  gap: 6px;
+
+  flex: 1;
+  min-width: 0;
+}
+
+.pkg-letter-preview strong {
+  font-family: Georgia, serif;
+  font-size: 19px;
+  font-weight: 400;
+  font-style: italic;
+}
+
+.pkg-letter-preview div > span {
+  color: #99816b;
+  font-size: 10px;
+}
+
+.pkg-letter-preview > span:last-child {
+  color: #98515a;
+  font-size: 20px;
+}
+
+/* =========================================
+   PERSONAL LETTER
+========================================= */
+
+.pkg-letter {
+  position: relative;
+
+  margin-top: 12px;
+  margin-bottom: 25px;
+
+  padding: 32px 25px;
+
+  background:
+    repeating-linear-gradient(
+      0deg,
+      transparent 0,
+      transparent 28px,
+      #9c856b12 29px,
+      transparent 30px
+    ),
+    #f5ead6;
+
+  border: 1px solid #c8b79b;
+
+  box-shadow:
+    3px 6px 15px #4b36291a;
+
+  transform-origin: top center;
+
+  animation:
+    pkgUnfold .45s ease-out both;
+}
+
+.pkg-letter::before {
+  content: "";
+
+  position: absolute;
+  top: 0;
+  left: 20px;
+  bottom: 0;
+
+  width: 1px;
+
+  background: #ae6b7024;
+}
+
+.pkg-letter::after {
+  content: "U.";
+
+  display: block;
+
+  margin-top: 20px;
+
+  color: #98515a;
+
+  font-family: Georgia, serif;
+  font-size: 28px;
+  font-style: italic;
+  text-align: right;
+}
+
+.pkg-letter-body {
+  position: relative;
+
+  color: #655044;
+
+  font-family:
+    "Cormorant Garamond",
+    Georgia,
+    serif;
+
+  font-size: 18px;
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.9;
+
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* =========================================
+   PHYSICAL OBJECTS
+========================================= */
+
+.pkg-objects {
+  display: grid;
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  align-items: start;
+  gap: 22px 18px;
+
+  margin-top: 28px;
+}
+
+.pkg-keepsake {
+  min-width: 0;
+
+  animation:
+    pkgObjectAppear .5s ease-out both;
+}
+
+.pkg-keepsake:nth-child(2) {
+  animation-delay: .08s;
+}
+
+.pkg-keepsake:nth-child(3) {
+  animation-delay: .16s;
+}
+
+.pkg-keepsake:nth-child(4) {
+  animation-delay: .24s;
+}
+
+.pkg-keepsake:nth-child(5) {
+  animation-delay: .32s;
+}
+
+.pkg-keepsake:nth-child(6) {
+  animation-delay: .4s;
+}
+
+.pkg-object {
+  position: relative;
+
+  display: block;
+
+  width: 100%;
+  min-width: 0;
+  padding: 15px;
+
+  background: #eee3ce;
+  border: 1px solid #c4b092;
+
+  color: #554338;
+  text-align: left;
+
+  box-shadow:
+    3px 6px 12px #392a2020;
+
+  transition:
+    transform .3s,
+    box-shadow .3s;
+}
+
+.pkg-keepsake:nth-child(odd) .pkg-object {
+  transform: rotate(-1.5deg);
+}
+
+.pkg-keepsake:nth-child(even) .pkg-object {
+  transform: rotate(1.5deg);
+}
+
+.pkg-keepsake .pkg-object:hover {
+  transform:
+    translateY(-5px)
+    rotate(0);
+
+  box-shadow:
+    4px 12px 20px #392a2030;
+}
+
+.pkg-keepsake .pkg-object[aria-expanded="true"] {
+  transform: rotate(0);
+}
+
+.pkg-object h5 {
+  margin: 0 0 10px;
+
+  font-family: Georgia, serif;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.3;
+
+  overflow-wrap: anywhere;
+}
+
+.pkg-object-date {
+  display: block;
+
+  margin-bottom: 12px;
+
+  color: #9b826d;
+  font-size: 9px;
+  line-height: 1.5;
+}
+
+.pkg-object-content {
+  color: #6c5949;
+
+  font-size: 11px;
+  line-height: 1.7;
+
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* =========================================
+   POLAROID PHOTOGRAPHS
+========================================= */
+
+.pkg-polaroid {
+  padding: 8px 8px 14px;
+
+  background: #f7eddb;
+  border: 1px solid #d2c0a5;
+
+  box-shadow:
+    4px 7px 12px #38291e25;
+}
+
+.pkg-print {
+  display: block;
+
+  width: 100%;
+  aspect-ratio: 4 / 3;
+
+  object-fit: cover;
+
+  filter:
+    saturate(.76)
+    contrast(.96)
+    sepia(.09);
+}
+
+.pkg-polaroid h5 {
+  margin: 12px 5px 5px;
+
+  color: #675044;
+
+  font-family: Georgia, serif;
+  font-size: 15px;
+  font-style: italic;
+  line-height: 1.4;
+}
+
+.pkg-print-date {
+  display: block;
+
+  margin: 0 5px 2px;
+
+  color: #9b826d;
+
+  font-family: Georgia, serif;
+  font-size: 9px;
+  font-style: italic;
+}
+
+/* =========================================
+   PHYSICAL SOUVENIRS
+========================================= */
+
+.pkg-physical {
+  padding: 8px 8px 12px;
+
+  background: #e9dcc4;
+}
+
+.pkg-physical .pkg-print {
+  aspect-ratio: 1;
+}
+
+.pkg-physical h5 {
+  margin: 12px 5px 3px;
+
+  font-size: 16px;
+}
+
+/* =========================================
+   RECEIPTS
+========================================= */
+
+.pkg-receipt {
+  padding: 18px 12px 20px;
+
+  background:
+    repeating-linear-gradient(
+      0deg,
+      transparent 0,
+      transparent 3px,
+      #88776008 4px
+    ),
+    #fbf7ed;
+
+  border: none;
+
+  font-family: monospace;
+
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% 98%,
+    95% 100%,
+    90% 98%,
+    85% 100%,
+    80% 98%,
+    75% 100%,
+    70% 98%,
+    65% 100%,
+    60% 98%,
+    55% 100%,
+    50% 98%,
+    45% 100%,
+    40% 98%,
+    35% 100%,
+    30% 98%,
+    25% 100%,
+    20% 98%,
+    15% 100%,
+    10% 98%,
+    5% 100%,
+    0 98%
+  );
+}
+
+.pkg-receipt h5 {
+  padding-bottom: 12px;
+
+  border-bottom: 1px dashed #b7a894;
+
+  color: #443c33;
+
+  font-family: monospace;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.pkg-receipt .pkg-object-date {
+  font-family: monospace;
+  font-size: 9px;
+  text-align: center;
+}
+
+.pkg-receipt .pkg-object-content {
+  padding-bottom: 12px;
+
+  border-bottom: 1px dashed #b7a894;
+
+  color: #554b40;
+
+  font-family: monospace;
+  font-size: 10px;
+  line-height: 1.8;
+}
+
+/* =========================================
+   TICKETS
+========================================= */
+
+.pkg-ticket {
+  padding: 17px 12px;
+
+  background:
+    radial-gradient(
+      circle at 0 72%,
+      #c9b79c 7px,
+      transparent 8px
+    ),
+    radial-gradient(
+      circle at 100% 72%,
+      #c9b79c 7px,
+      transparent 8px
+    ),
+    #dce0ce;
+
+  border: 1px solid #a9b19b;
+}
+
+.pkg-ticket h5 {
+  color: #53624f;
+
+  font-family: monospace;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.pkg-ticket .pkg-object-date {
+  color: #78836e;
+}
+
+.pkg-ticket .pkg-object-content {
+  padding: 12px 0;
+
+  border-top: 1px solid #aab39d;
+  border-bottom: 1px dashed #aab39d;
+
+  color: #53624f;
+
+  font-family: monospace;
+  font-size: 10px;
+  line-height: 1.7;
+}
+
+/* =========================================
+   BARCODE
+========================================= */
+
+.pkg-bars {
+  display: block;
+
+  width: 100%;
+  max-width: 180px;
+  height: auto;
+
+  margin: 15px auto 0;
+
+  color: #40372e;
+}
+
+.pkg-bars text {
+  font-family: monospace;
+  letter-spacing: .5px;
+}
+
+/* =========================================
+   POSTCARDS
+========================================= */
+
+.pkg-postcard {
+  background:
+    linear-gradient(
+      135deg,
+      #ead9bf,
+      #f1e6d1
+    );
+
+  border: 1px solid #c5ad8d;
+}
+
+.pkg-postcard h5 {
+  color: #80505a;
+
+  font-family: Georgia, serif;
+  font-size: 20px;
+  font-style: italic;
+}
+
+.pkg-postcard .pkg-object-content {
+  font-family: Georgia, serif;
+  font-size: 13px;
+  font-style: italic;
+}
+
+/* =========================================
+   HANDWRITTEN NOTES
+========================================= */
+
+.pkg-note {
+  background:
+    repeating-linear-gradient(
+      0deg,
+      transparent 0,
+      transparent 22px,
+      #927a5f18 23px
+    ),
+    #f2e6cb;
+
+  border: 1px solid #cbb89a;
+}
+
+.pkg-note h5 {
+  font-family: Georgia, serif;
+  font-style: italic;
+}
+
+.pkg-note .pkg-object-content {
+  font-family: Georgia, serif;
+  font-size: 13px;
+  font-style: italic;
+  line-height: 1.9;
+}
+
+/* =========================================
+   OBJECT DETAILS
+========================================= */
+
+.pkg-object-detail {
+  position: relative;
+
+  margin-top: 12px;
+  padding: 14px 12px;
+
+  background: #e8dcc6;
+  border: 1px solid #c5b196;
+  border-radius: 2px;
+
+  animation:
+    pkgReveal .3s ease-out both;
+}
+
+.pkg-object-detail::before {
+  content: "";
+
+  position: absolute;
+  top: -5px;
+  left: 20px;
+
+  width: 9px;
+  height: 9px;
+
+  background: #e8dcc6;
+
+  border-top: 1px solid #c5b196;
+  border-left: 1px solid #c5b196;
+
+  transform: rotate(45deg);
+}
+
+.pkg-object-detail p {
+  margin: 0 0 10px;
+
+  color: #746252;
+
+  font-size: 11px;
+  line-height: 1.75;
+
+  overflow-wrap: anywhere;
+}
+
+/* =========================================
+   PHOTO CREDITS
+========================================= */
+
+.pkg-photo-credit {
+  display: block;
+
+  margin: 10px 0;
+
+  color: #947c6a;
+
+  font-size: 8px;
+  line-height: 1.5;
+
+  text-decoration: underline;
+}
+
+/* =========================================
+   LINKS TO DIGITAL MEMORIES
+========================================= */
+
+.pkg-memory-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 8px;
+
+  width: 100%;
+  padding: 11px 0;
+
+  background: transparent;
+  border: none;
+  border-top: 1px solid #c6b49b;
+
+  color: #80505a;
+
+  font-size: 10px;
+  line-height: 1.4;
+  text-align: left;
+}
+
+.pkg-memory-link > span:first-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.pkg-memory-link > span:last-child {
+  flex-shrink: 0;
+
+  font-size: 15px;
+
+  transition: transform .2s;
+}
+
+.pkg-memory-link:hover > span:last-child {
+  transform: translate(2px, -2px);
+}
+
+.pkg-memory-link:hover {
+  color: #a13f50;
+}
+
+/* =========================================
+   DISCLAIMER
+========================================= */
+
+.pkg-disclaimer {
+  margin-top: 20px;
+
+  color: #9a8877;
+
+  font-size: 9px;
+  line-height: 1.6;
+  letter-spacing: .7px;
+  text-align: center;
+}
+
+/* =========================================
+   EMPTY PACKAGE
+========================================= */
+
+.pkg-empty {
+  padding: 30px 20px;
+
+  background: #ded2c2;
+  border: 1px dashed #b9a68d;
+
+  color: #8c7767;
+
+  font-family: Georgia, serif;
+  font-size: 15px;
+  font-style: italic;
+  text-align: center;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1100px) {
+  .pkg-envelope-paper {
+    min-height: 230px;
+  }
+
+  .pkg-memory-box {
+    padding: 16px;
+  }
+
+  .pkg-objects {
+    gap: 17px 12px;
+  }
+
+  .pkg-object {
+    padding: 12px;
+  }
+
+  .pkg-polaroid,
+  .pkg-physical {
+    padding: 6px 6px 12px;
+  }
+
+  .pkg-object h5 {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 900px) {
+  .pkg-envelope-paper {
+    min-height: 255px;
+  }
+
+  .pkg-memory-box {
+    padding: 23px;
+  }
+
+  .pkg-objects {
+    gap: 20px 18px;
+  }
+}
+
+@media (max-width: 500px) {
+  .pkg-envelope-paper {
+    min-height: 215px;
+    aspect-ratio: 1.45;
+  }
+
+  .pkg-address {
+    bottom: 15px;
+    left: 16px;
+  }
+
+  .pkg-address strong {
+    font-size: 18px;
+  }
+
+  .pkg-address > span {
+    font-size: 10px;
+  }
+
+  .pkg-seal {
+    width: 53px;
+    height: 53px;
+
+    font-size: 25px;
+  }
+
+  .pkg-postmark {
+    top: 12px;
+    right: 12px;
+
+    width: 48px;
+    height: 48px;
+
+    font-size: 7px;
+  }
+
+  .pkg-memory-box {
+    padding: 13px;
+  }
+
+  .pkg-letter-preview {
+    gap: 10px;
+    padding: 14px 10px;
+  }
+
+  .pkg-letter-preview strong {
+    font-size: 16px;
+  }
+
+  .pkg-letter-symbol {
+    width: 34px;
+    height: 34px;
+
+    font-size: 18px;
+  }
+
+  .pkg-letter {
+    padding: 25px 19px;
+  }
+
+  .pkg-letter-body {
+    font-size: 16px;
+  }
+
+  .pkg-objects {
+    gap: 16px 10px;
+  }
+
+  .pkg-object {
+    padding: 10px;
+  }
+
+  .pkg-polaroid,
+  .pkg-physical {
+    padding: 5px 5px 10px;
+  }
+
+  .pkg-object h5 {
+    font-size: 14px;
+  }
+
+  .pkg-receipt h5,
+  .pkg-ticket h5 {
+    font-size: 10px;
+  }
+
+  .pkg-receipt .pkg-object-content,
+  .pkg-ticket .pkg-object-content {
+    font-size: 9px;
+  }
+}
+
+@media (max-width: 350px) {
+  .pkg-objects {
+    grid-template-columns: 1fr;
+  }
+
+  .pkg-memory-box {
+    padding: 15px;
+  }
+
+  .pkg-object {
+    max-width: 100%;
+  }
+
+  .pkg-envelope-paper {
+    min-height: 200px;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .pkg-section *,
+  .pkg-section *::before,
+  .pkg-section *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

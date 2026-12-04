@@ -1,0 +1,154 @@
+/* UNLIVED 7.9 — Privacy Center */
+
+.pc79-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  max-width: 1200px;
+  margin: 35px auto 110px;
+  padding: 20px;
+  color: #a69a88;
+  font-size: 11px;
+}
+
+.pc79-footer button {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.pc79-dialog {
+  box-sizing: border-box;
+  width: min(620px, calc(100% - 30px));
+  max-height: 85dvh;
+  padding: 0;
+  border: 1px solid #a69a88;
+  border-radius: 6px;
+  background: #eae2d4;
+  color: #39302a;
+  overflow-y: auto;
+  box-shadow: 0 25px 100px #0005;
+}
+
+.pc79-dialog::backdrop {
+  background: #1d1b1acc;
+  backdrop-filter: blur(6px);
+}
+
+.pc79-content {
+  padding: clamp(22px, 5vw, 40px);
+}
+
+.pc79-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.pc79-header small,
+.pc79-management > small {
+  color: #80505a;
+  font-size: 10px;
+  letter-spacing: 1.7px;
+}
+
+.pc79-header button {
+  border: 0;
+  background: transparent;
+  color: #80505a;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+.pc79-content h2,
+.pc79-content h3 {
+  font-family: Georgia, serif;
+  font-weight: 400;
+}
+
+.pc79-content h2 {
+  font-size: 35px;
+  margin: 15px 0;
+}
+
+.pc79-content h3 {
+  font-size: 21px;
+  margin: 24px 0 8px;
+}
+
+.pc79-content p {
+  color: #776b5e;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.pc79-management {
+  margin-top: 30px;
+  padding-top: 25px;
+  border-top: 1px solid #a69a8866;
+}
+
+.pc79-data-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 14px 0;
+  border-bottom: 1px solid #a69a8844;
+  font-size: 13px;
+}
+
+.pc79-data-row button {
+  border: 0;
+  background: transparent;
+  color: #80505a;
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.pc79-export {
+  display: block;
+  width: 100%;
+  margin-top: 25px;
+  padding: 14px;
+  border: 1px solid #80505a;
+  border-radius: 4px;
+  background: transparent;
+  color: #80505a;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.pc79-export:hover {
+  background: #80505a;
+  color: #fff8ed;
+}
+
+.pc79-delete-all {
+  display: block;
+  margin: 25px auto 10px;
+  padding: 10px;
+  border: 0;
+  background: transparent;
+  color: #984b4b;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.pc79-small {
+  font-size: 10px !important;
+}
+
+.pc79-dialog button:focus-visible {
+  outline: 2px solid #80505a;
+  outline-offset: 4px;
+}

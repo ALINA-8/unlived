@@ -1,0 +1,275 @@
+/* UNLIVED 7.7 */
+
+.fi77 {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 35px 0;
+  padding: clamp(20px, 4vw, 45px);
+  border: 1px solid #a69a8855;
+  border-radius: 5px;
+  background: #eae2d4;
+  color: #39302a;
+}
+
+.fi77 small {
+  color: #80505a;
+  font-size: 10px;
+  letter-spacing: 1.4px;
+  line-height: 1.6;
+}
+
+.fi77 h2,
+.fi77 h3 {
+  font-family: Georgia, serif;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.fi77 h2 {
+  font-size: clamp(28px, 4vw, 43px);
+  margin: 12px 0;
+}
+
+.fi77 h3 {
+  font-size: 26px;
+  margin: 12px 0;
+}
+
+.fi77 p {
+  font-size: 14px;
+  line-height: 1.8;
+  color: #64584d;
+  overflow-wrap: anywhere;
+}
+
+.fi77-stats {
+  display: flex;
+  gap: 40px;
+  margin: 25px 0;
+  padding: 18px 0;
+  border-top: 1px solid #a69a8845;
+  border-bottom: 1px solid #a69a8845;
+}
+
+.fi77-stats > div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.fi77-stats strong {
+  font-family: Georgia, serif;
+  font-size: 32px;
+  font-weight: 400;
+  color: #80505a;
+}
+
+.fi77-stats span {
+  color: #776b5e;
+  font-size: 12px;
+}
+
+.fi77-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 20px 0;
+  color: #776b5e;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.fi77-consent input {
+  accent-color: #80505a;
+  flex-shrink: 0;
+}
+
+.fi77-analyze {
+  border: 0;
+  border-radius: 4px;
+  padding: 14px 25px;
+  background: #80505a;
+  color: #fff8ed;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background .2s;
+}
+
+.fi77-analyze:hover {
+  background: #684049;
+}
+
+.fi77-analyze:disabled {
+  opacity: .45;
+  cursor: default;
+}
+
+.fi77-results {
+  margin-top: 40px;
+  animation: fi77-appear .6s ease;
+}
+
+@keyframes fi77-appear {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fi77-result-header {
+  padding: 20px 0;
+  border-top: 1px solid #a69a8866;
+}
+
+.fi77-theme {
+  padding: 25px 0;
+  border-bottom: 1px solid #a69a8855;
+}
+
+.fi77-theme h3 {
+  color: #80505a;
+}
+
+.fi77-evidence {
+  margin-top: 20px;
+  padding: 16px;
+  border: 1px solid #a69a8855;
+  border-radius: 4px;
+  background: #f4ede3;
+}
+
+.fi77-evidence-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 13px 0;
+}
+
+.fi77-evidence-item + .fi77-evidence-item {
+  border-top: 1px solid #a69a8845;
+}
+
+.fi77-evidence-item strong {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.fi77-evidence-item > span {
+  font-size: 11px;
+  color: #918475;
+}
+
+.fi77-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.fi77-tags span {
+  background: #80505a15;
+  color: #80505a;
+  border-radius: 20px;
+  padding: 5px 10px;
+  font-size: 10px;
+}
+
+.fi77-questions {
+  margin: 30px 0;
+}
+
+.fi77-questions p {
+  font-family: Georgia, serif;
+  font-size: 22px;
+  font-style: italic;
+  color: #39302a;
+  padding: 12px 0;
+  border-bottom: 1px solid #a69a8845;
+}
+
+.fi77-experiment {
+  padding: 25px;
+  border: 1px solid #626e5b55;
+  background: #626e5b0d;
+  border-radius: 4px;
+}
+
+.fi77-experiment h3 {
+  color: #626e5b;
+}
+
+.fi77-experiment > span {
+  color: #626e5b;
+  font-size: 12px;
+}
+
+.fi77-dismiss {
+  margin-top: 25px;
+  padding: 8px 0;
+  border: 0;
+  background: transparent;
+  color: #80505a;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.fi77-disclaimer {
+  color: #918475;
+  font-size: 10px;
+  line-height: 1.7;
+  margin-top: 20px;
+}
+
+.fi77-error {
+  color: #984b4b !important;
+}
+
+.fi77-loading {
+  padding-top: 20px;
+}
+
+.fi77-loading > span {
+  display: block;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    #d3c7b5,
+    #80505a,
+    #d3c7b5
+  );
+  background-size: 200% 100%;
+  animation: fi77-loading 2s linear infinite;
+}
+
+@keyframes fi77-loading {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .fi77 {
+    padding: 20px;
+  }
+
+  .fi77-stats {
+    gap: 20px;
+  }
+
+  .fi77-questions p {
+    font-size: 19px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fi77-results,
+  .fi77-loading > span {
+    animation: none;
+  }
+}

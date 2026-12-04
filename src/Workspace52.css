@@ -1,0 +1,259 @@
+
+/* UNLIVED 5.2 — FINAL WORKSPACE REFINEMENT */
+
+.workspace-v52 {
+  overflow-x: clip;
+}
+
+.workspace-v52 .workspace-main {
+  animation: workspace-enter .3s ease both;
+}
+
+@keyframes workspace-enter {
+  from {
+    opacity: .7;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* SCENARIO CARDS */
+
+.workspace-v52 .scenario-card {
+  min-width: 0;
+  overflow: hidden;
+  transition:
+    transform .3s ease,
+    box-shadow .3s ease;
+}
+
+.workspace-v52 .scenario-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px #30292714;
+}
+
+.workspace-v52 .scenario-image {
+  min-height: 0;
+  height: auto;
+  aspect-ratio: 5 / 4;
+}
+
+.workspace-v52 .scenario-cover-photo {
+  object-fit: cover;
+}
+
+.workspace-v52 .scenario-info {
+  padding: 20px;
+}
+
+.workspace-v52 .scenario-info h3 {
+  font-size: clamp(24px, 2.8vw, 36px);
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.workspace-v52 .scenario-info p {
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.workspace-v52 .scenario-card .photo-credit {
+  margin: 6px 12px;
+}
+
+/* ARCHIVE */
+
+.workspace-v52 #life-archive {
+  margin-top: 0;
+  padding-top: 30px;
+  padding-bottom: 35px;
+}
+
+.workspace-v52 .archive-heading {
+  margin-top: 20px;
+  margin-bottom: 25px;
+}
+
+.workspace-v52 .archive-heading h2 {
+  font-size: clamp(32px, 5vw, 65px);
+  line-height: 1.05;
+}
+
+.workspace-v52 .archive-heading p {
+  max-width: 720px;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.workspace-v52 .archive-divider {
+  margin-top: 20px;
+  margin-bottom: 25px;
+}
+
+/* PHONE */
+
+.workspace-v52 .fp-photo-detail {
+  padding-bottom: 15px;
+}
+
+.workspace-v52 .fp-photo-detail > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 320px;
+  object-fit: contain;
+  border-radius: 4px;
+}
+
+.workspace-v52 .fp-photo-detail > h3 {
+  margin: 12px 0 8px;
+  font-size: 20px;
+  line-height: 1.2;
+}
+
+.workspace-v52 .fp-photo-detail > p {
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.workspace-v52 .fp-photo-detail > small {
+  display: block;
+  margin-top: 10px;
+  font-size: 10px;
+}
+
+.workspace-v52 .fp-content {
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+
+.workspace-v52 .fp-story {
+  min-width: 0;
+}
+
+.workspace-v52 .fp-story > h3 {
+  font-size: clamp(28px, 3vw, 45px);
+}
+
+.workspace-v52 .fp-story > p {
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* SECONDARY PAGES */
+
+.workspace-v52 .workspace-panel {
+  min-width: 0;
+}
+
+.workspace-v52 .workspace-panel h2 {
+  overflow-wrap: anywhere;
+}
+
+.workspace-v52 .workspace-panel #fragments,
+.workspace-v52 .workspace-panel #saved-lives,
+.workspace-v52 .workspace-panel #demo {
+  padding-top: 30px;
+  padding-bottom: 35px;
+}
+
+/* BUTTONS */
+
+.workspace-v52 .workspace-screen-toolbar button,
+.workspace-v52 .workspace-archive-actions button {
+  transition:
+    background .2s ease,
+    color .2s ease,
+    border-color .2s ease;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 750px) {
+  .workspace-v52 .scenario-info {
+    padding: 16px;
+  }
+
+  .workspace-v52 #life-archive {
+    padding-top: 20px;
+  }
+
+  .workspace-v52 .archive-heading h2 {
+    font-size: 36px;
+  }
+
+  .workspace-v52 .workspace-screen-toolbar {
+    gap: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .workspace-v52 .workspace-main {
+    animation: none;
+  }
+
+  .workspace-v52 .scenario-card {
+    transition: none;
+  }
+
+  .workspace-v52 .scenario-card:hover {
+    transform: none;
+  }
+}
+
+
+/* UNLIVED 6.1 — Dynamic scenarios */
+
+.life-count-control {
+  margin: 24px 0;
+}
+
+.life-count-control > label {
+  display: block;
+  margin-bottom: 12px;
+  font-size: 10px;
+  letter-spacing: .16em;
+}
+
+.life-count-options {
+  display: flex;
+  gap: 12px;
+}
+
+.life-count-options button {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 18px;
+  border: 1px solid #82766a;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.life-count-options button strong {
+  font-family: Georgia, serif;
+  font-size: 30px;
+  font-weight: 400;
+}
+
+.life-count-options button span {
+  font-size: 12px;
+}
+
+.life-count-options button.active {
+  background: #80505a;
+  color: #f5eee4;
+  border-color: #80505a;
+}
+
+.life-count-control p {
+  margin-top: 10px;
+  font-size: 12px;
+  opacity: .7;
+}

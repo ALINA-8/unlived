@@ -1,0 +1,83 @@
+
+/* UNLIVED MAPS 7.5 */
+
+.ufm {
+  font-family: inherit;
+}
+
+.ufm-heading {
+  margin-bottom: 12px;
+}
+
+.ufm-heading h3 {
+  font-size: 21px;
+  letter-spacing: -.5px;
+}
+
+.maps75-search {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 12px;
+  background: #faf7f1;
+  border: 1px solid #d6cec1;
+  border-radius: 13px;
+  margin-bottom: 12px;
+  box-shadow: 0 3px 12px #30292308;
+}
+
+.maps75-search svg {
+  width: 18px;
+  height: 18px;
+  color: #80756b;
+  flex-shrink: 0;
+}
+
+.maps75-search input {
+  min-width: 0;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  outline: none;
+  color: #302923;
+  font: inherit;
+  font-size: 12px;
+}
+
+.maps75-search:focus-within {
+  border-color: #80505a;
+}
+
+.maps75-search button {
+  border: 0;
+  background: transparent;
+  color: #80505a;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.ufm-viewport {
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid #d4ccbe;
+}
+
+.ufm-preview {
+  background: #faf7f0;
+  border-radius: 14px;
+  overflow: hidden;
+  margin-top: 12px;
+}
+
+.ufm-pin {
+  box-shadow: 0 3px 8px #30292330;
+}
+
+.ufm-map-label {
+  font-size: 8px;
+  letter-spacing: 1px;
+}
+
+.ufm-place-list button {
+  border-radius: 10px;
+}

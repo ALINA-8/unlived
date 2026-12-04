@@ -1,0 +1,87 @@
+.fp-icon.fp-wallet {
+  background: #65796b;
+}
+
+.fp-icon.fp-weather {
+  background: #718b9b;
+}
+
+.fp-home .fp-apps {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px 5px;
+  padding: 8px 14px;
+}
+
+.fp-home .fp-apps .fp-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+}
+
+.fp-home .fp-clock {
+  padding: 20px 10px 12px;
+}
+
+.fp-home .fp-clock strong {
+  font-size: 58px;
+}
+
+.fp-home .fp-notification {
+  margin: 10px 16px 5px;
+}
+
+.fp-home .fp-package-notification {
+  margin: 5px 16px;
+}
+
+.fp-receipt-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  background: #211b18a8;
+  padding: 20px;
+}
+
+.fp-receipt-paper {
+  position: relative;
+  background: #fffaf0;
+  color: #392e28;
+  padding: 30px;
+  width: min(320px, 100%);
+  box-sizing: border-box;
+  box-shadow: 0 15px 40px #0004;
+}
+
+.fp-receipt-paper button {
+  position: absolute;
+  right: 10px;
+  top: 8px;
+  background: none;
+  border: 0;
+  font-size: 24px;
+}
+
+.fp-receipt-paper h4 {
+  font: 600 16px monospace;
+  text-transform: uppercase;
+}
+
+.fp-receipt-paper pre {
+  white-space: pre-wrap;
+  font: 12px/1.7 monospace;
+  border-block: 1px dashed #b7a894;
+  padding: 15px 0;
+}
+
+.fp-receipt-bars {
+  height: 35px;
+  background: repeating-linear-gradient(
+    90deg,
+    #302722 0 2px,
+    transparent 2px 4px,
+    #302722 4px 5px,
+    transparent 5px 8px
+  );
+}
