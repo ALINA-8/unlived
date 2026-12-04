@@ -2,6 +2,33 @@ const API_URL =
   import.meta.env.VITE_API_URL ||
   "http://localhost:3001";
 
+function normalizeCloudPhotos(value) {
+  if (Array.isArray(value)) {
+    return value.map(normalizeCloudPhotos);
+  }
+
+  if (value && typeof value === "object") {
+    return Object.fromEntries(
+      Object.entries(value).map(([key, item]) => [
+        key,
+        normalizeCloudPhotos(item)
+      ])
+    );
+  }
+
+  if (typeof value === "string") {
+    const match = value.match(
+      /^(?:https?:\/\/localhost(?::\d+)?)?(\/photos\/[a-zA-Z0-9_-]+\.(?:jpg|jpeg|png|webp))$/
+    );
+
+    if (match) {
+      return API_URL.replace(/\/$/, "") + match[1];
+    }
+  }
+
+  return value;
+}
+
 export async function generateProgressively(
   input,
   {
@@ -58,6 +85,7 @@ export async function generateProgressively(
   let finalResult = null;
 
   function handleEvent(event) {
+    event = normalizeCloudPhotos(event);
     switch (event.type) {
 
       case "start":

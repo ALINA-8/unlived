@@ -107,9 +107,37 @@ function mimeFromBuffer(buffer) {
 async function readImage(image, signal) {
   let buffer;
 
-  const local = String(image).match(
-    /^(?:http:\/\/localhost:3001)?\/photos\/([a-zA-Z0-9_-]+\.(?:jpg|jpeg|png|webp))$/
-  );
+  let local = null;
+
+  const imageValue = String(image || "");
+
+  const localPattern =
+    /^\/photos\/([a-zA-Z0-9_-]+\.(?:jpg|jpeg|png|webp))$/;
+
+  if (imageValue.startsWith("/photos/")) {
+    local = imageValue.match(localPattern);
+  } else {
+    try {
+      const parsed = new URL(imageValue);
+
+      const trustedOrigins = [
+        "http://localhost:3001",
+        "http://localhost:" + (process.env.PORT || 3001)
+      ];
+
+      if (process.env.RENDER_EXTERNAL_URL) {
+        trustedOrigins.push(
+          new URL(process.env.RENDER_EXTERNAL_URL).origin
+        );
+      }
+
+      if (trustedOrigins.includes(parsed.origin)) {
+        local = parsed.pathname.match(localPattern);
+      }
+    } catch {
+      local = null;
+    }
+  }
 
   if (local) {
     const file = path.join(

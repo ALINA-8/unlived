@@ -118,10 +118,18 @@ Use diverse concrete English search queries
 of two to three words.
 
 Gallery: different everyday environments.
-Physical: different tangible object categories.
-Places: real locations where appropriate.
+For streets, architecture, landmarks and landscapes,
+include the actual city or country in the search query.
+Generic interiors and personal moments may remain generic.
+Avoid unrelated foreign cities.
+Physical: two distinct tangible keepsakes.
+Use simple searchable names of individual objects.
+Avoid complicated arrangements of multiple objects.
+Choose objects that could naturally belong to this life.
+Places: real locations in the correct city.
+Include the city name in geographic search queries.
 Day: ordinary activities.
-Cover: atmospheric scene.
+Cover: atmospheric scene in the correct geographic context.
 
 Return JSON:
 {

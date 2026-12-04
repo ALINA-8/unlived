@@ -641,7 +641,9 @@ async function storePixabayPhoto(photo) {
   });
 
   if (!response.ok) {
-    throw new Error("Image download failed");
+    throw new Error(
+      "Image download failed: HTTP " + response.status
+    );
   }
 
   const mime = response.headers.get("content-type") || "";
@@ -773,9 +775,10 @@ async function discoverPhotoBatch(
             await storePixabayPhoto(photo);
 
           image =
-            "http://localhost:" +
-            (process.env.PORT || 3001) +
-            localPath;
+            (
+      process.env.RENDER_EXTERNAL_URL ||
+      ("http://localhost:" + (process.env.PORT || 3001))
+    ).replace(/\/$/, "") + localPath;
         }
 
         if (photo.source === "Unsplash") {
@@ -843,9 +846,10 @@ async function enrichItem(
         const localPath = await storePixabayPhoto(photo);
 
         image =
-          "http://localhost:" +
-          (process.env.PORT || 3001) +
-          localPath;
+          (
+      process.env.RENDER_EXTERNAL_URL ||
+      ("http://localhost:" + (process.env.PORT || 3001))
+    ).replace(/\/$/, "") + localPath;
       }
 
       if (photo.source === "Unsplash") {
