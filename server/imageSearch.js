@@ -9,12 +9,7 @@ const crypto = require("node:crypto");
 
 // UNLIVED VISUAL ENGINE 6.3
 
-const PROVIDERS = [
-  "pixabay",
-  "unsplash",
-  "openverse",
-  "wikimedia"
-];
+const PROVIDERS = ["unsplash", "openverse", "wikimedia", "pixabay"];
 
 const CACHE_TTL = 24 * 60 * 60 * 1000;
 const MAX_CACHE_SIZE = 300;
@@ -736,8 +731,8 @@ async function discoverPhotoBatch(
   const results = [];
 
   const providers = role === "place"
-    ? ["wikimedia", "pixabay", "openverse", "unsplash"]
-    : ["pixabay", "openverse", "unsplash", "wikimedia"];
+    ? ["wikimedia", "openverse", "unsplash", "pixabay"]
+    : ["openverse", "unsplash", "wikimedia", "pixabay"];
 
   for (const provider of providers) {
     if (results.length >= limit) break;
