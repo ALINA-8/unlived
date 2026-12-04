@@ -52,7 +52,7 @@ function shuffle(items) {
 const BATCH_SIZE = 16;
 
 const CONCURRENCY = 2;
-const MAX_ROUNDS = 2;
+const MAX_ROUNDS = 3;
 
 function array(value) {
   return Array.isArray(value) ? value : [];
@@ -340,6 +340,12 @@ async function inspectCandidatesStrict(
       )
     ).filter(Boolean);
 
+    console.log("[Visual reliability]", {
+      candidates: batch.length,
+      readable: loaded.length,
+      failed: batch.length - loaded.length
+    });
+
     if (!loaded.length) continue;
 
     const parts = [{
@@ -391,6 +397,20 @@ Prefer a fuller gallery over excessive
 selectivity.
 
 PHYSICAL — STRICT STANDARD
+
+Accept only a portable personal belonging
+that could realistically be kept in a memory box.
+
+Reject landscapes, buildings, streets,
+rooms, furniture, vehicles, scenery,
+people and photographs of locations.
+
+A photograph of a landscape is NOT
+a physical keepsake.
+
+The object must be the main visible subject.
+Prefer different categories of objects.
+
 
 The principal visible subject must
 be a clearly identifiable tangible object.
@@ -487,6 +507,16 @@ Write in English.
         verdict.accept !== true &&
         !flexibleGallery
       ) continue;
+
+      if (photo.role === "physical") {
+        const subject = String(
+          verdict.subject || ""
+        ).toLowerCase();
+
+        const invalid = /landscape|cityscape|skyline|mountain|waterfall|street scene|building|forest|ocean|sunset|sunrise|interior|architecture|scenery|frozen lake|frozen river/i;
+
+        if (invalid.test(subject)) continue;
+      }
 
       accepted.push({
         role: photo.role,
@@ -809,6 +839,30 @@ async function collectLifePhotos(
       const offset = Math.floor(
         Math.random() * fallbackThemes.length
       );
+
+      const physicalThemes = [
+        "personal notebook",
+        "keyring keys",
+        "ceramic coffee mug",
+        "canvas tote bag",
+        "paperback book",
+        "wristwatch",
+        "headphones",
+        "fountain pen",
+        "wallet",
+        "small souvenir"
+      ];
+
+      let physicalIndex = 0;
+
+      for (const job of jobs) {
+        if (job.role !== "physical") continue;
+
+        job.query = physicalThemes[
+          (offset + physicalIndex++) %
+          physicalThemes.length
+        ];
+      }
 
       let galleryIndex = 0;
 
@@ -1300,7 +1354,9 @@ function bindCollectionOriginal1012(
   for (const photo of collection.photos) {
     if (
       photo.role !== "gallery" ||
-      used.has(photo.id)
+      archive.gallery.some(
+        item => item.image === photo.image
+      )
     ) continue;
 
     const numericIds = archive.gallery
@@ -1419,6 +1475,10 @@ function bindCollectionOriginal1012(
     }
   }
 
+  archive.gallery = array(
+    archive.gallery
+  ).filter(item => item.image);
+
   life.photoFirstVersion = "8.2";
 
   life.visualReport = {
@@ -1433,6 +1493,15 @@ function bindCollectionOriginal1012(
 
   console.log(
     "[Photo First 8.2] Final archive",
+    life.visualReport
+  );
+
+  life.visualReport.complete =
+    life.visualReport.gallery >= 6 &&
+    life.visualReport.physical >= 2;
+
+  console.log(
+    "[Archive completeness]",
     life.visualReport
   );
 
