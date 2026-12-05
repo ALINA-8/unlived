@@ -1,3 +1,4 @@
+import { syncPersistentPhotos } from "../persistentPhotos";
 import { useState, useEffect } from "react";
 import "./SavedLives.css";
 
@@ -73,6 +74,10 @@ export function useSavedLives() {
       setStorageError(true);
     }
   }, [library]);
+
+  useEffect(() => {
+    syncPersistentPhotos(library.sessions);
+  }, [library.sessions]);
 
   /* SAVE GENERATED LIVES */
 

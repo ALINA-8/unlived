@@ -1,3 +1,4 @@
+import { clearPersistentPhotos } from "../persistentPhotos";
 import { useState, useEffect, useRef } from "react";
 import "./PrivacyCenter.css";
 
@@ -107,7 +108,7 @@ export default function PrivacyCenter() {
     }
   }, [opened]);
 
-  function removeGroup(group) {
+  async function removeGroup(group) {
     try {
       const keys = getGroupKeys(group);
 
@@ -125,6 +126,10 @@ export default function PrivacyCenter() {
         localStorage.removeItem(key)
       );
 
+      if (group.id === "lives") {
+        await clearPersistentPhotos();
+      }
+
       window.location.reload();
 
     } catch {
@@ -132,7 +137,7 @@ export default function PrivacyCenter() {
     }
   }
 
-  function removeAll() {
+  async function removeAll() {
     if (!window.confirm(
       "Delete all local UNLIVED data? " +
       "Saved lives, fragments, reactions, letters " +
@@ -143,6 +148,8 @@ export default function PrivacyCenter() {
       getKeys().forEach(key =>
         localStorage.removeItem(key)
       );
+
+      await clearPersistentPhotos();
 
       window.location.reload();
 
