@@ -72,6 +72,14 @@ app.use(
   )
 );
 
+// UNLIVED 10.3 — API Protection
+
+if (process.env.RENDER) {
+  app.set("trust proxy", 1);
+}
+
+app.use(require("./apiProtection"));
+
 let busy = false;
 
 /* =========================================
