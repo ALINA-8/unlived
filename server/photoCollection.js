@@ -483,6 +483,37 @@ Write in English.
         "[Release 9.0] Visual batch unavailable:",
         error.message
       );
+
+      // UNLIVED 10.4 — Gallery fallback
+      for (const photo of loaded) {
+        if (photo.role !== "gallery") continue;
+        if (!photo.image) continue;
+
+        const theme = clean(
+          photo.query || "Everyday surroundings"
+        );
+
+        accepted.push({
+          role: "gallery",
+          query: theme,
+          image: photo.image,
+          imageSource: photo.imageSource,
+          subject: theme,
+          description: "",
+          relevance: 1,
+          category: "everyday",
+          subjectKey: theme.toLowerCase(),
+          sceneKey: theme.toLowerCase(),
+          locationCertain: false,
+          visualStatus: "search-match"
+        });
+      }
+
+      console.log(
+        "[Visual fallback 10.4]",
+        "Gallery fallback activated"
+      );
+
       continue;
     }
 
@@ -969,6 +1000,9 @@ function photoInventoryPrompt(collection) {
       id: photo.id,
       role: photo.role,
       visibleSubject: photo.subject,
+      verification: photo.visualStatus === "search-match"
+        ? "Unverified search theme. Illustrative image only. Do not invent visible details or exact locations."
+        : "Visually inspected",
       visibleDescription: photo.description,
       locationCertain: photo.locationCertain
     })
