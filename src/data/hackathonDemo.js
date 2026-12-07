@@ -1,11 +1,11 @@
-// UNLIVED 10.12 - Prepared Hackathon Demo
+// UNLIVED - Final Hackathon Demo
 
 export const DEMO_SETTINGS = {
   "explorationMode": "decision",
   "decision": "What kind of life would make me feel truly free?",
   "firstOption": "Move to New York and pursue a demanding career as a mathematical researcher at a university.",
   "secondOption": "Live a minimalist life on the island of Crete, Greece, working only occasional seasonal jobs and spending most of my time painting, swimming and exploring nature.",
-  "interests": "I love mathematics, art, solitude and travelling. I am intellectually curious but dislike pressure and competition. I value independence more than social status. I do not want success to be defined only by my career.",
+  "interests": "I love mathematics, art, solitude and travelling. I value independence, creativity and intellectual curiosity. I do not want success to be defined only by my career.",
   "horizonMonths": 120,
   "lifeCount": 2
 };
@@ -459,35 +459,35 @@ export const HACKATHON_LIVES = [
           "messages": [
             {
               "from": "them",
-              "text": "Are you alive?"
+              "text": "Walk on Sunday? No work talk."
             },
             {
               "from": "me",
-              "text": "Barely. Research is killing me."
+              "text": "Tempting. I have a deadline on Monday."
             },
             {
               "from": "them",
-              "text": "Take a break!"
+              "text": "You also had one last Monday."
             },
             {
               "from": "me",
-              "text": "I can't yet."
+              "text": "Fair point."
             },
             {
               "from": "them",
-              "text": "Coffee this weekend?"
+              "text": "Central Park, 11?"
             },
             {
               "from": "me",
-              "text": "Maybe Sunday afternoon."
+              "text": "Okay. I'll leave the laptop at home."
             },
             {
               "from": "them",
-              "text": "I'll take it."
+              "text": "I'm taking a screenshot of that."
             },
             {
               "from": "me",
-              "text": "Great."
+              "text": "Please don't."
             }
           ]
         }
@@ -521,7 +521,7 @@ export const HACKATHON_LIVES = [
           "id": 5,
           "title": "Reflection",
           "date": "2036-12-30",
-          "content": "New York is exhausting but rewarding. The academic pace is relentless, yet I find moments of clarity in the library. I wonder if I should have taken more time to explore the city instead of staying in the office so much. Next year, I will try to be better."
+          "content": "I finally solved the part of the proof that has been bothering me since October. For about ten minutes, everything felt exactly right. Then I looked at my phone and realised I had missed three calls from home. I wish these two parts of my life fit together more easily."
         }
       ],
       "calendar": [
@@ -800,7 +800,7 @@ export const HACKATHON_LIVES = [
         {
           "id": 3,
           "time": "16:00",
-          "caption": "Watching the sunset over the city.",
+          "caption": "Watching graduates celebrate on campus.",
           "imageQuery": "PHOTO_015",
           "image": "/demo-photos/e4716d4deddb00fcf8a16320.jpg",
           "imageSource": {
@@ -818,7 +818,7 @@ export const HACKATHON_LIVES = [
         {
           "id": 4,
           "time": "19:00",
-          "caption": "Aerial view of the city park.",
+          "caption": "Looking through photographs of Central Park.",
           "imageQuery": "PHOTO_018",
           "image": "/demo-photos/1ccc9d75081508bdff243d51.jpg",
           "imageSource": {
@@ -837,7 +837,7 @@ export const HACKATHON_LIVES = [
       "futurePackage": {
         "title": "Academic Keepsakes",
         "date": "December 31, 2036",
-        "letter": "Dear self, looking back at this year in New York, the intensity of the work has been overwhelming. I hope the research we pushed through leads to something meaningful. The city has been a backdrop of constant motion, and I hope we found enough moments of stillness to keep our sanity. Keep going.",
+        "letter": "I still remember how badly I wanted to know where mathematics could take me. Now there are notebooks everywhere, and a view of New York from the train. Some days I cannot imagine doing anything else. Other days I wonder what happened to all the things I wanted to do outside mathematics. Both feelings are real.",
         "objects": [
           {
             "id": 1,
@@ -847,16 +847,7 @@ export const HACKATHON_LIVES = [
             "content": "A well-worn tan leather briefcase.",
             "meaning": "Carries my laptop and research notes daily; a staple of my work life.",
             "imageQuery": "PHOTO_009",
-            "links": [
-              {
-                "tab": "gallery",
-                "id": 1
-              }
-            ],
-            "link": {
-              "tab": "gallery",
-              "id": 1
-            },
+            "links": [],
             "image": "/demo-photos/396bb0746d7a903ea3e93449.jpg",
             "imageSource": {
               "provider": "Pixabay",
@@ -878,7 +869,12 @@ export const HACKATHON_LIVES = [
             "content": "A standard spiral-bound academic notebook.",
             "meaning": "Filled with complex mathematical derivations and meeting notes.",
             "imageQuery": "PHOTO_010",
-            "links": [],
+            "links": [
+              {
+                "tab": "notes",
+                "id": 1
+              }
+            ],
             "image": "/demo-photos/6088af14b49cf6685029bab9.jpg",
             "imageSource": {
               "provider": "Pixabay",
@@ -890,7 +886,11 @@ export const HACKATHON_LIVES = [
             "visualSubject": "notebook",
             "visualDescription": "A person in a classroom setting holding a spiral-bound notebook.",
             "visualStatus": "analyzed",
-            "photoReference": "PHOTO_010"
+            "photoReference": "PHOTO_010",
+            "link": {
+              "tab": "notes",
+              "id": 1
+            }
           },
           {
             "id": 3,
@@ -910,7 +910,16 @@ export const HACKATHON_LIVES = [
             "content": "Finalize manifold proof. Email department chair. Buy groceries.",
             "meaning": "A reminder of the constant pressure and tasks.",
             "imageQuery": "To-Do List",
-            "links": []
+            "links": [
+              {
+                "tab": "notes",
+                "id": 1
+              }
+            ],
+            "link": {
+              "tab": "notes",
+              "id": 1
+            }
           },
           {
             "id": 5,
@@ -928,11 +937,11 @@ export const HACKATHON_LIVES = [
       "wallet": {
         "currency": "USD",
         "openingBalance": 2000,
-        "otherIncome": 7500,
+        "otherIncome": 0,
         "otherExpenses": 0,
-        "income": 15000,
-        "expenses": 3498.5,
-        "balance": 13501.5,
+        "income": 7500,
+        "expenses": 3683.5,
+        "balance": 5816.5,
         "categories": [
           {
             "name": "Rent",
@@ -949,23 +958,20 @@ export const HACKATHON_LIVES = [
           {
             "name": "Transport",
             "amount": 130
+          },
+          {
+            "name": "Utilities",
+            "amount": 185
           }
         ],
         "transactions": [
           {
-            "name": "Rent",
-            "category": "Rent",
-            "amount": -3000,
-            "date": "2036-12-01",
-            "receiptId": null,
-            "id": 1
-          },
-          {
-            "name": "The Daily Grind",
-            "category": "Food",
-            "amount": -18.5,
-            "date": "2036-12-08",
-            "id": 2
+            "id": 7,
+            "name": "Utilities",
+            "category": "Utilities",
+            "amount": -185,
+            "date": "2036-12-18",
+            "receiptId": null
           },
           {
             "name": "University Bookstore",
@@ -974,6 +980,30 @@ export const HACKATHON_LIVES = [
             "date": "2036-12-10",
             "receiptId": null,
             "id": 3
+          },
+          {
+            "name": "The Daily Grind",
+            "category": "Food",
+            "amount": -18.5,
+            "date": "2036-12-08",
+            "id": 2,
+            "receiptId": 3
+          },
+          {
+            "name": "Grocery Store",
+            "category": "Food",
+            "amount": -200,
+            "date": "2036-12-07",
+            "receiptId": null,
+            "id": 6
+          },
+          {
+            "name": "Rent",
+            "category": "Rent",
+            "amount": -3000,
+            "date": "2036-12-01",
+            "receiptId": null,
+            "id": 1
           },
           {
             "name": "Subway Pass",
@@ -990,53 +1020,45 @@ export const HACKATHON_LIVES = [
             "date": "2036-12-01",
             "receiptId": null,
             "id": 5
-          },
-          {
-            "name": "Grocery Store",
-            "category": "Food",
-            "amount": -200,
-            "date": "2036-12-07",
-            "receiptId": null,
-            "id": 6
           }
         ],
         "financialSimulation": true
       },
       "weather": {
-        "temperature": 15,
-        "high": 18,
-        "low": 10,
+        "temperature": 2,
+        "high": 6,
+        "low": -2,
         "condition": "cloudy",
-        "feelsLike": 14,
-        "humidity": 70,
-        "wind": 10,
-        "sunrise": "07:00",
-        "sunset": "17:00",
+        "feelsLike": -1,
+        "humidity": 65,
+        "wind": 17,
+        "sunrise": "07:20",
+        "sunset": "16:39",
         "hourly": [
           {
             "time": "08:00",
-            "temperature": 12,
+            "temperature": -1,
             "condition": "cloudy"
           },
           {
             "time": "11:00",
-            "temperature": 15,
-            "condition": "partly cloudy"
+            "temperature": 3,
+            "condition": "cloudy"
           },
           {
             "time": "14:00",
-            "temperature": 18,
-            "condition": "sunny"
+            "temperature": 6,
+            "condition": "partly cloudy"
           },
           {
             "time": "17:00",
-            "temperature": 14,
+            "temperature": 4,
             "condition": "cloudy"
           },
           {
             "time": "20:00",
-            "temperature": 10,
-            "condition": "clear"
+            "temperature": 2,
+            "condition": "cloudy"
           }
         ]
       },
@@ -1404,35 +1426,35 @@ export const HACKATHON_LIVES = [
           "messages": [
             {
               "from": "them",
-              "text": "How is the island in December?"
+              "text": "How's the island in December?"
             },
             {
               "from": "me",
-              "text": "Quiet. Cold, but beautiful."
+              "text": "Quiet. Half the shops are closed."
             },
             {
               "from": "them",
-              "text": "Any regrets about not moving to Copenhagen?"
+              "text": "Do you ever wonder what New York would have been like?"
             },
             {
               "from": "me",
-              "text": "None. I need this stillness."
+              "text": "Sometimes. Especially when I miss mathematics."
             },
             {
               "from": "them",
-              "text": "I wish I had your courage."
+              "text": "You could still do maths there, you know."
             },
             {
               "from": "me",
-              "text": "It's not courage, just a different pace."
+              "text": "I know. I bought a second-hand textbook last week."
             },
             {
               "from": "them",
-              "text": "Well, enjoy it for me."
+              "text": "Some things never change."
             },
             {
               "from": "me",
-              "text": "I will."
+              "text": "Apparently not."
             }
           ]
         },
@@ -1580,7 +1602,7 @@ export const HACKATHON_LIVES = [
           "id": 4,
           "title": "Reflections",
           "date": "2036-12-20",
-          "content": "Five years here. It feels like a lifetime and a heartbeat all at once. I don't miss the noise of the city. I miss the people, but the space I have here is worth the trade. My hands are rougher, but my mind is much clearer."
+          "content": "The island is almost empty now. I spent the afternoon painting, then tried a problem from an old mathematics textbook. I still enjoy the feeling of getting stuck and suddenly seeing the solution. Maybe leaving academia would not mean leaving mathematics."
         },
         {
           "id": 5,
@@ -1610,7 +1632,7 @@ export const HACKATHON_LIVES = [
           "id": 3,
           "day": "04",
           "month": "DEC",
-          "title": "Market visit",
+          "title": "Market and pottery workshop",
           "time": "10:00",
           "type": "personal"
         },
@@ -1829,20 +1851,20 @@ export const HACKATHON_LIVES = [
         {
           "id": 1,
           "time": "07:00",
-          "caption": "Watching the fishing boats return.",
-          "imageQuery": "PHOTO_015",
-          "image": "/demo-photos/9fdcbc7c34678757721ce28e.jpg",
+          "caption": "An early walk along the harbor.",
+          "imageQuery": "PHOTO_012",
+          "image": "/demo-photos/4c6fc579a9555ac4fa8e388c.jpg",
           "imageSource": {
             "provider": "Pixabay",
-            "author": "Nordseher",
-            "authorUrl": "https://pixabay.com/users/Nordseher-6327161/",
-            "sourceUrl": "https://pixabay.com/photos/sea-lake-constance-port-pier-boats-4386497/",
+            "author": "JanClaus",
+            "authorUrl": "https://pixabay.com/users/JanClaus-2726111/",
+            "sourceUrl": "https://pixabay.com/photos/historic-center-old-city-marina-1700592/",
             "license": "Pixabay Content License"
           },
-          "visualSubject": "boats on water",
-          "visualDescription": "A row of sailboats moored on a calm, misty lake at dawn.",
+          "visualSubject": "Old Venetian Harbor",
+          "visualDescription": "The historic mosque and harbor front in Chania, Crete, with a stone-paved quay and a street lamp.",
           "visualStatus": "analyzed",
-          "photoReference": "PHOTO_015"
+          "photoReference": "PHOTO_012"
         },
         {
           "id": 2,
@@ -1902,17 +1924,22 @@ export const HACKATHON_LIVES = [
       "futurePackage": {
         "title": "Cretan Memories",
         "date": "December 31, 2036",
-        "letter": "Dear self, I hope you are still finding the light. Life here is simple, but it is mine. The wind still blows, the olives are still harvested, and the sea remains the same. Keep painting, keep swimming, and remember that you chose this peace for a reason. Don't worry about the future too much; it will come regardless of your planning. Just breathe.",
+        "letter": "The sea is colder than I imagined in winter. There is paint on the kitchen table, and the terrace gate still needs fixing. Money is sometimes a problem. But yesterday I spent three hours drawing without checking the time. I had forgotten what that felt like. I am still figuring out how much uncertainty I can live with.",
         "objects": [
           {
             "id": 1,
             "kind": "physical",
             "title": "Ceramic bowl",
             "date": "2036-12-10",
-            "content": "A small, hand-shaped clay bowl with a rustic finish.",
-            "meaning": "A reminder of the local craft and the slow process of creation.",
+            "content": "A small clay bowl I shaped during a pottery workshop near the local market.",
+            "meaning": "My first attempt at pottery. A reminder that making something slowly can be enough.",
             "imageQuery": "PHOTO_009",
-            "links": [],
+            "links": [
+              {
+                "tab": "calendar",
+                "id": 3
+              }
+            ],
             "image": "/demo-photos/45a474d11c95177978f38979.jpg",
             "imageSource": {
               "provider": "Pixabay",
@@ -1924,7 +1951,11 @@ export const HACKATHON_LIVES = [
             "visualSubject": "ceramic bowl",
             "visualDescription": "A person's hands shaping a wet clay bowl on a pottery wheel.",
             "visualStatus": "analyzed",
-            "photoReference": "PHOTO_009"
+            "photoReference": "PHOTO_009",
+            "link": {
+              "tab": "calendar",
+              "id": 3
+            }
           },
           {
             "id": 2,
@@ -1932,9 +1963,18 @@ export const HACKATHON_LIVES = [
             "title": "Sketchbook",
             "date": "2036-12-30",
             "content": "A well-worn spiral-bound sketchbook filled with watercolor studies.",
-            "meaning": "The primary record of my artistic journey on the island.",
+            "meaning": "Contains the colour studies and painting ideas recorded in my phone.",
             "imageQuery": "PHOTO_010",
-            "links": [],
+            "links": [
+              {
+                "tab": "notes",
+                "id": 1
+              },
+              {
+                "tab": "gallery",
+                "id": 5
+              }
+            ],
             "image": "/demo-photos/7794a4d984506b24af78a4dd.jpg",
             "imageSource": {
               "provider": "Pixabay",
@@ -1946,7 +1986,11 @@ export const HACKATHON_LIVES = [
             "visualSubject": "sketchbook",
             "visualDescription": "A spiral-bound sketchbook on a wooden surface with watercolor paints and brushes.",
             "visualStatus": "analyzed",
-            "photoReference": "PHOTO_010"
+            "photoReference": "PHOTO_010",
+            "link": {
+              "tab": "notes",
+              "id": 1
+            }
           },
           {
             "id": 3,
@@ -1956,17 +2000,35 @@ export const HACKATHON_LIVES = [
             "content": "Art Supplies Shop: Brushes (15.00), Paper (12.00), Paints (20.00). Total: 47.00 EUR. Paid by cash.",
             "meaning": "The cost of maintaining my creative outlet.",
             "imageQuery": "Art Supply Receipt",
-            "links": []
+            "links": [
+              {
+                "tab": "messages",
+                "id": 4
+              }
+            ],
+            "link": {
+              "tab": "messages",
+              "id": 4
+            }
           },
           {
             "id": 4,
             "kind": "note",
             "title": "Eleni's Recipe",
             "date": "2036-12-08",
-            "content": "Handwritten recipe for local Cretan bread, given to me by Eleni.",
+            "content": "500 g flour, 320 ml warm water, yeast, salt and two spoonfuls of olive oil. Let the dough rest until doubled. Eleni says not to rush it.",
             "meaning": "A symbol of the friendship and community I found here.",
             "imageQuery": "Eleni's Recipe",
-            "links": []
+            "links": [
+              {
+                "tab": "messages",
+                "id": 1
+              }
+            ],
+            "link": {
+              "tab": "messages",
+              "id": 1
+            }
           },
           {
             "id": 5,
@@ -1976,7 +2038,16 @@ export const HACKATHON_LIVES = [
             "content": "A vintage-style postcard of the Chania harbor, kept as a souvenir.",
             "meaning": "A reminder of the place that became my home.",
             "imageQuery": "Harbor View",
-            "links": []
+            "links": [
+              {
+                "tab": "places",
+                "id": 2
+              }
+            ],
+            "link": {
+              "tab": "places",
+              "id": 2
+            }
           }
         ],
         "polaroids": []
@@ -1987,8 +2058,8 @@ export const HACKATHON_LIVES = [
         "otherIncome": 0,
         "otherExpenses": 0,
         "income": 200,
-        "expenses": 150,
-        "balance": 1550,
+        "expenses": 595,
+        "balance": 1105,
         "categories": [
           {
             "name": "Food",
@@ -1997,40 +2068,24 @@ export const HACKATHON_LIVES = [
           {
             "name": "Supplies",
             "amount": 70
+          },
+          {
+            "name": "Housing",
+            "amount": 380
+          },
+          {
+            "name": "Utilities",
+            "amount": 65
           }
         ],
         "transactions": [
           {
-            "name": "Market",
-            "category": "Food",
-            "amount": -40,
-            "date": "2036-12-04",
-            "receiptId": null,
-            "id": 1
-          },
-          {
-            "name": "Art Shop",
+            "name": "Supplies",
             "category": "Supplies",
-            "amount": -47,
-            "date": "2036-12-12",
+            "amount": -23,
+            "date": "2036-12-29",
             "receiptId": null,
-            "id": 2
-          },
-          {
-            "name": "Cafe",
-            "category": "Food",
-            "amount": -10,
-            "date": "2036-12-15",
-            "receiptId": null,
-            "id": 3
-          },
-          {
-            "name": "Harvest Pay",
-            "category": "Income",
-            "amount": 200,
-            "date": "2036-12-20",
-            "receiptId": null,
-            "id": 4
+            "id": 6
           },
           {
             "name": "Market",
@@ -2041,29 +2096,89 @@ export const HACKATHON_LIVES = [
             "id": 5
           },
           {
-            "name": "Supplies",
-            "category": "Supplies",
-            "amount": -23,
-            "date": "2036-12-29",
+            "name": "Harvest Pay",
+            "category": "Income",
+            "amount": 200,
+            "date": "2036-12-20",
             "receiptId": null,
-            "id": 6
+            "id": 4
+          },
+          {
+            "name": "Cafe",
+            "category": "Food",
+            "amount": -10,
+            "date": "2036-12-15",
+            "receiptId": null,
+            "id": 3
+          },
+          {
+            "id": 8,
+            "name": "Utilities",
+            "category": "Utilities",
+            "amount": -65,
+            "date": "2036-12-15",
+            "receiptId": null
+          },
+          {
+            "name": "Art Shop",
+            "category": "Supplies",
+            "amount": -47,
+            "date": "2036-12-12",
+            "receiptId": 3,
+            "id": 2
+          },
+          {
+            "name": "Market",
+            "category": "Food",
+            "amount": -40,
+            "date": "2036-12-04",
+            "receiptId": null,
+            "id": 1
+          },
+          {
+            "id": 7,
+            "name": "Cottage Rent",
+            "category": "Housing",
+            "amount": -380,
+            "date": "2036-12-01",
+            "receiptId": null
           }
         ],
         "financialSimulation": true
       },
       "weather": {
-        "temperature": 15,
-        "high": 18,
-        "low": 10,
-        "condition": "cloudy",
-        "feelsLike": 14,
-        "humidity": 70,
-        "wind": 10,
-        "sunrise": "07:00",
-        "sunset": "17:00",
+        "temperature": 12,
+        "high": 16,
+        "low": 9,
+        "condition": "partly cloudy",
+        "feelsLike": 10,
+        "humidity": 72,
+        "wind": 19,
+        "sunrise": "07:31",
+        "sunset": "17:19",
         "hourly": [
           {
             "time": "08:00",
+            "temperature": 10,
+            "condition": "cloudy"
+          },
+          {
+            "time": "11:00",
+            "temperature": 14,
+            "condition": "partly cloudy"
+          },
+          {
+            "time": "14:00",
+            "temperature": 16,
+            "condition": "sunny"
+          },
+          {
+            "time": "17:00",
+            "temperature": 14,
+            "condition": "partly cloudy"
+          },
+          {
+            "time": "20:00",
             "temperature": 12,
             "condition": "cloudy"
           }
