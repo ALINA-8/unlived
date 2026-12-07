@@ -13,7 +13,7 @@ const router = express.Router();
 
 const LIFE_IDS = ["A", "B", "C"];
 
-const TEXT_CONCURRENCY = 2;
+const TEXT_CONCURRENCY = 1;
 
 let activeGeneration = false;
 

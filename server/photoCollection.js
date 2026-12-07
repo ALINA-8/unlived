@@ -49,7 +49,7 @@ function shuffle(items) {
   return result;
 }
 
-const BATCH_SIZE = 16;
+const BATCH_SIZE = 12;
 
 const CONCURRENCY = 2;
 const MAX_ROUNDS = 3;
@@ -111,6 +111,51 @@ Direction: ${direction}
 
 Choose a plausible location and lifestyle.
 Respect the requested direction.
+
+MANDATORY PATH ISOLATION:
+
+The user context may describe several mutually
+exclusive future possibilities.
+
+The assigned direction identifies exactly ONE.
+
+Resolve the assigned option before choosing
+the location, lifestyle and photographs.
+
+Never combine the other alternative with this one.
+
+If path A concerns Norway and path B concerns
+Barcelona, path B must not contain Norwegian
+cities, landscapes or Norwegian daily routines.
+
+This is an illustrative example, not a default
+location or profession.
+
+Choose one coherent primary city and country.
+
+All geographically specific searches must
+belong to that life.
+
+The alternative options are not a travel itinerary.
+
+Choose two genuinely different personal objects
+related to the selected lifestyle.
+
+Do not use two variations of the same object.
+
+Prefer specific, visually recognizable objects
+over piles, collections or generic stock imagery.
+
+
+The Direction above is binding.
+Generate ONE life only.
+Do not combine competing alternatives.
+If the user names multiple countries or occupations,
+select only those belonging to this direction.
+Do not default to Copenhagen or any other city.
+Keep all places and daily activities geographically
+consistent with the chosen location.
+
 
 Do not generate a story or memories.
 
@@ -265,40 +310,33 @@ async function compactVisual101(visual) {
 
 // FAST_PHOTO_1012
 
-async function inspectCandidates(candidates, context) {
-  const strict = candidates.filter(photo =>
-    ["gallery", "physical"].includes(photo.role)
-  );
 
-  const fast = candidates
-    .filter(photo =>
-      ["place", "day", "cover"].includes(photo.role)
-      && photo.image
-    )
-    .map(photo => ({
-      ...photo,
-      subject: photo.query || "Everyday surroundings",
-      description: "",
-      category: photo.role,
-      subjectKey: photo.query,
-      sceneKey: photo.query,
-      locationCertain: false,
-      visualStatus: "search-match",
-      relevance: 2
-    }));
+async function inspectCandidates(candidates, context) {
+  const priority = {
+    physical: 0,
+    day: 1,
+    place: 2,
+    cover: 3,
+    gallery: 4
+  };
+
+  const ordered = [...candidates]
+    .filter(photo => photo.image)
+    .sort((a, b) =>
+      (priority[a.role] ?? 5) -
+      (priority[b.role] ?? 5)
+    );
 
   console.log(
-    "[Fast Photos 10.1.2]",
-    "Skipping Gemini for",
-    fast.length,
-    "secondary photographs"
+    "[Visual Quality 10.8]",
+    "Inspecting all photo categories:",
+    ordered.length
   );
 
-  const inspected = strict.length
-    ? await inspectCandidatesStrict(strict, context)
-    : [];
-
-  return [...inspected, ...fast];
+  return inspectCandidatesStrict(
+    ordered,
+    context
+  );
 }
 
 async function inspectCandidatesStrict(
@@ -649,6 +687,66 @@ function isSimilarSubject(a, b) {
 
 // PHOTO_REBALANCE_833
 
+
+function physicalObjectFamily1011(photo) {
+  const subject = normalizeKey([
+    photo.subject,
+    photo.subjectKey,
+    photo.category
+  ].filter(Boolean).join(" "));
+
+  const families = [
+    ["keys", /\b(key|keys|keyring|keychain|keychains)\b/],
+    ["camera", /\b(camera|cameras|dslr)\b/],
+    ["notebook", /\b(notebook|notebooks|journal|diary|sketchbook)\b/],
+    ["book", /\b(book|books|paperback|hardback)\b/],
+    ["bag", /\b(bag|backpack|rucksack|handbag|tote)\b/],
+    ["cup", /\b(mug|mugs|cup|cups|teacup)\b/],
+    ["watch", /\b(watch|wristwatch|timepiece)\b/],
+    ["pen", /\b(pen|pencil|pens|pencils)\b/],
+    ["jewelry", /\b(necklace|bracelet|pendant|jewelry|jewellery)\b/],
+    ["wallet", /\b(wallet|purse|cardholder)\b/],
+    ["headphones", /\b(headphones|earphones|earbuds)\b/],
+    ["compass", /\b(compass)\b/],
+    ["glasses", /\b(glasses|spectacles|sunglasses)\b/],
+    ["instrument", /\b(guitar|violin|ukulele|mandolin)\b/]
+  ];
+
+  for (const [family, pattern] of families) {
+    if (pattern.test(subject)) return family;
+  }
+
+  return normalizeKey(
+    photo.subjectKey || photo.subject
+  );
+}
+
+function duplicatePhysical1011(a, b) {
+  const first = physicalObjectFamily1011(a);
+  const second = physicalObjectFamily1011(b);
+
+  return (
+    Boolean(first && second && first === second) ||
+    isSimilarSubject(a, b)
+  );
+}
+
+function validPhysical1011(photo) {
+  const description = normalizeKey([
+    photo.subject,
+    photo.description
+  ].filter(Boolean).join(" "));
+
+  if (
+    /\b(pile of|heap of|assortment of|collection of|scattered|collage|shop display|store display)\b/
+      .test(description)
+  ) {
+    return false;
+  }
+
+  return Boolean(photo.subject && photo.image);
+}
+
 function selectDiversePhotos(existing, candidates) {
   const result = [...existing];
 
@@ -719,6 +817,24 @@ function selectDiversePhotos(existing, candidates) {
           photo => photo.image === candidate.image
         )
       ) continue;
+
+
+      if (role === "physical") {
+        if (!validPhysical1011(candidate)) continue;
+
+        if (
+          current.some(item =>
+            duplicatePhysical1011(item, candidate)
+          )
+        ) {
+          console.log(
+            "[10.11] Duplicate object rejected:",
+            candidate.subject
+          );
+
+          continue;
+        }
+      }
 
       result.push(candidate);
     }
@@ -813,13 +929,13 @@ async function collectLifePhotos(
 
       const missing = count - existing;
 
-      if (round > 0) {
-        if (!["gallery", "physical"].includes(role))
-          continue;
+      
+if (round > 0) {
+  // Recover every missing photo category.
+  // Never borrow unrelated gallery images.
+  if (missing <= 0) continue;
+}
 
-        if (role === "gallery" && existing >= 6)
-          continue;
-      }
       const queries = plan.queries[role];
 
       // Main archive photographs come first.
@@ -850,6 +966,28 @@ async function collectLifePhotos(
 
     if (!jobs.length) break;
 
+    if (round > 0) {
+      const priority1012 = {
+        physical: 0,
+        place: 1,
+        day: 2,
+        gallery: 3,
+        cover: 4
+      };
+
+      jobs.sort(
+        (a, b) =>
+          priority1012[a.role] -
+          priority1012[b.role]
+      );
+
+      console.log(
+        "[10.12] Recovering missing photos:",
+        jobs.map(job => job.role)
+      );
+    }
+
+
 
     if (round > 0) {
       const fallbackThemes = [
@@ -871,20 +1009,40 @@ async function collectLifePhotos(
         Math.random() * fallbackThemes.length
       );
 
-      const physicalThemes = [
-        "personal notebook",
-        "keyring keys",
-        "ceramic coffee mug",
-        "canvas tote bag",
-        "paperback book",
-        "wristwatch",
-        "headphones",
-        "fountain pen",
-        "wallet",
-        "small souvenir"
-      ];
+      
+const physicalThemes = [
+  "personal notebook",
+  "ceramic coffee mug",
+  "canvas backpack",
+  "paperback book",
+  "wristwatch",
+  "headphones",
+  "fountain pen",
+  "wallet",
+  "small compass",
+  "camera strap",
+  "personal necklace",
+  "small binoculars"
+].filter(query =>
+  !photos.some(photo =>
+    photo.role === "physical" &&
+    duplicatePhysical1011(photo, {
+      subject: query
+    })
+  )
+);
 
-      let physicalIndex = 0;
+
+      
+let physicalIndex = 0;
+
+if (!physicalThemes.length) {
+  physicalThemes.push(
+    "small wooden keepsake",
+    "personal sunglasses"
+  );
+}
+
 
       for (const job of jobs) {
         if (job.role !== "physical") continue;
@@ -995,6 +1153,12 @@ async function collectLifePhotos(
 // ==========================================
 
 function photoInventoryPrompt(collection) {
+
+  const canonicalContext1011 = JSON.stringify(
+    collection.context || {}
+  );
+
+
   const inventory = collection.photos.map(
     photo => ({
       id: photo.id,
@@ -1017,6 +1181,36 @@ function photoInventoryPrompt(collection) {
   }
 
   return `
+
+MANDATORY PHOTO AND STORY ALIGNMENT:
+
+Every photographed My Day activity must be
+based on the actual visible subject of its
+assigned photograph.
+
+A photograph of the sea cannot illustrate
+reading inside a bookshop.
+
+A photograph of a bookshop cannot illustrate
+sketching a lighthouse.
+
+A photograph of a waterfront cannot illustrate
+cycling unless cycling is actually visible.
+
+For every day entry with a photograph:
+- Use a unique DAY photo reference.
+- Write the activity after reading its visible
+  subject and description.
+- Never assign photographs by list position.
+- Never borrow unrelated gallery photographs.
+
+Apply the same rules to saved places.
+
+If no suitable photograph exists, leave its
+image reference empty rather than inventing
+a visual connection.
+
+
 =========================================
 FINAL PHOTO FIRST CONTRACT — 8.2
 =========================================
@@ -1028,6 +1222,31 @@ The photographs have ALREADY been found
 and visually inspected.
 
 Do not invent new photographic subjects.
+
+
+CANONICAL LIFE CONTEXT:
+
+${canonicalContext1011}
+
+The selected location and lifestyle are binding
+for this archive.
+
+Do not combine mutually exclusive user options.
+
+All places, daily activities, conversations,
+financial details and physical memories must
+belong to this selected future.
+
+Do not change the location simply to accommodate
+an unrelated photograph.
+
+Every physical object must have a distinct
+identity and plausible personal significance.
+
+Do not assign the same photograph or subject
+to two different physical memories.
+
+Never invent a replacement photograph.
 
 GENERAL CONTEXT:
 ${JSON.stringify(collection.context)}
@@ -1179,76 +1398,13 @@ Return the original required JSON schema.
 // ==========================================
 
 
+
 function bindCollection(life, collection, rawLife) {
-  const result = bindCollectionOriginal1012(
+  return bindCollectionOriginal1012(
     life,
     collection,
     rawLife
   );
-
-  const archive = result?.archive;
-
-  if (!archive) return result;
-
-  const photos = Array.isArray(collection?.photos)
-    ? collection.photos.filter(p => p.image)
-    : [];
-
-  const gallery = photos.filter(
-    p => p.role === "gallery"
-  );
-
-  function fill(items, role) {
-    if (!Array.isArray(items)) return;
-
-    const preferred = photos.filter(
-      p => p.role === role
-    );
-
-    const pool = [
-      ...preferred,
-      ...gallery
-    ];
-
-    const used = new Set(
-      items.map(item => item.image).filter(Boolean)
-    );
-
-    for (const item of items) {
-      if (
-        item.image &&
-        !item.image.includes("photo-unavailable")
-      ) continue;
-
-      const photo = pool.find(
-        p => !used.has(p.image)
-      ) || pool[0];
-
-      if (!photo) continue;
-
-      item.image = photo.image;
-      item.imageSource = photo.imageSource;
-      item.visualStatus = "illustrative";
-      item.locationCertain = false;
-
-      used.add(photo.image);
-    }
-  }
-
-  fill(archive.places, "place");
-  fill(archive.day, "day");
-
-  console.log("[Fast Photos 10.1.2]", {
-    places: archive.places?.filter(
-      p => p.image
-    ).length || 0,
-
-    day: archive.day?.filter(
-      p => p.image
-    ).length || 0
-  });
-
-  return result;
 }
 
 function bindCollectionOriginal1012(
@@ -1274,8 +1430,8 @@ function bindCollectionOriginal1012(
     if (!item) return false;
 
     const reference =
-      rawItem?.imageQuery ||
       item.imageQuery ||
+      rawItem?.imageQuery ||
       "";
 
     const photo = photos.get(
@@ -1326,13 +1482,42 @@ function bindCollectionOriginal1012(
   const archive = life.archive;
   const rawArchive = rawLife?.archive || {};
 
+
   function bindList(items, originals, role) {
-    array(items).forEach((item, index) => {
-      bind(
-        item,
-        array(originals)[index],
-        role
-      );
+    const source = array(originals);
+
+    const normalize = value =>
+      String(value || "").trim().toLowerCase();
+
+    const label = item => normalize(
+      item?.title ||
+      item?.name ||
+      item?.activity ||
+      item?.caption ||
+      item?.description
+    );
+
+    array(items).forEach(item => {
+      const matches = source.filter(raw => {
+        if (!label(item)) return false;
+
+        if (label(raw) !== label(item)) {
+          return false;
+        }
+
+        if (item.time && raw.time) {
+          return item.time === raw.time;
+        }
+
+        return true;
+      });
+
+      const rawItem =
+        matches.length === 1
+          ? matches[0]
+          : null;
+
+      bind(item, rawItem, role);
     });
   }
 
@@ -1530,9 +1715,43 @@ function bindCollectionOriginal1012(
     life.visualReport
   );
 
+  life.visualReport.places = array(
+    archive.places
+  ).filter(item => item.image).length;
+
+  life.visualReport.day = array(
+    archive.day
+  ).filter(item => item.image).length;
+
+  life.visualReport.cover = Boolean(
+    life.image
+  );
+
   life.visualReport.complete =
-    life.visualReport.gallery >= 6 &&
-    life.visualReport.physical >= 2;
+    life.visualReport.gallery >= TARGETS.gallery &&
+    life.visualReport.physical >= TARGETS.physical &&
+    life.visualReport.places >= TARGETS.place &&
+    life.visualReport.day >= TARGETS.day &&
+    life.visualReport.cover;
+
+  life.visualReport.missing = {
+    gallery: Math.max(
+      0,
+      TARGETS.gallery - life.visualReport.gallery
+    ),
+    physical: Math.max(
+      0,
+      TARGETS.physical - life.visualReport.physical
+    ),
+    places: Math.max(
+      0,
+      TARGETS.place - life.visualReport.places
+    ),
+    day: Math.max(
+      0,
+      TARGETS.day - life.visualReport.day
+    )
+  };
 
   console.log(
     "[Archive completeness]",

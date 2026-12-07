@@ -1,5 +1,11 @@
 
 const {
+  MODELS: GROQ_MODELS,
+  generateGroq
+} = require("./groqEngine");
+
+
+const {
   collectLifePhotos,
   clearReleasePhotoCache,
   photoInventoryPrompt,
@@ -54,7 +60,7 @@ const MODELS = [
 
 const LIFE_IDS = ["A", "B", "C"];
 
-const MAX_ATTEMPTS = 3;
+const MAX_ATTEMPTS = MODELS.length + GROQ_MODELS.length;
 
 const blockedModels = new Map();
 
@@ -64,7 +70,92 @@ const blockedModels = new Map();
 
 // UNLIVED INTENT ENGINE 6.0
 
+
+// UNLIVED 10.12 — Independent life inputs
+
+function isolateLifeInput1012(input, id) {
+  if (
+    input.explorationMode !== "decision" ||
+    !["A", "B"].includes(id)
+  ) {
+    return input;
+  }
+
+  const selected = String(
+    id === "A"
+      ? input.firstOption || ""
+      : input.secondOption || ""
+  ).trim();
+
+  if (!selected) {
+    return input;
+  }
+
+  const isolated = {
+    ...input,
+
+    decision: selected,
+
+    firstOption: selected,
+
+    secondOption: "",
+
+    selectedOption: selected,
+
+    selectedPath: id
+  };
+
+  console.log(
+    "[10.12] Selected path",
+    id,
+    selected
+  );
+
+  return isolated;
+}
+
 function getDirection(input, id) {
+
+  if (input.selectedOption) {
+    return `
+ASSIGNED PATH ${id}
+
+SELECTED OPTION:
+${input.selectedOption}
+
+PERSONAL CONTEXT:
+${JSON.stringify(input)}
+
+The selected option is the only future
+that may be developed in this archive.
+
+The explicit destination, profession,
+lifestyle and other stated constraints
+are binding.
+
+If a city is explicitly requested,
+use that city, not a substitute.
+
+If a country is explicitly requested,
+do not relocate the life elsewhere.
+
+Personal interests may influence ordinary
+activities but must not override the
+selected option.
+
+Generate one coherent fictional future.
+
+Do not introduce a competing alternative.
+
+Use the same selected location and lifestyle
+for photography, relationships, finances,
+daily activities and personal memories.
+
+Return the requested JSON.
+`;
+  }
+
+
   const context = JSON.stringify(input);
 
   const directions = input.explorationMode === "explore"
@@ -701,6 +792,9 @@ async function generateSingleLife(
     );
   }
 
+  
+  input = isolateLifeInput1012(input, id);
+
   const started = Date.now();
 
   const time = getArchiveTime(
@@ -728,14 +822,28 @@ async function generateSingleLife(
   const prompt = buildSinglePrompt(
     input,
     id
-  ) + "\n\n" + photoInventoryPrompt(collection);
+  ) + "\n\n" + photoInventoryPrompt(collection)
+    + "\n\nBINDING LIFE CONTEXT: "
+    + JSON.stringify(collection.context)
+    + "\nSELECTED DIRECTION: "
+    + getDirection(input, id)
+    + "\nFollow this alternative only. "
+    + "Do not merge competing alternatives. "
+    + "Keep the archive location consistent "
+    + "with the selected photographic context.";
 
 
   let lastError;
   let attempts = 0;
   let validationRetried = false;
 
-  for (const model of MODELS) {
+  
+for (const model of [
+  ...MODELS,
+  ...(process.env.GROQ_API_KEY
+    ? GROQ_MODELS
+    : [])
+]) {
     signal?.throwIfAborted();
     if (attempts >= MAX_ATTEMPTS) {
       break;
@@ -770,7 +878,13 @@ async function generateSingleLife(
       const requestStarted = Date.now();
 
       response =
-        await ai.models.generateContent({
+        GROQ_MODELS.includes(model)
+        ? await generateGroq(
+            model,
+            prompt,
+            signal
+          )
+        : await ai.models.generateContent({
           model,
           contents: prompt,
           config: {
@@ -792,7 +906,7 @@ async function generateSingleLife(
         });
 
       console.log(
-        `[Life ${id}] Gemini response: ${
+        `[Life ${id}] AI response: ${
           (
             (Date.now() - requestStarted) /
             1000

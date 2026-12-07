@@ -1,3 +1,9 @@
+const { requestGroqVision } = require("./groqVision");
+
+const {
+  generateGroqFallback
+} = require("./groqEngine");
+
 
 require("dotenv").config();
 
@@ -224,7 +230,74 @@ function removeImage(item) {
 const visualCooldown10 = new Map();
 
 async function requestJSON(parts, signal) {
-  let lastError;
+
+  const hasImages = parts.some(
+    part => Boolean(part.inlineData || part.fileData)
+  );
+
+  if (
+    !hasImages &&
+    process.env.GROQ_API_KEY
+  ) {
+    try {
+      console.log("[10.11] Groq text planning");
+
+      const result = await generateGroqFallback(
+        parts.map(part => part.text || "").join("\n\n"),
+        signal
+      );
+
+      return JSON.parse(jsonrepair(result.text));
+
+    } catch (error) {
+      if (signal?.aborted) throw error;
+
+      console.warn(
+        "[10.11] Planning fallback:",
+        error.message
+      );
+    }
+  }
+
+  if (hasImages) {
+    parts = parts.map((part, index) => {
+      if (index !== 0 || !part.text) return part;
+
+      return {
+        ...part,
+        text: part.text + `
+
+STRICT VISUAL QUALITY:
+
+For physical objects:
+Accept one recognizable individual personal object.
+Reject piles of unrelated objects, shop displays,
+collages and ambiguous closeups.
+Describe the actual visible object.
+Use a consistent subject category.
+
+For places:
+Reject images that contradict the selected location.
+Do not claim exact geographic identification
+unless supported by the image and search context.
+
+For daily activities:
+The visible activity or environment must match
+the requested activity.
+A beach is not a bookshop.
+A landscape is not a person editing photographs.
+
+For gallery:
+Ordinary plausible photographs are welcome.
+Reject unrelated subjects and contradictory geography.
+
+Preserve the requested JSON response structure.
+`
+      };
+    });
+  }
+
+let lastError;
 
   for (const model of MODELS) {
     signal?.throwIfAborted();
@@ -283,6 +356,54 @@ async function requestJSON(parts, signal) {
         model,
         error.message
       );
+    }
+  }
+
+
+  if (hasImages && process.env.GROQ_API_KEY) {
+    try {
+      console.log("[10.11] Groq vision fallback");
+
+      return await requestGroqVision(parts, signal);
+
+    } catch (error) {
+      if (signal?.aborted) throw error;
+
+      lastError = error;
+
+      console.warn(
+        "[10.11] Vision unavailable:",
+        error.message
+      );
+    }
+  }
+
+  // Groq handles text-only planning.
+  // Never pretend that a text model inspected photos.
+
+  if (
+    process.env.GROQ_API_KEY &&
+    parts.every(part =>
+      typeof part.text === "string" &&
+      !part.inlineData &&
+      !part.fileData
+    )
+  ) {
+    try {
+      console.log("[Groq] Text planning fallback");
+
+      const response = await generateGroqFallback(
+        parts.map(part => part.text).join("\\n\\n"),
+        signal
+      );
+
+      return JSON.parse(
+        jsonrepair(response.text)
+      );
+
+    } catch (error) {
+      if (signal?.aborted) throw error;
+      lastError = error;
     }
   }
 

@@ -14,7 +14,7 @@ const blockedUntil = new Map();
 const requestHistory = new Map();
 
 const HOURLY_LIMITS = {
-  pixabay: 60,
+  pixabay: 90,
   unsplash: 15,
   openverse: 30,
   wikimedia: 40
@@ -410,6 +410,10 @@ async function searchProvider(name, query) {
   try {
 
     if (!reserveProviderRequest(name)) {
+      console.warn(
+        "[10.12] Internal hourly limit:",
+        name
+      );
       return [];
     }
 
