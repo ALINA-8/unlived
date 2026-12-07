@@ -44,7 +44,7 @@ function reserveProviderRequest(name) {
 async function request(url, options = {}) {
   const response = await fetch(url, {
     ...options,
-    signal: AbortSignal.timeout(10000)
+    signal: AbortSignal.timeout(4000)
   });
 
   if (!response.ok) {
@@ -429,6 +429,28 @@ async function searchProvider(name, query) {
     return validResults;
 
   } catch (error) {
+
+    // UNLIVED 10.5 — Provider circuit breaker
+
+    const temporaryFailure =
+      error.name === "TimeoutError" ||
+      error.name === "AbortError" ||
+      error.name === "TypeError" ||
+      [500, 502, 503, 504].includes(
+        Number(error.status)
+      );
+
+    if (temporaryFailure) {
+      blockedUntil.set(
+        name,
+        Date.now() + 3 * 60 * 1000
+      );
+
+      console.warn(
+        `[${name}] Paused for 3 minutes`
+      );
+    }
+
     if (
       error.status === 429 ||
       error.status === 403

@@ -730,7 +730,7 @@ function selectDiversePhotos(existing, candidates) {
 
 const releasePhotoCache = new Map();
 
-const RELEASE_CACHE_TTL = 10 * 60 * 1000;
+const RELEASE_CACHE_TTL = 30 * 60 * 1000;
 const RELEASE_CACHE_LIMIT = 4;
 
 function releasePhotoKey(input, direction) {
