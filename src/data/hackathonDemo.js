@@ -1,1149 +1,2111 @@
-/* =========================================
-   UNLIVED 4.4 — HACKATHON DEMO
-========================================= */
+// UNLIVED 10.12 - Prepared Hackathon Demo
 
 export const DEMO_SETTINGS = {
-  explorationMode: "decision",
-
-  decision:
-    "Should I move abroad and start a new chapter, or build my future where I already belong?",
-
-  firstOption:
-    "Move abroad and build an independent life",
-
-  secondOption:
-    "Stay and develop my existing relationships and career",
-
-  interests: "",
-
-  horizonMonths: 60
+  "explorationMode": "decision",
+  "decision": "What kind of life would make me feel truly free?",
+  "firstOption": "Move to New York and pursue a demanding career as a mathematical researcher at a university.",
+  "secondOption": "Live a minimalist life on the island of Crete, Greece, working only occasional seasonal jobs and spending most of my time painting, swimming and exploring nature.",
+  "interests": "I love mathematics, art, solitude and travelling. I am intellectually curious but dislike pressure and competition. I value independence more than social status. I do not want success to be defined only by my career.",
+  "horizonMonths": 120,
+  "lifeCount": 2
 };
-
-/* =========================================
-   DEMO PHOTOGRAPHS
-========================================= */
-
-const images = {
-  north:
-    "/demo-photos/fde54d0c57e60a95.jpg",
-
-  home:
-    "/demo-photos/e1e016bd4c5597fd.jpg",
-
-  south:
-    "/demo-photos/c36a45534a6569b4.jpg",
-
-  coffee:
-    "/demo-photos/872f4aade93350fe.jpg",
-
-  desk:
-    "/demo-photos/c106e73c4116555a.jpg",
-
-  books:
-    "/demo-photos/3ca07866df34affe.jpg",
-
-  street:
-    "/demo-photos/e9a281ec506d989d.jpg",
-
-  dinner:
-    "/demo-photos/1496fbf18c5d0559.jpg",
-
-  art:
-    "/demo-photos/fce76783c6d18552.jpg"
-};
-
-const DATE = "29 November 2031";
-
-/* =========================================
-   LIFE 01 — COPENHAGEN
-========================================= */
-
-const north = {
-  id: "demo-north-2031",
-
-  title: "A Northern Beginning",
-
-  subtitle: "Copenhagen, Denmark",
-
-  description:
-    "You chose independence. Five years later, you have built a quiet life in a city that once felt unfamiliar.",
-
-  detail:
-    "A life shaped by independence, curiosity, and the slow process of finding belonging somewhere new.",
-
-  image: images.north,
-
-  tag: "THE INDEPENDENT LIFE",
-
-  generated: true,
-
-  archive: {
-    location: "Copenhagen, Denmark",
-
-    date: DATE,
-
-    dayDate: DATE,
-
-    localTime: "20:00",
-
-    deviceTime: "20:00",
-
-    description:
-      "A small apartment, a bicycle by the entrance, a job you worked hard to earn. Some evenings feel wonderfully free. Others make you miss the people you left behind.",
-
-    gallery: [
-      {
-        id: 1,
-        title: "The city before work",
-        date: "24 November 2031",
-        image: images.north,
-        description:
-          "Five years ago, these streets were unfamiliar. Now you know which corners are sheltered from the wind."
-      },
-      {
-        id: 2,
-        title: "Saturday morning",
-        date: "22 November 2031",
-        image: images.coffee,
-        description:
-          "Coffee, a book, and absolutely no plans until noon."
-      },
-      {
-        id: 3,
-        title: "My little workspace",
-        date: "19 November 2031",
-        image: images.desk,
-        description:
-          "The desk where you finished your first independent project."
-      },
-      {
-        id: 4,
-        title: "A place to disappear",
-        date: "16 November 2031",
-        image: images.books,
-        description:
-          "The library has become your favourite place on difficult days."
-      }
-    ],
-
-    messages: [
-      {
-        id: 1,
-        person: "Emma",
-        initials: "E",
-        time: "18:42",
-        messages: [
-          {
-            from: "them",
-            text:
-              "Are you still coming to dinner tomorrow?"
-          },
-          {
-            from: "me",
-            text:
-              "Yes! I'll bring something."
-          },
-          {
-            from: "them",
-            text:
-              "Just bring yourself. You work too much."
-          },
-          {
-            from: "me",
-            text:
-              "Fair enough. See you tomorrow."
-          }
-        ]
-      },
-      {
-        id: 2,
-        person: "Marta",
-        initials: "M",
-        time: "16:15",
-        messages: [
-          {
-            from: "them",
-            text:
-              "I walked past our old coffee place today."
-          },
-          {
-            from: "me",
-            text:
-              "I miss that place so much."
-          },
-          {
-            from: "them",
-            text:
-              "Come visit in December?"
-          },
-          {
-            from: "me",
-            text:
-              "I'm looking at tickets already."
-          }
-        ]
-      },
-      {
-        id: 3,
-        person: "Jonas",
-        initials: "J",
-        time: "11:30",
-        messages: [
-          {
-            from: "them",
-            text:
-              "The project was approved. Congratulations!"
-          },
-          {
-            from: "me",
-            text:
-              "Finally. Thank you for believing in it."
-          }
-        ]
-      }
-    ],
-
-    notes: [
-      {
-        id: 1,
-        title: "Things I learned here",
-        date: "25 November 2031",
-        content:
-          "Being independent does not mean doing everything alone.\n\nA familiar place can become unfamiliar, and an unfamiliar place can become home.\n\nI am still learning how to ask for help."
-      },
-      {
-        id: 2,
-        title: "December plans",
-        date: "27 November 2031",
-        content:
-          "Book a ticket home.\nFinish the project.\nTake at least three days completely off.\nBuy a birthday present for Marta."
-      },
-      {
-        id: 3,
-        title: "An ordinary good day",
-        date: "29 November 2031",
-        content:
-          "Nothing extraordinary happened today. I worked, bought groceries, walked home in the cold. Somehow, it felt like enough."
-      }
-    ],
-
-    calendar: [
-      {
-        id: 1,
-        day: 29,
-        month: "Nov",
-        title: "Project review",
-        time: "10:00",
-        type: "work"
-      },
-      {
-        id: 2,
-        day: 30,
-        month: "Nov",
-        title: "Dinner with Emma",
-        time: "19:00",
-        type: "personal"
-      },
-      {
-        id: 3,
-        day: 4,
-        month: "Dec",
-        title: "Evening language class",
-        time: "18:00",
-        type: "personal"
-      },
-      {
-        id: 4,
-        day: 19,
-        month: "Dec",
-        title: "Travel home",
-        time: "08:30",
-        type: "travel"
-      }
-    ],
-
-    places: [
-      {
-        id: 1,
-        name: "Home",
-        detail:
-          "A small apartment in Nørrebro.",
-        image: images.home
-      },
-      {
-        id: 2,
-        name: "The neighbourhood café",
-        detail:
-          "Your usual Saturday morning coffee.",
-        image: images.coffee
-      },
-      {
-        id: 3,
-        name: "The library",
-        detail:
-          "A quiet place to read and think.",
-        image: images.books
-      }
-    ],
-
-    day: [
-      {
-        time: "07:30",
-        title: "A quiet morning",
-        description:
-          "Coffee before leaving for work."
-      },
-      {
-        time: "10:00",
-        title: "Project review",
-        description:
-          "The meeting went better than expected."
-      },
-      {
-        time: "13:15",
-        title: "Lunch break",
-        description:
-          "A short walk through the city."
-      },
-      {
-        time: "17:30",
-        title: "Back home",
-        description:
-          "Groceries, a warm shower, and music."
-      },
-      {
-        time: "20:00",
-        title: "A moment of reflection",
-        description:
-          "Thinking about the people you miss."
-      }
-    ],
-
-    wallet: {
-      currency: "DKK",
-      balance: 12450,
-
-      transactions: [
-        {
-          id: 1,
-          title: "Neighbourhood café",
-          amount: -42,
-          date: DATE,
-          category: "Food",
-          receiptId: 1
-        },
-        {
-          id: 2,
-          title: "Monthly transport",
-          amount: -510,
-          date: "28 November 2031",
-          category: "Transport"
-        }
-      ]
-    },
-
-    weather: {
-      location: "Copenhagen",
-      temperature: 5,
-      condition: "Cloudy",
-      high: 7,
-      low: 2,
-      humidity: 83,
-      wind: 18
-    },
-
-    futurePackage: {
-      title: "From the life you chose",
-
-      date: DATE,
-
-      letter:
-        "Dear past me,\n\nMoving away did not solve everything. Some things followed me here. But I discovered that I could build a life from unfamiliar beginnings.\n\nI hope you never confuse fear with a reason not to try.\n\nWith love,\nYour possible future self",
-
-      objects: [
-        {
-          id: 1,
-          kind: "receipt",
-          title: "A Saturday coffee",
-          date: "29 November 2031",
-          content:
-            "NØRREBRO COFFEE\nFlat white — 42 DKK\nTOTAL: 42 DKK\nCARD PAYMENT",
-          meaning:
-            "A small ritual that makes an unfamiliar city feel like home.",
-          links: [
-            { tab: "places", id: 2 },
-            { tab: "gallery", id: 2 }
-          ]
-        },
-        {
-          id: 2,
-          kind: "ticket",
-          title: "A journey home",
-          date: "19 December 2031",
-          content:
-            "COPENHAGEN → KRAKÓW\nDeparture: 08:30\nPassenger: You",
-          meaning:
-            "Independence does not mean leaving everyone behind.",
-          links: [
-            { tab: "calendar", id: 4 },
-            { tab: "messages", id: 2 }
-          ]
-        },
-        {
-          id: 3,
-          kind: "physical",
-          title: "The notebook",
-          date: "25 November 2031",
-          image: images.desk,
-          meaning:
-            "A record of things you learned while building this life.",
-          links: [
-            { tab: "notes", id: 1 }
-          ]
-        }
-      ],
-
-      polaroids: [
-        {
-          id: 1,
-          title: "A city that became home",
-          date: "24 November 2031",
-          image: images.north,
-          description:
-            "The ordinary streets of your new life.",
-          links: [
-            { tab: "gallery", id: 1 }
-          ]
-        }
-      ]
-    }
-  }
-};
-
-/* =========================================
-   LIFE 02 — KRAKÓW
-========================================= */
-
-const home = {
-  id: "demo-home-2031",
-
-  title: "The Art of Staying",
-
-  subtitle: "Kraków, Poland",
-
-  description:
-    "You stayed. Instead of searching for a different place, you built something meaningful in the one you already knew.",
-
-  detail:
-    "A life built through familiar relationships, patient progress, and a deeper sense of belonging.",
-
-  image: images.home,
-
-  tag: "THE CONNECTED LIFE",
-
-  generated: true,
-
-  archive: {
-    location: "Kraków, Poland",
-
-    date: DATE,
-
-    dayDate: DATE,
-
-    localTime: "20:00",
-
-    deviceTime: "20:00",
-
-    description:
-      "Your friends live nearby. Your work has become more meaningful over time. You sometimes wonder what would have happened if you had left, but there are things here you would not want to lose.",
-
-    gallery: [
-      {
-        id: 1,
-        title: "Our apartment",
-        date: "23 November 2031",
-        image: images.home,
-        description:
-          "The room you slowly made your own."
-      },
-      {
-        id: 2,
-        title: "Dinner with old friends",
-        date: "21 November 2031",
-        image: images.dinner,
-        description:
-          "The same people, five years of new stories."
-      },
-      {
-        id: 3,
-        title: "A familiar coffee place",
-        date: "27 November 2031",
-        image: images.coffee,
-        description:
-          "Some things have changed. This place has not."
-      },
-      {
-        id: 4,
-        title: "Work in progress",
-        date: "28 November 2031",
-        image: images.desk,
-        description:
-          "A project you started with a close friend."
-      }
-    ],
-
-    messages: [
-      {
-        id: 1,
-        person: "Marta",
-        initials: "M",
-        time: "19:20",
-        messages: [
-          {
-            from: "them",
-            text:
-              "Sunday dinner at mine?"
-          },
-          {
-            from: "me",
-            text:
-              "Of course. Same time?"
-          },
-          {
-            from: "them",
-            text:
-              "Yes. Can't believe we've been doing this for five years."
-          }
-        ]
-      },
-      {
-        id: 2,
-        person: "Alex",
-        initials: "A",
-        time: "14:10",
-        messages: [
-          {
-            from: "them",
-            text:
-              "We finally got the funding!"
-          },
-          {
-            from: "me",
-            text:
-              "Wait, seriously?"
-          },
-          {
-            from: "them",
-            text:
-              "Our project is happening."
-          }
-        ]
-      },
-      {
-        id: 3,
-        person: "Julia",
-        initials: "J",
-        time: "09:45",
-        messages: [
-          {
-            from: "them",
-            text:
-              "You should visit me abroad next summer."
-          },
-          {
-            from: "me",
-            text:
-              "I think I really need that."
-          }
-        ]
-      }
-    ],
-
-    notes: [
-      {
-        id: 1,
-        title: "Staying was also a choice",
-        date: "24 November 2031",
-        content:
-          "For a long time I thought that change had to involve leaving.\n\nBut I have changed so much here.\n\nSometimes I still wonder about the other cities, the other versions of myself."
-      },
-      {
-        id: 2,
-        title: "Things worth keeping",
-        date: "26 November 2031",
-        content:
-          "Sunday dinners.\nLong conversations.\nThe people who know my history.\nA project that feels like mine."
-      },
-      {
-        id: 3,
-        title: "Next summer",
-        date: DATE,
-        content:
-          "Travel somewhere alone.\nLearn something completely unrelated to work.\nMake room for uncertainty again."
-      }
-    ],
-
-    calendar: [
-      {
-        id: 1,
-        day: 29,
-        month: "Nov",
-        title: "Team meeting",
-        time: "11:00",
-        type: "work"
-      },
-      {
-        id: 2,
-        day: 30,
-        month: "Nov",
-        title: "Dinner with friends",
-        time: "18:00",
-        type: "personal"
-      },
-      {
-        id: 3,
-        day: 3,
-        month: "Dec",
-        title: "Project launch",
-        time: "14:00",
-        type: "work"
-      },
-      {
-        id: 4,
-        day: 7,
-        month: "Dec",
-        title: "A day off",
-        time: "10:00",
-        type: "personal"
-      }
-    ],
-
-    places: [
-      {
-        id: 1,
-        name: "Home",
-        detail:
-          "An apartment near the city centre.",
-        image: images.home
-      },
-      {
-        id: 2,
-        name: "Our coffee place",
-        detail:
-          "Where old friends still meet.",
-        image: images.coffee
-      },
-      {
-        id: 3,
-        name: "Shared workspace",
-        detail:
-          "The home of your collaborative project.",
-        image: images.desk
-      }
-    ],
-
-    day: [
-      {
-        time: "08:00",
-        title: "Breakfast at home",
-        description:
-          "A slow start to the day."
-      },
-      {
-        time: "11:00",
-        title: "Team meeting",
-        description:
-          "Planning the upcoming launch."
-      },
-      {
-        time: "14:00",
-        title: "Good news",
-        description:
-          "Alex confirmed the project funding."
-      },
-      {
-        time: "17:00",
-        title: "Coffee with a friend",
-        description:
-          "Talking about everything except work."
-      },
-      {
-        time: "20:00",
-        title: "Home again",
-        description:
-          "Making plans for Sunday."
-      }
-    ],
-
-    wallet: {
-      currency: "PLN",
-      balance: 7850,
-
-      transactions: [
-        {
-          id: 1,
-          title: "Coffee with a friend",
-          amount: -36,
-          date: DATE,
-          category: "Food",
-          receiptId: 1
-        },
-        {
-          id: 2,
-          title: "Bookshop",
-          amount: -59,
-          date: "28 November 2031",
-          category: "Shopping"
-        }
-      ]
-    },
-
-    weather: {
-      location: "Kraków",
-      temperature: 3,
-      condition: "Cloudy",
-      high: 5,
-      low: -1,
-      humidity: 78,
-      wind: 9
-    },
-
-    futurePackage: {
-      title: "The things that stayed",
-
-      date: DATE,
-
-      letter:
-        "Dear past me,\n\nYou might think staying means being afraid of change. But there are many ways to begin again without changing your address.\n\nI built things here that I could not have imagined five years ago. I still wonder about the roads I did not take.\n\nPerhaps that is simply part of living.\n\nYour possible future self",
-
-      objects: [
-        {
-          id: 1,
-          kind: "receipt",
-          title: "Two coffees",
-          date: DATE,
-          content:
-            "OUR COFFEE PLACE\n2 × Cappuccino — 36 PLN\nTOTAL: 36 PLN",
-          meaning:
-            "A familiar conversation can be worth more than an extraordinary experience.",
-          links: [
-            { tab: "gallery", id: 3 },
-            { tab: "places", id: 2 }
-          ]
-        },
-        {
-          id: 2,
-          kind: "note",
-          title: "Sunday dinner",
-          date: "30 November 2031",
-          content:
-            "Bring dessert.\nDon't forget the keys.\n18:00, as always.",
-          meaning:
-            "A small tradition that survived five years of change.",
-          links: [
-            { tab: "messages", id: 1 },
-            { tab: "calendar", id: 2 }
-          ]
-        },
-        {
-          id: 3,
-          kind: "physical",
-          title: "A shared project",
-          date: "28 November 2031",
-          image: images.desk,
-          meaning:
-            "Something you built with people you trust.",
-          links: [
-            { tab: "messages", id: 2 }
-          ]
-        }
-      ],
-
-      polaroids: [
-        {
-          id: 1,
-          title: "Five years of friendship",
-          date: "21 November 2031",
-          image: images.dinner,
-          description:
-            "An evening that felt like belonging.",
-          links: [
-            { tab: "gallery", id: 2 }
-          ]
-        }
-      ]
-    }
-  }
-};
-
-/* =========================================
-   LIFE 03 — LISBON
-========================================= */
-
-const south = {
-  id: "demo-south-2031",
-
-  title: "An Unexpected Turn",
-
-  subtitle: "Lisbon, Portugal",
-
-  description:
-    "You found a third direction. Neither of your original plans survived unchanged. You built a life around creativity and exploration.",
-
-  detail:
-    "An unconventional future filled with new projects, unexpected friendships, and financial uncertainty.",
-
-  image: images.south,
-
-  tag: "THE UNEXPECTED LIFE",
-
-  generated: true,
-
-  archive: {
-    location: "Lisbon, Portugal",
-
-    date: DATE,
-
-    dayDate: DATE,
-
-    localTime: "20:00",
-
-    deviceTime: "20:00",
-
-    description:
-      "You work on independent creative projects. Some months are easier than others. Your days are less predictable, but you have found a way of living that gives you room to experiment.",
-
-    gallery: [
-      {
-        id: 1,
-        title: "The view from here",
-        date: "26 November 2031",
-        image: images.south,
-        description:
-          "The city you never planned to live in."
-      },
-      {
-        id: 2,
-        title: "An unfinished painting",
-        date: "28 November 2031",
-        image: images.art,
-        description:
-          "Learning to create without needing everything to be perfect."
-      },
-      {
-        id: 3,
-        title: "Working from a café",
-        date: "25 November 2031",
-        image: images.coffee,
-        description:
-          "An ordinary freelance afternoon."
-      },
-      {
-        id: 4,
-        title: "New ideas",
-        date: DATE,
-        image: images.desk,
-        description:
-          "The beginning of another uncertain project."
-      }
-    ],
-
-    messages: [
-      {
-        id: 1,
-        person: "Inês",
-        initials: "I",
-        time: "18:10",
-        messages: [
-          {
-            from: "them",
-            text:
-              "The exhibition opens next Friday!"
-          },
-          {
-            from: "me",
-            text:
-              "I still can't believe my work will be there."
-          },
-          {
-            from: "them",
-            text:
-              "You earned it."
-          }
-        ]
-      },
-      {
-        id: 2,
-        person: "Marta",
-        initials: "M",
-        time: "15:30",
-        messages: [
-          {
-            from: "them",
-            text:
-              "Are you happy there?"
-          },
-          {
-            from: "me",
-            text:
-              "Sometimes. Sometimes I'm terrified."
-          },
-          {
-            from: "me",
-            text:
-              "But I feel like I'm discovering something."
-          }
-        ]
-      },
-      {
-        id: 3,
-        person: "Daniel",
-        initials: "D",
-        time: "10:15",
-        messages: [
-          {
-            from: "them",
-            text:
-              "Sorry, the payment will be delayed until next week."
-          },
-          {
-            from: "me",
-            text:
-              "Thanks for letting me know."
-          }
-        ]
-      }
-    ],
-
-    notes: [
-      {
-        id: 1,
-        title: "Freedom has a price",
-        date: "27 November 2031",
-        content:
-          "I love deciding how to spend my days.\n\nI do not love wondering whether next month's rent will be covered.\n\nI need to find a better balance between independence and security."
-      },
-      {
-        id: 2,
-        title: "Things to create",
-        date: "28 November 2031",
-        content:
-          "A small exhibition.\nA collection of illustrations.\nSomething that combines art and technology.\nSomething just for myself."
-      },
-      {
-        id: 3,
-        title: "The third option",
-        date: DATE,
-        content:
-          "I thought I had to choose between two lives. In the end, neither was exactly right.\n\nMaybe the most important thing was allowing myself to change the question."
-      }
-    ],
-
-    calendar: [
-      {
-        id: 1,
-        day: 29,
-        month: "Nov",
-        title: "Freelance project",
-        time: "10:00",
-        type: "work"
-      },
-      {
-        id: 2,
-        day: 30,
-        month: "Nov",
-        title: "Studio afternoon",
-        time: "14:00",
-        type: "personal"
-      },
-      {
-        id: 3,
-        day: 5,
-        month: "Dec",
-        title: "Exhibition opening",
-        time: "19:00",
-        type: "personal"
-      },
-      {
-        id: 4,
-        day: 8,
-        month: "Dec",
-        title: "Client deadline",
-        time: "12:00",
-        type: "work"
-      }
-    ],
-
-    places: [
-      {
-        id: 1,
-        name: "Home",
-        detail:
-          "A small rented room in Lisbon.",
-        image: images.south
-      },
-      {
-        id: 2,
-        name: "The shared studio",
-        detail:
-          "A place for unfinished ideas.",
-        image: images.art
-      },
-      {
-        id: 3,
-        name: "The corner café",
-        detail:
-          "Your unofficial office.",
-        image: images.coffee
-      }
-    ],
-
-    day: [
-      {
-        time: "09:00",
-        title: "A late breakfast",
-        description:
-          "Opening the window to the morning sun."
-      },
-      {
-        time: "10:00",
-        title: "Client work",
-        description:
-          "Finishing a design revision."
-      },
-      {
-        time: "13:00",
-        title: "Lunch outside",
-        description:
-          "Taking a break from the screen."
-      },
-      {
-        time: "16:00",
-        title: "The studio",
-        description:
-          "Preparing work for the exhibition."
-      },
-      {
-        time: "20:00",
-        title: "Writing down ideas",
-        description:
-          "Thinking about what to create next."
-      }
-    ],
-
-    wallet: {
-      currency: "EUR",
-      balance: 940,
-
-      transactions: [
-        {
-          id: 1,
-          title: "Art supplies",
-          amount: -28,
-          date: DATE,
-          category: "Shopping",
-          receiptId: 1
-        },
-        {
-          id: 2,
-          title: "Corner café",
-          amount: -4.5,
-          date: DATE,
-          category: "Food"
-        }
-      ]
-    },
-
-    weather: {
-      location: "Lisbon",
-      temperature: 15,
-      condition: "Partly cloudy",
-      high: 18,
-      low: 12,
-      humidity: 72,
-      wind: 12
-    },
-
-    futurePackage: {
-      title: "A different kind of beginning",
-
-      date: DATE,
-
-      letter:
-        "Dear past me,\n\nThere was another option you could not see yet. It was not safer or easier. It simply gave you room to become someone unexpected.\n\nI have difficult days, too. But I am learning that uncertainty can hold possibilities as well as fear.\n\nYou do not need to have everything figured out.\n\nYour possible future self",
-
-      objects: [
-        {
-          id: 1,
-          kind: "receipt",
-          title: "Materials for a new idea",
-          date: DATE,
-          content:
-            "ART SUPPLIES\nPaper — 8 EUR\nPaint — 14 EUR\nBrushes — 6 EUR\nTOTAL: 28 EUR",
-          meaning:
-            "A small investment in something that matters to you.",
-          links: [
-            { tab: "gallery", id: 2 },
-            { tab: "notes", id: 2 }
-          ]
-        },
-        {
-          id: 2,
-          kind: "ticket",
-          title: "First exhibition",
-          date: "5 December 2031",
-          content:
-            "INDEPENDENT ART EVENING\nLISBON\n19:00\nARTIST PASS",
-          meaning:
-            "The first time your personal work became part of a public exhibition.",
-          links: [
-            { tab: "calendar", id: 3 },
-            { tab: "messages", id: 1 }
-          ]
-        },
-        {
-          id: 3,
-          kind: "physical",
-          title: "An unfinished painting",
-          date: "28 November 2031",
-          image: images.art,
-          meaning:
-            "Not everything meaningful needs to be finished.",
-          links: [
-            { tab: "gallery", id: 2 }
-          ]
-        }
-      ],
-
-      polaroids: [
-        {
-          id: 1,
-          title: "Somewhere unexpected",
-          date: "26 November 2031",
-          image: images.south,
-          description:
-            "A place you had never imagined calling home.",
-          links: [
-            { tab: "gallery", id: 1 }
-          ]
-        }
-      ]
-    }
-  }
-};
-
-/* =========================================
-   EXPORT
-========================================= */
 
 export const HACKATHON_LIVES = [
-  north,
-  home,
-  south
+  {
+    "id": "A",
+    "title": "The Academic Calculus",
+    "subtitle": "Navigating the rigors of New York academia.",
+    "description": "A life defined by the pursuit of complex mathematical proofs within the demanding environment of a top-tier New York university. Balancing intellectual intensity with the quiet, solitary moments of city living.",
+    "detail": "The career offers high prestige but demands significant personal time, often sacrificing social spontaneity for research deadlines and academic tenure requirements.",
+    "imageQuery": "PHOTO_019",
+    "archive": {
+      "lifeBible": {
+        "identity": {
+          "occupation": "University Mathematical Researcher",
+          "lifestyle": "Demanding, intellectual, urban",
+          "currentSituation": "Tenure-track position in New York",
+          "personalValues": [
+            "Intellectual rigor",
+            "Independence",
+            "Persistence"
+          ]
+        },
+        "environment": {
+          "city": "New York",
+          "country": "USA",
+          "housing": "Small apartment in Morningside Heights",
+          "neighborhood": "Morningside Heights",
+          "usualPlaces": [
+            "University Math Department",
+            "Butler Library",
+            "Central Park",
+            "Local coffee shop"
+          ]
+        },
+        "relationships": [
+          {
+            "id": "colleague_1",
+            "name": "Elena",
+            "relationship": "Research Partner",
+            "personality": "Methodical and driven",
+            "communicationStyle": "Professional, concise",
+            "sharedHistory": "Collaborating on non-linear dynamics research for three years."
+          }
+        ],
+        "finances": {
+          "currency": "USD",
+          "incomeSources": [
+            "University Salary"
+          ],
+          "monthlyIncome": 7500,
+          "monthlyExpenses": [
+            "Rent",
+            "Utilities",
+            "Food",
+            "Books/Subscriptions"
+          ],
+          "availableSavings": 12000,
+          "financialUncertainties": [
+            "Cost of living increases",
+            "Grant funding fluctuations"
+          ]
+        },
+        "chronology": [
+          {
+            "id": "event_1",
+            "date": "2036-12-05",
+            "title": "Departmental Seminar",
+            "description": "Presenting progress on the latest manifold theory paper.",
+            "people": [
+              "Elena"
+            ],
+            "location": "University Lecture Hall"
+          }
+        ],
+        "dailyReality": {
+          "routine": "Early morning coffee, commute to campus, research blocks, late evening reading.",
+          "ordinaryPleasures": [
+            "Quiet mornings in the park",
+            "Solving a difficult proof",
+            "Coffee at the local shop"
+          ],
+          "responsibilities": [
+            "Publishing research",
+            "Mentoring students",
+            "Grant applications"
+          ],
+          "habits": [
+            "Taking the subway",
+            "Writing in a physical notebook"
+          ],
+          "unfinishedTasks": [
+            "Drafting the introduction for the winter journal submission"
+          ]
+        },
+        "tradeOffs": {
+          "gains": [
+            "Professional recognition",
+            "Intellectual growth"
+          ],
+          "limitations": [
+            "Limited social life",
+            "High stress levels"
+          ],
+          "thingsMissed": [
+            "Spontaneous travel",
+            "Leisure time with old friends"
+          ]
+        },
+        "openQuestions": [
+          {
+            "question": "Will the tenure review in two years be successful?",
+            "context": "The pressure to publish is increasing."
+          }
+        ],
+        "artifactPlan": [
+          {
+            "object": "Leather briefcase",
+            "origin": "Purchased upon starting the new position",
+            "personalMeaning": "Symbol of my professional transition",
+            "relatedEvents": []
+          }
+        ]
+      },
+      "location": "New York, USA",
+      "date": "December 2036",
+      "description": "Living in the heart of New York, balancing academic research with the rhythm of the city.",
+      "localTime": "20:00",
+      "music": [],
+      "gallery": [
+        {
+          "id": 1,
+          "title": "Collegiate architecture",
+          "date": "December 02, 2036",
+          "description": "A stone building with a tower and an arched walkway, surrounded by trees.",
+          "imageQuery": "PHOTO_001",
+          "image": "/demo-photos/70987520e25b38b19e5fd848.jpg",
+          "imageSource": {
+            "provider": "Pixabay",
+            "author": "jplenio",
+            "authorUrl": "https://pixabay.com/users/jplenio-7645255/",
+            "sourceUrl": "https://pixabay.com/photos/building-princeton-university-8259184/",
+            "license": "Pixabay Content License"
+          },
+          "visualSubject": "Collegiate architecture",
+          "visualDescription": "A stone building with a tower and an arched walkway, surrounded by trees.",
+          "visualStatus": "analyzed",
+          "photoReference": "PHOTO_001"
+        },
+        {
+          "id": 2,
+          "title": "Students studying",
+          "date": "December 05, 2036",
+          "description": "Three students sitting on a grassy lawn, talking and working with a laptop and notebooks.",
+          "imageQuery": "PHOTO_002",
+          "image": "/demo-photos/b9c2832ff090ec669832a275.jpg",
+          "imageSource": {
+            "provider": "Pixabay",
+            "author": "naassomz1",
+            "authorUrl": "https://pixabay.com/users/naassomz1-228013/",
+            "sourceUrl": "https://pixabay.com/photos/people-students-university-campus-6027028/",
+            "license": "Pixabay Content License"
+          },
+          "visualSubject": "Students studying",
+          "visualDescription": "Three students sitting on a grassy lawn, talking and working with a laptop and notebooks.",
+          "visualStatus": "analyzed",
+          "photoReference": "PHOTO_002"
+        },
+        {
+          "id": 3,
+          "title": "A woman smiling while opening a door",
+          "date": "December 08, 2036",
+          "description": "A woman wearing a beige trench coat and a brown hat smiling and holding a coffee cup while opening the glass door of a shop.",
+          "imageQuery": "PHOTO_003",
+          "image": "/demo-photos/98c066e0c2c6b0b26f81e97d.jpg",
+          "imageSource": {
+            "provider": "Pixabay",
+            "author": "u_doid11kew1",
+            "authorUrl": "https://pixabay.com/users/u_doid11kew1-25553790/",
+            "sourceUrl": "https://pixabay.com/photos/woman-cafe-coffee-fashion-6992691/",
+            "license": "Pixabay Content License"
+          },
+          "visualSubject": "A woman smiling while opening a door",
+          "visualDescription": "A woman wearing a beige trench coat and a brown hat smiling and holding a coffee cup while opening the glass door of a shop.",
+          "visualStatus": "analyzed",
+          "photoReference": "PHOTO_003"
+        },
+        {
+          "id": 4,
+          "title": "Park bench in autumn",
+          "date": "December 12, 2036",
+          "description": "A green park bench in the foreground with autumn leaves on the ground and blurred trees in the background.",
+          "imageQuery": "PHOTO_004",
+          "image": "/demo-photos/baf0f71fd21705458869ad74.jpg",
+          "imageSource": {
+            "provider": "Pixabay",
+            "author": "mland31",
+            "authorUrl": "https://pixabay.com/users/mland31-590705/",
+            "sourceUrl": "https://pixabay.com/photos/central-park-new-york-city-benches-535645/",
+            "license": "Pixabay Content License"
+          },
+          "visualSubject": "Park bench in autumn",
+          "visualDescription": "A green park bench in the foreground with autumn leaves on the ground and blurred trees in the background.",
+          "visualStatus": "analyzed",
+          "photoReference": "PHOTO_004"
+        },
+        {
+          "id": 5,
+          "title": "City street at night",
+          "date": "December 15, 2036",
+          "description": "A busy city street at night with neon signs, yellow taxis, and urban buildings.",
+          "imageQuery": "PHOTO_005",
+          "image": "/demo-photos/b6942533c0ae1108eec5783a.jpg",
+          "imageSource": {
+            "provider": "Pixabay",
+            "author": "nextvoyage",
+            "authorUrl": "https://pixabay.com/users/nextvoyage-5275305/",
+            "sourceUrl": "https://pixabay.com/photos/new-york-usa-manhattan-city-center-4527200/",
+            "license": "Pixabay Content License"
+          },
+          "visualSubject": "City street at night",
+          "visualDescription": "A busy city street at night with neon signs, yellow taxis, and urban buildings.",
+          "visualStatus": "analyzed",
+          "photoReference": "PHOTO_005"
+        },
+        {
+          "id": 6,
+          "title": "Interior of a crowded subway train",
+          "date": "December 18, 2036",
+          "description": "A view inside a crowded subway car with people holding onto overhead handrails.",
+          "imageQuery": "PHOTO_006",
+          "image": "/demo-photos/edae62c81a2033f095d4fed1.jpg",
+          "imageSource": {
+            "provider": "Pixabay",
+            "author": "binmassam",
+            "authorUrl": "https://pixabay.com/users/binmassam-15041405/",
+            "sourceUrl": "https://pixabay.com/photos/people-train-commuter-passenger-4807330/",
+            "license": "Pixabay Content License"
+          },
+          "visualSubject": "Interior of a crowded subway train",
+          "visualDescription": "A view inside a crowded subway car with people holding onto overhead handrails.",
+          "visualStatus": "analyzed",
+          "photoReference": "PHOTO_006"
+        },
+        {
+          "id": 7,
+          "title": "Autumn park landscape with city skyline",
+          "date": "December 22, 2036",
+          "description": "A view of a park with vibrant autumn foliage, a stone bridge over water, and a city skyline in the distance.",
+          "imageQuery": "PHOTO_007",
+          "image": "/demo-photos/67db87c5f03dbbf8bd88f327.jpg",
+          "imageSource": {
+            "provider": "Pixabay",
+            "author": "12019",
+            "authorUrl": "https://pixabay.com/users/12019-12019/",
+            "sourceUrl": "https://pixabay.com/photos/central-park-new-york-city-urban-1804588/",
+            "license": "Pixabay Content License"
+          },
+          "visualSubject": "Autumn park landscape with city skyline",
+          "visualDescription": "A view of a park with vibrant autumn foliage, a stone bridge over water, and a city skyline in the distance.",
+          "visualStatus": "analyzed",
+          "photoReference": "PHOTO_007"
+        },
+        {
+          "id": 8,
+          "title": "Multi-level library interior",
+          "date": "December 28, 2036",
+          "description": "A grand, multi-story library interior with ornate metal railings and shelves filled with books.",
+          "imageQuery": "PHOTO_008",
+          "image": "/demo-photos/66465ba3242a79834bbad107.jpg",
+          "imageSource": {
+            "provider": "Pixabay",
+            "author": "Falkenpost",
+            "authorUrl": "https://pixabay.com/users/Falkenpost-1987955/",
+            "sourceUrl": "https://pixabay.com/photos/george-peabody-library-1629308/",
+            "license": "Pixabay Content License"
+          },
+          "visualSubject": "Multi-level library interior",
+          "visualDescription": "A grand, multi-story library interior with ornate metal railings and shelves filled with books.",
+          "visualStatus": "analyzed",
+          "photoReference": "PHOTO_008"
+        }
+      ],
+      "messages": [
+        {
+          "id": 1,
+          "person": "Elena",
+          "initials": "E",
+          "time": "14:30",
+          "messages": [
+            {
+              "from": "them",
+              "text": "Did you look at the latest proof for the dynamics paper?"
+            },
+            {
+              "from": "me",
+              "text": "Just finished it. The logic holds up."
+            },
+            {
+              "from": "them",
+              "text": "Excellent. Can we meet tomorrow at 10?"
+            },
+            {
+              "from": "me",
+              "text": "I have a lecture, maybe 12?"
+            },
+            {
+              "from": "them",
+              "text": "12 works. See you then."
+            },
+            {
+              "from": "me",
+              "text": "Sounds good."
+            },
+            {
+              "from": "them",
+              "text": "Don't forget the data files."
+            },
+            {
+              "from": "me",
+              "text": "Already on my drive."
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "person": "Mom",
+          "initials": "M",
+          "time": "18:00",
+          "messages": [
+            {
+              "from": "them",
+              "text": "How is the weather in New York?"
+            },
+            {
+              "from": "me",
+              "text": "Cold, but clear. Very busy lately."
+            },
+            {
+              "from": "them",
+              "text": "Make sure you eat properly."
+            },
+            {
+              "from": "me",
+              "text": "I will, promise."
+            },
+            {
+              "from": "them",
+              "text": "Are you coming home for the holidays?"
+            },
+            {
+              "from": "me",
+              "text": "I wish, but I have to finish this grant proposal."
+            },
+            {
+              "from": "them",
+              "text": "I understand. Stay safe."
+            },
+            {
+              "from": "me",
+              "text": "Love you."
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "person": "Department Chair",
+          "initials": "D",
+          "time": "09:00",
+          "messages": [
+            {
+              "from": "them",
+              "text": "Please submit your budget for the spring semester."
+            },
+            {
+              "from": "me",
+              "text": "I'll have it by Friday."
+            },
+            {
+              "from": "them",
+              "text": "Needs to be sooner if possible."
+            },
+            {
+              "from": "me",
+              "text": "I'll aim for Thursday."
+            },
+            {
+              "from": "them",
+              "text": "Thank you."
+            },
+            {
+              "from": "me",
+              "text": "You're welcome."
+            },
+            {
+              "from": "them",
+              "text": "Any update on the journal?"
+            },
+            {
+              "from": "me",
+              "text": "Review is ongoing."
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "person": "Coffee Shop Owner",
+          "initials": "C",
+          "time": "07:30",
+          "messages": [
+            {
+              "from": "them",
+              "text": "Your usual order is ready."
+            },
+            {
+              "from": "me",
+              "text": "Thanks! Be there in 5."
+            },
+            {
+              "from": "them",
+              "text": "See you soon."
+            },
+            {
+              "from": "me",
+              "text": "Can I get a pastry too?"
+            },
+            {
+              "from": "them",
+              "text": "Sure thing."
+            },
+            {
+              "from": "me",
+              "text": "Perfect."
+            },
+            {
+              "from": "them",
+              "text": "See you."
+            },
+            {
+              "from": "me",
+              "text": "Thanks."
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "person": "Friend",
+          "initials": "F",
+          "time": "20:00",
+          "messages": [
+            {
+              "from": "them",
+              "text": "Are you alive?"
+            },
+            {
+              "from": "me",
+              "text": "Barely. Research is killing me."
+            },
+            {
+              "from": "them",
+              "text": "Take a break!"
+            },
+            {
+              "from": "me",
+              "text": "I can't yet."
+            },
+            {
+              "from": "them",
+              "text": "Coffee this weekend?"
+            },
+            {
+              "from": "me",
+              "text": "Maybe Sunday afternoon."
+            },
+            {
+              "from": "them",
+              "text": "I'll take it."
+            },
+            {
+              "from": "me",
+              "text": "Great."
+            }
+          ]
+        }
+      ],
+      "notes": [
+        {
+          "id": 1,
+          "title": "Research Goals",
+          "date": "2036-12-01",
+          "content": "Need to finalize the proof for the manifold intersection theorem by the end of the month. It is critical for the upcoming grant proposal. The current derivation seems solid, but I need to double-check the boundary conditions. Focus on the convergence rates."
+        },
+        {
+          "id": 2,
+          "title": "Shopping List",
+          "date": "2036-12-05",
+          "content": "Coffee beans, almond milk, notebooks, pens, laundry detergent, apples, bread, cheese, tea bags, printer paper. Don't forget to stop by the post office for the package from home. The rent is due on the 1st, make sure to transfer funds from the savings account."
+        },
+        {
+          "id": 3,
+          "title": "Meeting Notes",
+          "date": "2036-12-10",
+          "content": "Elena mentioned that the department expects more collaboration with the physics faculty. I should look into potential overlaps in our research areas. Maybe we can set up a joint seminar in the spring. It would look good for the tenure committee. Keep track of the hours spent."
+        },
+        {
+          "id": 4,
+          "title": "Reminder",
+          "date": "2036-12-15",
+          "content": "Call the university benefits office regarding the health insurance update. It has been pending for two weeks. Also, check the status of the library card renewal. The current one expires at the end of the year. I need access to the archives for the upcoming winter session."
+        },
+        {
+          "id": 5,
+          "title": "Reflection",
+          "date": "2036-12-30",
+          "content": "New York is exhausting but rewarding. The academic pace is relentless, yet I find moments of clarity in the library. I wonder if I should have taken more time to explore the city instead of staying in the office so much. Next year, I will try to be better."
+        }
+      ],
+      "calendar": [
+        {
+          "id": 1,
+          "day": "01",
+          "month": "DEC",
+          "title": "Rent Payment",
+          "time": "09:00",
+          "type": "personal"
+        },
+        {
+          "id": 2,
+          "day": "02",
+          "month": "DEC",
+          "title": "Department Meeting",
+          "time": "10:00",
+          "type": "work"
+        },
+        {
+          "id": 3,
+          "day": "03",
+          "month": "DEC",
+          "title": "Library Archive Access",
+          "time": "14:00",
+          "type": "work"
+        },
+        {
+          "id": 4,
+          "day": "04",
+          "month": "DEC",
+          "title": "Coffee with Elena",
+          "time": "14:30",
+          "type": "social"
+        },
+        {
+          "id": 5,
+          "day": "05",
+          "month": "DEC",
+          "title": "Departmental Seminar",
+          "time": "16:00",
+          "type": "work"
+        },
+        {
+          "id": 6,
+          "day": "07",
+          "month": "DEC",
+          "title": "Grocery Run",
+          "time": "18:00",
+          "type": "personal"
+        },
+        {
+          "id": 7,
+          "day": "09",
+          "month": "DEC",
+          "title": "Grant Writing Session",
+          "time": "09:00",
+          "type": "work"
+        },
+        {
+          "id": 8,
+          "day": "11",
+          "month": "DEC",
+          "title": "Health Insurance Call",
+          "time": "11:00",
+          "type": "personal"
+        },
+        {
+          "id": 9,
+          "day": "13",
+          "month": "DEC",
+          "title": "Physics Faculty Mixer",
+          "time": "19:00",
+          "type": "social"
+        },
+        {
+          "id": 10,
+          "day": "15",
+          "month": "DEC",
+          "title": "Laundry",
+          "time": "10:00",
+          "type": "personal"
+        },
+        {
+          "id": 11,
+          "day": "17",
+          "month": "DEC",
+          "title": "Student Office Hours",
+          "time": "13:00",
+          "type": "work"
+        },
+        {
+          "id": 12,
+          "day": "19",
+          "month": "DEC",
+          "title": "Progress Review",
+          "time": "15:00",
+          "type": "work"
+        },
+        {
+          "id": 13,
+          "day": "21",
+          "month": "DEC",
+          "title": "Central Park Walk",
+          "time": "08:00",
+          "type": "personal"
+        },
+        {
+          "id": 14,
+          "day": "23",
+          "month": "DEC",
+          "title": "Budget Submission",
+          "time": "17:00",
+          "type": "work"
+        },
+        {
+          "id": 15,
+          "day": "25",
+          "month": "DEC",
+          "title": "Holiday Rest",
+          "time": "12:00",
+          "type": "personal"
+        },
+        {
+          "id": 16,
+          "day": "26",
+          "month": "DEC",
+          "title": "Research Deep Dive",
+          "time": "09:00",
+          "type": "work"
+        },
+        {
+          "id": 17,
+          "day": "28",
+          "month": "DEC",
+          "title": "Library Visit",
+          "time": "14:00",
+          "type": "work"
+        },
+        {
+          "id": 18,
+          "day": "29",
+          "month": "DEC",
+          "title": "Coffee with Friend",
+          "time": "15:00",
+          "type": "social"
+        },
+        {
+          "id": 19,
+          "day": "30",
+          "month": "DEC",
+          "title": "Year-end Review",
+          "time": "11:00",
+          "type": "personal"
+        },
+        {
+          "id": 20,
+          "day": "31",
+          "month": "DEC",
+          "title": "New Year's Prep",
+          "time": "20:00",
+          "type": "personal"
+        }
+      ],
+      "places": [
+        {
+          "id": 1,
+          "name": "Alma Mater Statue",
+          "detail": "A frequent meeting spot for campus strolls.",
+          "imageQuery": "PHOTO_011",
+          "image": "/demo-photos/4780f14edc9c2540333f4e2a.jpg",
+          "imageSource": {
+            "provider": "Pixabay",
+            "author": "orythys",
+            "authorUrl": "https://pixabay.com/users/orythys-78817/",
+            "sourceUrl": "https://pixabay.com/photos/statue-university-ny-columbia-216108/",
+            "license": "Pixabay Content License"
+          },
+          "visualSubject": "Alma Mater statue",
+          "visualDescription": "A close-up, low-angle shot of the bronze Alma Mater statue at Columbia University, with the library building in the background.",
+          "visualStatus": "analyzed",
+          "photoReference": "PHOTO_011"
+        },
+        {
+          "id": 2,
+          "name": "Lecture Hall",
+          "detail": "Where I spend most of my teaching hours.",
+          "imageQuery": "PHOTO_012",
+          "image": "/demo-photos/49cc7b6ba83db9460978a99e.jpg",
+          "imageSource": {
+            "provider": "Pixabay",
+            "author": "WOKANDAPIX",
+            "authorUrl": "https://pixabay.com/users/WOKANDAPIX-614097/",
+            "sourceUrl": "https://pixabay.com/photos/classroom-lecture-hall-college-1699745/",
+            "license": "Pixabay Content License"
+          },
+          "visualSubject": "Lecture hall",
+          "visualDescription": "An empty university lecture hall with rows of wooden seats facing a large chalkboard and a wooden podium.",
+          "visualStatus": "analyzed",
+          "photoReference": "PHOTO_012"
+        },
+        {
+          "id": 3,
+          "name": "Modern Library",
+          "detail": "My primary research workspace.",
+          "imageQuery": "PHOTO_013",
+          "image": "/demo-photos/e7cf3665a0b73708e6e1b5de.jpg",
+          "imageSource": {
+            "provider": "Pixabay",
+            "author": "olivergotting",
+            "authorUrl": "https://pixabay.com/users/olivergotting-18505948/",
+            "sourceUrl": "https://pixabay.com/photos/library-architecture-books-interior-5641389/",
+            "license": "Pixabay Content License"
+          },
+          "visualSubject": "Modern library interior",
+          "visualDescription": "A multi-level, bright white library interior with open staircases, bookshelves, and students studying.",
+          "visualStatus": "analyzed",
+          "photoReference": "PHOTO_013"
+        },
+        {
+          "id": 4,
+          "name": "Metropolitan Museum of Art",
+          "detail": "A place for quiet reflection on weekends.",
+          "imageQuery": "PHOTO_014",
+          "image": "/demo-photos/9caa81f68b7bc73cb5a1a7b8.jpg",
+          "imageSource": {
+            "provider": "Pixabay",
+            "author": "anielbaez0",
+            "authorUrl": "https://pixabay.com/users/anielbaez0-998434/",
+            "sourceUrl": "https://pixabay.com/photos/metropolitan-museum-of-art-nyc-754843/",
+            "license": "Pixabay Content License"
+          },
+          "visualSubject": "Metropolitan Museum of Art",
+          "visualDescription": "The facade of the Metropolitan Museum of Art in New York at dusk, illuminated with warm lighting.",
+          "visualStatus": "analyzed",
+          "photoReference": "PHOTO_014"
+        }
+      ],
+      "day": [
+        {
+          "id": 1,
+          "time": "08:00",
+          "caption": "Starting the day with focused research.",
+          "imageQuery": "PHOTO_016",
+          "image": "/demo-photos/ba8f18c411384959d3134b45.jpg",
+          "imageSource": {
+            "provider": "Pixabay",
+            "author": "StockSnap",
+            "authorUrl": "https://pixabay.com/users/StockSnap-894430/",
+            "sourceUrl": "https://pixabay.com/photos/man-writing-laptop-computer-write-2562325/",
+            "license": "Pixabay Content License"
+          },
+          "visualSubject": "researcher writing",
+          "visualDescription": "A person writing in a notebook while working on a laptop at a desk.",
+          "visualStatus": "analyzed",
+          "photoReference": "PHOTO_016"
+        },
+        {
+          "id": 2,
+          "time": "12:00",
+          "caption": "Quick notes between meetings.",
+          "imageQuery": "PHOTO_017",
+          "image": "/demo-photos/a7c24a1f65cd7faa67cb3b7c.jpg",
+          "imageSource": {
+            "provider": "Pixabay",
+            "author": "congerdesign",
+            "authorUrl": "https://pixabay.com/users/congerdesign-509903/",
+            "sourceUrl": "https://pixabay.com/photos/pencil-notebook-crumpled-paper-1891732/",
+            "license": "Pixabay Content License"
+          },
+          "visualSubject": "notebook and pencil",
+          "visualDescription": "A yellow pencil resting on an open grid notebook with a crumpled piece of paper.",
+          "visualStatus": "analyzed",
+          "photoReference": "PHOTO_017"
+        },
+        {
+          "id": 3,
+          "time": "16:00",
+          "caption": "Watching the sunset over the city.",
+          "imageQuery": "PHOTO_015",
+          "image": "/demo-photos/e4716d4deddb00fcf8a16320.jpg",
+          "imageSource": {
+            "provider": "Pixabay",
+            "author": "Pexels",
+            "authorUrl": "https://pixabay.com/users/Pexels-2286921/",
+            "sourceUrl": "https://pixabay.com/photos/dawn-graduates-throwing-hats-dusk-1840298/",
+            "license": "Pixabay Content License"
+          },
+          "visualSubject": "graduation ceremony",
+          "visualDescription": "Silhouettes of people throwing graduation caps in the air at sunset.",
+          "visualStatus": "analyzed",
+          "photoReference": "PHOTO_015"
+        },
+        {
+          "id": 4,
+          "time": "19:00",
+          "caption": "Aerial view of the city park.",
+          "imageQuery": "PHOTO_018",
+          "image": "/demo-photos/1ccc9d75081508bdff243d51.jpg",
+          "imageSource": {
+            "provider": "Pixabay",
+            "author": "Leonhard_Niederwimmer",
+            "authorUrl": "https://pixabay.com/users/Leonhard_Niederwimmer-1131094/",
+            "sourceUrl": "https://pixabay.com/photos/new-york-usa-nyc-ny-manhattan-4352072/",
+            "license": "Pixabay Content License"
+          },
+          "visualSubject": "Central Park",
+          "visualDescription": "An aerial view of Central Park surrounded by the New York City skyline.",
+          "visualStatus": "analyzed",
+          "photoReference": "PHOTO_018"
+        }
+      ],
+      "futurePackage": {
+        "title": "Academic Keepsakes",
+        "date": "December 31, 2036",
+        "letter": "Dear self, looking back at this year in New York, the intensity of the work has been overwhelming. I hope the research we pushed through leads to something meaningful. The city has been a backdrop of constant motion, and I hope we found enough moments of stillness to keep our sanity. Keep going.",
+        "objects": [
+          {
+            "id": 1,
+            "kind": "physical",
+            "title": "Leather briefcase",
+            "date": "2036-09-01",
+            "content": "A well-worn tan leather briefcase.",
+            "meaning": "Carries my laptop and research notes daily; a staple of my work life.",
+            "imageQuery": "PHOTO_009",
+            "links": [
+              {
+                "tab": "gallery",
+                "id": 1
+              }
+            ],
+            "link": {
+              "tab": "gallery",
+              "id": 1
+            },
+            "image": "/demo-photos/396bb0746d7a903ea3e93449.jpg",
+            "imageSource": {
+              "provider": "Pixabay",
+              "author": "Pexels",
+              "authorUrl": "https://pixabay.com/users/Pexels-2286921/",
+              "sourceUrl": "https://pixabay.com/photos/businessman-laptop-bag-chair-1866582/",
+              "license": "Pixabay Content License"
+            },
+            "visualSubject": "leather briefcase",
+            "visualDescription": "A tan leather briefcase resting on a dark surface next to a person using a laptop.",
+            "visualStatus": "analyzed",
+            "photoReference": "PHOTO_009"
+          },
+          {
+            "id": 2,
+            "kind": "physical",
+            "title": "Notebook",
+            "date": "2036-11-15",
+            "content": "A standard spiral-bound academic notebook.",
+            "meaning": "Filled with complex mathematical derivations and meeting notes.",
+            "imageQuery": "PHOTO_010",
+            "links": [],
+            "image": "/demo-photos/6088af14b49cf6685029bab9.jpg",
+            "imageSource": {
+              "provider": "Pixabay",
+              "author": "Sohidullah007",
+              "authorUrl": "https://pixabay.com/users/Sohidullah007-57409005/",
+              "sourceUrl": "https://pixabay.com/photos/teacher-classroom-whiteboard-10562972/",
+              "license": "Pixabay Content License"
+            },
+            "visualSubject": "notebook",
+            "visualDescription": "A person in a classroom setting holding a spiral-bound notebook.",
+            "visualStatus": "analyzed",
+            "photoReference": "PHOTO_010"
+          },
+          {
+            "id": 3,
+            "kind": "receipt",
+            "title": "Coffee Shop Receipt",
+            "date": "2036-12-08",
+            "content": "Merchant: The Daily Grind. Items: 2x Latte, 1x Pastry. Total: 18.50 USD. Payment: Credit Card.",
+            "meaning": "A small, daily indulgence during long research days.",
+            "imageQuery": "Coffee Shop Receipt",
+            "links": []
+          },
+          {
+            "id": 4,
+            "kind": "note",
+            "title": "To-Do List",
+            "date": "2036-12-05",
+            "content": "Finalize manifold proof. Email department chair. Buy groceries.",
+            "meaning": "A reminder of the constant pressure and tasks.",
+            "imageQuery": "To-Do List",
+            "links": []
+          },
+          {
+            "id": 5,
+            "kind": "ticket",
+            "title": "Library Access Pass",
+            "date": "2036-12-10",
+            "content": "Temporary access pass for the university library archives.",
+            "meaning": "Essential for my research on non-linear dynamics.",
+            "imageQuery": "Library Access Pass",
+            "links": []
+          }
+        ],
+        "polaroids": []
+      },
+      "wallet": {
+        "currency": "USD",
+        "openingBalance": 2000,
+        "otherIncome": 7500,
+        "otherExpenses": 0,
+        "income": 15000,
+        "expenses": 3498.5,
+        "balance": 13501.5,
+        "categories": [
+          {
+            "name": "Rent",
+            "amount": 3000
+          },
+          {
+            "name": "Food",
+            "amount": 218.5
+          },
+          {
+            "name": "Books",
+            "amount": 150
+          },
+          {
+            "name": "Transport",
+            "amount": 130
+          }
+        ],
+        "transactions": [
+          {
+            "name": "Rent",
+            "category": "Rent",
+            "amount": -3000,
+            "date": "2036-12-01",
+            "receiptId": null,
+            "id": 1
+          },
+          {
+            "name": "The Daily Grind",
+            "category": "Food",
+            "amount": -18.5,
+            "date": "2036-12-08",
+            "id": 2
+          },
+          {
+            "name": "University Bookstore",
+            "category": "Books",
+            "amount": -150,
+            "date": "2036-12-10",
+            "receiptId": null,
+            "id": 3
+          },
+          {
+            "name": "Subway Pass",
+            "category": "Transport",
+            "amount": -130,
+            "date": "2036-12-01",
+            "receiptId": null,
+            "id": 4
+          },
+          {
+            "name": "Salary",
+            "category": "Income",
+            "amount": 7500,
+            "date": "2036-12-01",
+            "receiptId": null,
+            "id": 5
+          },
+          {
+            "name": "Grocery Store",
+            "category": "Food",
+            "amount": -200,
+            "date": "2036-12-07",
+            "receiptId": null,
+            "id": 6
+          }
+        ],
+        "financialSimulation": true
+      },
+      "weather": {
+        "temperature": 15,
+        "high": 18,
+        "low": 10,
+        "condition": "cloudy",
+        "feelsLike": 14,
+        "humidity": 70,
+        "wind": 10,
+        "sunrise": "07:00",
+        "sunset": "17:00",
+        "hourly": [
+          {
+            "time": "08:00",
+            "temperature": 12,
+            "condition": "cloudy"
+          },
+          {
+            "time": "11:00",
+            "temperature": 15,
+            "condition": "partly cloudy"
+          },
+          {
+            "time": "14:00",
+            "temperature": 18,
+            "condition": "sunny"
+          },
+          {
+            "time": "17:00",
+            "temperature": 14,
+            "condition": "cloudy"
+          },
+          {
+            "time": "20:00",
+            "temperature": 10,
+            "condition": "clear"
+          }
+        ]
+      },
+      "archiveTime": "2036-12-31",
+      "dayDate": "December 31, 2036"
+    },
+    "tag": "POSSIBILITY 01",
+    "generated": true,
+    "image": "/demo-photos/7e25120d8b3ca8460f7208a4.jpg",
+    "imageSource": {
+      "provider": "Pixabay",
+      "author": "12019",
+      "authorUrl": "https://pixabay.com/users/12019-12019/",
+      "sourceUrl": "https://pixabay.com/photos/brooklyn-bridge-river-illuminated-1791001/",
+      "license": "Pixabay Content License"
+    },
+    "visualSubject": "Brooklyn Bridge",
+    "visualDescription": "A night view of the Brooklyn Bridge with city lights reflecting on the East River.",
+    "visualStatus": "analyzed",
+    "photoReference": "PHOTO_019",
+    "photoFirstVersion": "8.2",
+    "visualReport": {
+      "collected": 19,
+      "attached": 18,
+      "gallery": 8,
+      "physical": 2,
+      "places": 4,
+      "day": 4,
+      "cover": true,
+      "complete": true,
+      "missing": {
+        "gallery": 0,
+        "physical": 0,
+        "places": 0,
+        "day": 0
+      }
+    }
+  },
+  {
+    "id": "B",
+    "title": "Chania Minimalist",
+    "subtitle": "A life defined by the Aegean light and the slow rhythm of Crete.",
+    "description": "Living in a small stone cottage near Chania, I trade seasonal labor for time to paint and swim. My days are governed by the wind, the tide, and the quiet pursuit of capturing the island's colors.",
+    "detail": "Tradeoffs include financial instability, the absence of a traditional career ladder, and the seasonal isolation that comes with living on an island after the tourists leave.",
+    "imageQuery": "PHOTO_019",
+    "archive": {
+      "lifeBible": {
+        "identity": {
+          "occupation": "Seasonal laborer and freelance painter",
+          "lifestyle": "Minimalist, slow-paced, nature-oriented",
+          "currentSituation": "Living in a rented cottage on the outskirts of Chania",
+          "personalValues": [
+            "Freedom",
+            "Creativity",
+            "Presence",
+            "Simplicity"
+          ]
+        },
+        "environment": {
+          "city": "Chania",
+          "country": "Greece",
+          "housing": "Small stone cottage with a terrace",
+          "neighborhood": "Rural outskirts near the olive groves",
+          "usualPlaces": [
+            "Old Venetian Harbor",
+            "Balos Lagoon",
+            "Samaria Gorge",
+            "Local artisan market"
+          ]
+        },
+        "relationships": [
+          {
+            "id": "person_1",
+            "name": "Eleni",
+            "relationship": "Local friend and neighbor",
+            "personality": "Warm, pragmatic, grounded",
+            "communicationStyle": "Direct and frequent",
+            "sharedHistory": "Met during my first season picking olives; she helped me settle in."
+          }
+        ],
+        "finances": {
+          "currency": "EUR",
+          "incomeSources": [
+            "Seasonal harvest work",
+            "Occasional painting sales"
+          ],
+          "monthlyIncome": 850,
+          "monthlyExpenses": [
+            "Rent",
+            "Groceries",
+            "Art supplies",
+            "Utility bills"
+          ],
+          "availableSavings": 1200,
+          "financialUncertainties": [
+            "Unpredictability of seasonal work",
+            "Lack of health insurance"
+          ]
+        },
+        "chronology": [
+          {
+            "id": "event_1",
+            "date": "2036-12-05",
+            "title": "Winter Painting Session",
+            "description": "Attempting to capture the stormy light over the harbor.",
+            "people": [],
+            "location": "Chania Lighthouse"
+          }
+        ],
+        "dailyReality": {
+          "routine": "Wake at sunrise, coffee, painting or hiking, light work in the afternoon, evening swim.",
+          "ordinaryPleasures": [
+            "The smell of wild thyme",
+            "Cold water swimming",
+            "The silence of the olive groves"
+          ],
+          "responsibilities": [
+            "Cottage maintenance",
+            "Seasonal harvesting tasks",
+            "Equipment care"
+          ],
+          "habits": [
+            "Daily sketching",
+            "Swimming regardless of weather"
+          ],
+          "unfinishedTasks": [
+            "Repairing the terrace gate",
+            "Finishing the large seascape canvas"
+          ]
+        },
+        "tradeOffs": {
+          "gains": [
+            "Total control over daily schedule",
+            "Deep connection to natural cycles"
+          ],
+          "limitations": [
+            "Limited social circle",
+            "Financial fragility"
+          ],
+          "thingsMissed": [
+            "Professional ambition",
+            "Urban convenience"
+          ]
+        },
+        "openQuestions": [
+          {
+            "question": "Can this lifestyle sustain me through old age?",
+            "context": "The physical toll of seasonal labor is becoming more apparent."
+          }
+        ],
+        "artifactPlan": [
+          {
+            "object": "Clay bowl",
+            "origin": "Local pottery workshop",
+            "personalMeaning": "A reminder of the tactile nature of island life.",
+            "relatedEvents": []
+          }
+        ]
+      },
+      "location": "Chania, Crete",
+      "date": "December 2036",
+      "description": "The quiet season in Chania, focusing on art and reflection.",
+      "localTime": "20:00",
+      "music": [],
+      "gallery": [
+        {
+          "id": 1,
+          "title": "Chania Lighthouse",
+          "date": "December 01, 2036",
+          "description": "The Chania lighthouse at sunset with dramatic clouds over the sea.",
+          "imageQuery": "PHOTO_001",
+          "image": "/demo-photos/8a3cbab3ebc58218490eb1f2.jpg",
+          "imageSource": {
+            "provider": "Pixabay",
+            "author": "fietzfotos",
+            "authorUrl": "https://pixabay.com/users/fietzfotos-6795508/",
+            "sourceUrl": "https://pixabay.com/photos/lighthouse-sea-chania-twilight-5804248/",
+            "license": "Pixabay Content License"
+          },
+          "visualSubject": "Chania Lighthouse",
+          "visualDescription": "The Chania lighthouse at sunset with dramatic clouds over the sea.",
+          "visualStatus": "analyzed",
+          "photoReference": "PHOTO_001"
+        },
+        {
+          "id": 2,
+          "title": "Chef in a kitchen",
+          "date": "December 03, 2036",
+          "description": "A chef in a white uniform and hat preparing food in a steam-filled kitchen setting.",
+          "imageQuery": "PHOTO_002",
+          "image": "/demo-photos/e2125ed8e1cea1adb89636a8.jpg",
+          "imageSource": {
+            "provider": "Pixabay",
+            "author": "binmassam",
+            "authorUrl": "https://pixabay.com/users/binmassam-15041405/",
+            "sourceUrl": "https://pixabay.com/photos/chef-cooking-street-costumer-4807317/",
+            "license": "Pixabay Content License"
+          },
+          "visualSubject": "chef in a kitchen",
+          "visualDescription": "A chef in a white uniform and hat preparing food in a steam-filled kitchen setting.",
+          "visualStatus": "analyzed",
+          "photoReference": "PHOTO_002"
+        },
+        {
+          "id": 3,
+          "title": "Modern kitchen interior",
+          "date": "December 05, 2036",
+          "description": "A bright, modern kitchen with white cabinetry, a stainless steel oven, and a wooden dining table in the foreground.",
+          "imageQuery": "PHOTO_003",
+          "image": "/demo-photos/cbbeac9419d6ed5af1c6013c.jpg",
+          "imageSource": {
+            "provider": "Pixabay",
+            "author": "ClickerHappy",
+            "authorUrl": "https://pixabay.com/users/ClickerHappy-324082/",
+            "sourceUrl": "https://pixabay.com/photos/kitchen-home-interior-modern-room-2165756/",
+            "license": "Pixabay Content License"
+          },
+          "visualSubject": "modern kitchen interior",
+          "visualDescription": "A bright, modern kitchen with white cabinetry, a stainless steel oven, and a wooden dining table in the foreground.",
+          "visualStatus": "analyzed",
+          "photoReference": "PHOTO_003"
+        },
+        {
+          "id": 4,
+          "title": "Olive grove path",
+          "date": "December 07, 2036",
+          "description": "A dirt path winding through a lush olive grove with a building visible on a distant hill under a stormy sky.",
+          "imageQuery": "PHOTO_004",
+          "image": "/demo-photos/ed337035a4f094ff15cab138.jpg",
+          "imageSource": {
+            "provider": "Pixabay",
+            "author": "fietzfotos",
+            "authorUrl": "https://pixabay.com/users/fietzfotos-6795508/",
+            "sourceUrl": "https://pixabay.com/photos/to-stroll-hike-crete-greece-4227939/",
+            "license": "Pixabay Content License"
+          },
+          "visualSubject": "olive grove path",
+          "visualDescription": "A dirt path winding through a lush olive grove with a building visible on a distant hill under a stormy sky.",
+          "visualStatus": "analyzed",
+          "photoReference": "PHOTO_004"
+        },
+        {
+          "id": 5,
+          "title": "Watercolor paint set",
+          "date": "December 09, 2036",
+          "description": "A close-up of a well-used watercolor paint palette with various vibrant colors.",
+          "imageQuery": "PHOTO_005",
+          "image": "/demo-photos/202b6b9fca023c7d158300aa.jpg",
+          "imageSource": {
+            "provider": "Pixabay",
+            "author": "webandi",
+            "authorUrl": "https://pixabay.com/users/webandi-1460261/",
+            "sourceUrl": "https://pixabay.com/photos/to-dye-watercolor-colour-5821297/",
+            "license": "Pixabay Content License"
+          },
+          "visualSubject": "watercolor paint set",
+          "visualDescription": "A close-up of a well-used watercolor paint palette with various vibrant colors.",
+          "visualStatus": "analyzed",
+          "photoReference": "PHOTO_005"
+        },
+        {
+          "id": 6,
+          "title": "Coastal landscape",
+          "date": "December 11, 2036",
+          "description": "An aerial view of a secluded sandy beach meeting turquoise water, surrounded by hilly, vegetated terrain.",
+          "imageQuery": "PHOTO_006",
+          "image": "/demo-photos/a888c6891490b68a9779dbb7.jpg",
+          "imageSource": {
+            "provider": "Pixabay",
+            "author": "MatthewZheng",
+            "authorUrl": "https://pixabay.com/users/MatthewZheng-14079471/",
+            "sourceUrl": "https://pixabay.com/photos/beach-marine-water-travel-relax-4967176/",
+            "license": "Pixabay Content License"
+          },
+          "visualSubject": "coastal landscape",
+          "visualDescription": "An aerial view of a secluded sandy beach meeting turquoise water, surrounded by hilly, vegetated terrain.",
+          "visualStatus": "analyzed",
+          "photoReference": "PHOTO_006"
+        },
+        {
+          "id": 7,
+          "title": "People swimming and jumping from a pier",
+          "date": "December 13, 2036",
+          "description": "A group of people enjoying a sunny day at a wooden pier, with one person mid-air jumping into the sea.",
+          "imageQuery": "PHOTO_007",
+          "image": "/demo-photos/e8c5beeca28c696aa08bf007.jpg",
+          "imageSource": {
+            "provider": "Pixabay",
+            "author": "Pexels",
+            "authorUrl": "https://pixabay.com/users/Pexels-2286921/",
+            "sourceUrl": "https://pixabay.com/photos/beach-people-jump-swim-swimming-1867524/",
+            "license": "Pixabay Content License"
+          },
+          "visualSubject": "people swimming and jumping from a pier",
+          "visualDescription": "A group of people enjoying a sunny day at a wooden pier, with one person mid-air jumping into the sea.",
+          "visualStatus": "analyzed",
+          "photoReference": "PHOTO_007"
+        },
+        {
+          "id": 8,
+          "title": "Whitewashed building with bicycle",
+          "date": "December 15, 2036",
+          "description": "A classic Mediterranean whitewashed building with an external staircase and a vintage bicycle parked in front.",
+          "imageQuery": "PHOTO_008",
+          "image": "/demo-photos/657d81f3ab1b7dbe841effe7.jpg",
+          "imageSource": {
+            "provider": "Pixabay",
+            "author": "StockSnap",
+            "authorUrl": "https://pixabay.com/users/StockSnap-894430/",
+            "sourceUrl": "https://pixabay.com/photos/architecture-building-infrastructure-2562316/",
+            "license": "Pixabay Content License"
+          },
+          "visualSubject": "Whitewashed building with bicycle",
+          "visualDescription": "A classic Mediterranean whitewashed building with an external staircase and a vintage bicycle parked in front.",
+          "visualStatus": "analyzed",
+          "photoReference": "PHOTO_008"
+        }
+      ],
+      "messages": [
+        {
+          "id": 1,
+          "person": "Eleni",
+          "initials": "E",
+          "time": "10:00",
+          "messages": [
+            {
+              "from": "them",
+              "text": "Are you coming to the market today?"
+            },
+            {
+              "from": "me",
+              "text": "I think I'll stay in and paint, the light is perfect."
+            },
+            {
+              "from": "them",
+              "text": "The wind is picking up, don't stay on the rocks too long."
+            },
+            {
+              "from": "me",
+              "text": "I know, I'll be careful."
+            },
+            {
+              "from": "them",
+              "text": "Bring me some of those sketches when you're done?"
+            },
+            {
+              "from": "me",
+              "text": "Of course, next time I head into town."
+            },
+            {
+              "from": "them",
+              "text": "See you soon."
+            },
+            {
+              "from": "me",
+              "text": "See you."
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "person": "Mark (Brother)",
+          "initials": "M",
+          "time": "18:20",
+          "messages": [
+            {
+              "from": "them",
+              "text": "How is the island in December?"
+            },
+            {
+              "from": "me",
+              "text": "Quiet. Cold, but beautiful."
+            },
+            {
+              "from": "them",
+              "text": "Any regrets about not moving to Copenhagen?"
+            },
+            {
+              "from": "me",
+              "text": "None. I need this stillness."
+            },
+            {
+              "from": "them",
+              "text": "I wish I had your courage."
+            },
+            {
+              "from": "me",
+              "text": "It's not courage, just a different pace."
+            },
+            {
+              "from": "them",
+              "text": "Well, enjoy it for me."
+            },
+            {
+              "from": "me",
+              "text": "I will."
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "person": "Local Cafe",
+          "initials": "L",
+          "time": "09:00",
+          "messages": [
+            {
+              "from": "them",
+              "text": "Fresh bread today, come by."
+            },
+            {
+              "from": "me",
+              "text": "On my way."
+            },
+            {
+              "from": "them",
+              "text": "Need anything else?"
+            },
+            {
+              "from": "me",
+              "text": "Just the bread, thanks."
+            },
+            {
+              "from": "them",
+              "text": "See you in twenty."
+            },
+            {
+              "from": "me",
+              "text": "See you."
+            },
+            {
+              "from": "them",
+              "text": "Coffee is ready."
+            },
+            {
+              "from": "me",
+              "text": "Perfect."
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "person": "Art Supply Shop",
+          "initials": "A",
+          "time": "11:00",
+          "messages": [
+            {
+              "from": "them",
+              "text": "New brushes arrived."
+            },
+            {
+              "from": "me",
+              "text": "Save me a set of the fine ones?"
+            },
+            {
+              "from": "them",
+              "text": "Will do."
+            },
+            {
+              "from": "me",
+              "text": "Coming in Friday."
+            },
+            {
+              "from": "them",
+              "text": "Perfect, they'll be here."
+            },
+            {
+              "from": "me",
+              "text": "Thanks."
+            },
+            {
+              "from": "them",
+              "text": "See you Friday."
+            },
+            {
+              "from": "me",
+              "text": "See you."
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "person": "Neighbor",
+          "initials": "N",
+          "time": "20:00",
+          "messages": [
+            {
+              "from": "them",
+              "text": "Did you lock the gate?"
+            },
+            {
+              "from": "me",
+              "text": "Yes, just now."
+            },
+            {
+              "from": "them",
+              "text": "Good, the wind is strong."
+            },
+            {
+              "from": "me",
+              "text": "I noticed."
+            },
+            {
+              "from": "them",
+              "text": "Stay warm."
+            },
+            {
+              "from": "me",
+              "text": "You too."
+            },
+            {
+              "from": "them",
+              "text": "Goodnight."
+            },
+            {
+              "from": "me",
+              "text": "Goodnight."
+            }
+          ]
+        }
+      ],
+      "notes": [
+        {
+          "id": 1,
+          "title": "Painting Ideas",
+          "date": "2036-12-02",
+          "content": "Focus on the transition between the olive trees and the sea. Use more ochre and deep blue. The light changes so fast in the late afternoon, I need to work quickly before the shadows stretch too far across the path."
+        },
+        {
+          "id": 2,
+          "title": "Shopping List",
+          "date": "2036-12-08",
+          "content": "Olive oil, bread, local cheese, honey, watercolor paper, brushes, tea. Remember to check if the small shop has the good ground coffee. If not, I'll have to go all the way into the main market in Chania town."
+        },
+        {
+          "id": 3,
+          "title": "Winter Routine",
+          "date": "2036-12-14",
+          "content": "Keep the wood stove running. Mornings are for reading, afternoons for painting. Swimming is only for the brave now, but it clears my head. Must remember to fix the latch on the terrace gate before the next storm rolls in from the north."
+        },
+        {
+          "id": 4,
+          "title": "Reflections",
+          "date": "2036-12-20",
+          "content": "Five years here. It feels like a lifetime and a heartbeat all at once. I don't miss the noise of the city. I miss the people, but the space I have here is worth the trade. My hands are rougher, but my mind is much clearer."
+        },
+        {
+          "id": 5,
+          "title": "To Do",
+          "date": "2036-12-28",
+          "content": "Clean the brushes, organize the sketches from the autumn season, prepare the cottage for the January rains. Maybe look into a small commission for the spring season? No, keep it simple for now. Just focus on the next canvas."
+        }
+      ],
+      "calendar": [
+        {
+          "id": 1,
+          "day": "01",
+          "month": "DEC",
+          "title": "Beach walk",
+          "time": "09:00",
+          "type": "personal"
+        },
+        {
+          "id": 2,
+          "day": "02",
+          "month": "DEC",
+          "title": "Studio work",
+          "time": "14:00",
+          "type": "personal"
+        },
+        {
+          "id": 3,
+          "day": "04",
+          "month": "DEC",
+          "title": "Market visit",
+          "time": "10:00",
+          "type": "personal"
+        },
+        {
+          "id": 4,
+          "day": "06",
+          "month": "DEC",
+          "title": "Painting session",
+          "time": "15:00",
+          "type": "personal"
+        },
+        {
+          "id": 5,
+          "day": "08",
+          "month": "DEC",
+          "title": "Coffee with Eleni",
+          "time": "11:00",
+          "type": "social"
+        },
+        {
+          "id": 6,
+          "day": "10",
+          "month": "DEC",
+          "title": "Hiking Samaria",
+          "time": "08:00",
+          "type": "personal"
+        },
+        {
+          "id": 7,
+          "day": "12",
+          "month": "DEC",
+          "title": "Supply run",
+          "time": "13:00",
+          "type": "personal"
+        },
+        {
+          "id": 8,
+          "day": "14",
+          "month": "DEC",
+          "title": "Editing photos",
+          "time": "16:00",
+          "type": "personal"
+        },
+        {
+          "id": 9,
+          "day": "16",
+          "month": "DEC",
+          "title": "Swimming",
+          "time": "10:00",
+          "type": "personal"
+        },
+        {
+          "id": 10,
+          "day": "18",
+          "month": "DEC",
+          "title": "Painting",
+          "time": "14:00",
+          "type": "personal"
+        },
+        {
+          "id": 11,
+          "day": "20",
+          "month": "DEC",
+          "title": "Visit harbor",
+          "time": "17:00",
+          "type": "personal"
+        },
+        {
+          "id": 12,
+          "day": "22",
+          "month": "DEC",
+          "title": "Cleaning",
+          "time": "09:00",
+          "type": "personal"
+        },
+        {
+          "id": 13,
+          "day": "24",
+          "month": "DEC",
+          "title": "Quiet dinner",
+          "time": "20:00",
+          "type": "personal"
+        },
+        {
+          "id": 14,
+          "day": "25",
+          "month": "DEC",
+          "title": "Walk in groves",
+          "time": "11:00",
+          "type": "personal"
+        },
+        {
+          "id": 15,
+          "day": "26",
+          "month": "DEC",
+          "title": "Painting",
+          "time": "14:00",
+          "type": "personal"
+        },
+        {
+          "id": 16,
+          "day": "27",
+          "month": "DEC",
+          "title": "Eleni visit",
+          "time": "16:00",
+          "type": "social"
+        },
+        {
+          "id": 17,
+          "day": "28",
+          "month": "DEC",
+          "title": "Supply run",
+          "time": "10:00",
+          "type": "personal"
+        },
+        {
+          "id": 18,
+          "day": "29",
+          "month": "DEC",
+          "title": "Organizing",
+          "time": "15:00",
+          "type": "personal"
+        },
+        {
+          "id": 19,
+          "day": "30",
+          "month": "DEC",
+          "title": "Swimming",
+          "time": "09:00",
+          "type": "personal"
+        },
+        {
+          "id": 20,
+          "day": "31",
+          "month": "DEC",
+          "title": "New Year reflection",
+          "time": "22:00",
+          "type": "personal"
+        }
+      ],
+      "places": [
+        {
+          "id": 1,
+          "name": "Balos Lagoon",
+          "detail": "A place of intense solitude and inspiration.",
+          "imageQuery": "PHOTO_011",
+          "image": "/demo-photos/0fd93e16573f01e7cb849fde.jpg",
+          "imageSource": {
+            "provider": "Pixabay",
+            "author": "jarekgrafik",
+            "authorUrl": "https://pixabay.com/users/jarekgrafik-1516348/",
+            "sourceUrl": "https://pixabay.com/photos/greece-mole-balos-beach-the-sun-997662/",
+            "license": "Pixabay Content License"
+          },
+          "visualSubject": "Balos Lagoon",
+          "visualDescription": "Aerial view of Balos Lagoon with turquoise waters, rocky coastline, and a boat moored in the shallow water.",
+          "visualStatus": "analyzed",
+          "photoReference": "PHOTO_011"
+        },
+        {
+          "id": 2,
+          "name": "Old Venetian Harbor",
+          "detail": "Where I go to watch the light change over the water.",
+          "imageQuery": "PHOTO_012",
+          "image": "/demo-photos/4c6fc579a9555ac4fa8e388c.jpg",
+          "imageSource": {
+            "provider": "Pixabay",
+            "author": "JanClaus",
+            "authorUrl": "https://pixabay.com/users/JanClaus-2726111/",
+            "sourceUrl": "https://pixabay.com/photos/historic-center-old-city-marina-1700592/",
+            "license": "Pixabay Content License"
+          },
+          "visualSubject": "Old Venetian Harbor",
+          "visualDescription": "The historic mosque and harbor front in Chania, Crete, with a stone-paved quay and a street lamp.",
+          "visualStatus": "analyzed",
+          "photoReference": "PHOTO_012"
+        },
+        {
+          "id": 3,
+          "name": "Samaria Gorge",
+          "detail": "Hiking trail for clearing the mind.",
+          "imageQuery": "PHOTO_013",
+          "image": "/demo-photos/e017045022950291005ff0d8.jpg",
+          "imageSource": {
+            "provider": "Pixabay",
+            "author": "fietzfotos",
+            "authorUrl": "https://pixabay.com/users/fietzfotos-6795508/",
+            "sourceUrl": "https://pixabay.com/photos/samaria-gorge-path-mountains-trail-5845320/",
+            "license": "Pixabay Content License"
+          },
+          "visualSubject": "Samaria Gorge trail",
+          "visualDescription": "A dirt hiking trail winding through a mountainous gorge with wooden fencing and lush greenery.",
+          "visualStatus": "analyzed",
+          "photoReference": "PHOTO_013"
+        },
+        {
+          "id": 4,
+          "name": "Chania Lighthouse",
+          "detail": "The landmark I use to orient my day.",
+          "imageQuery": "PHOTO_014",
+          "image": "/demo-photos/5ae1426194f8a4a53302ec41.jpg",
+          "imageSource": {
+            "provider": "Pixabay",
+            "author": "Jonny_Joka",
+            "authorUrl": "https://pixabay.com/users/Jonny_Joka-4913008/",
+            "sourceUrl": "https://pixabay.com/photos/lighthouse-beacon-sea-watchtower-5697134/",
+            "license": "Pixabay Content License"
+          },
+          "visualSubject": "Chania Lighthouse",
+          "visualDescription": "The historic stone lighthouse at the end of the breakwater in Chania harbor.",
+          "visualStatus": "analyzed",
+          "photoReference": "PHOTO_014"
+        }
+      ],
+      "day": [
+        {
+          "id": 1,
+          "time": "07:00",
+          "caption": "Watching the fishing boats return.",
+          "imageQuery": "PHOTO_015",
+          "image": "/demo-photos/9fdcbc7c34678757721ce28e.jpg",
+          "imageSource": {
+            "provider": "Pixabay",
+            "author": "Nordseher",
+            "authorUrl": "https://pixabay.com/users/Nordseher-6327161/",
+            "sourceUrl": "https://pixabay.com/photos/sea-lake-constance-port-pier-boats-4386497/",
+            "license": "Pixabay Content License"
+          },
+          "visualSubject": "boats on water",
+          "visualDescription": "A row of sailboats moored on a calm, misty lake at dawn.",
+          "visualStatus": "analyzed",
+          "photoReference": "PHOTO_015"
+        },
+        {
+          "id": 2,
+          "time": "11:00",
+          "caption": "Mixing colors for a new canvas.",
+          "imageQuery": "PHOTO_016",
+          "image": "/demo-photos/06fc991b961306c7f92bc4e5.jpg",
+          "imageSource": {
+            "provider": "Pixabay",
+            "author": "bilgecangurer",
+            "authorUrl": "https://pixabay.com/users/bilgecangurer-2438284/",
+            "sourceUrl": "https://pixabay.com/photos/painter-paint-artist-brush-tool-1937575/",
+            "license": "Pixabay Content License"
+          },
+          "visualSubject": "art supplies",
+          "visualDescription": "Tubes of paint, brushes, and a palette knife on a messy, paint-covered surface.",
+          "visualStatus": "analyzed",
+          "photoReference": "PHOTO_016"
+        },
+        {
+          "id": 3,
+          "time": "16:00",
+          "caption": "Walking through the olive trees at sunset.",
+          "imageQuery": "PHOTO_017",
+          "image": "/demo-photos/411218d6b83234a6f72cecf3.jpg",
+          "imageSource": {
+            "provider": "Pixabay",
+            "author": "Chikilino",
+            "authorUrl": "https://pixabay.com/users/Chikilino-9126931/",
+            "sourceUrl": "https://pixabay.com/photos/field-trees-nature-sunset-4452538/",
+            "license": "Pixabay Content License"
+          },
+          "visualSubject": "olive grove",
+          "visualDescription": "An olive grove at sunset with golden light filtering through the trees.",
+          "visualStatus": "analyzed",
+          "photoReference": "PHOTO_017"
+        },
+        {
+          "id": 4,
+          "time": "19:00",
+          "caption": "Evening stroll on the cobblestones.",
+          "imageQuery": "PHOTO_018",
+          "image": "/demo-photos/a040561b5814fef1a511704d.jpg",
+          "imageSource": {
+            "provider": "Pixabay",
+            "author": "StockSnap",
+            "authorUrl": "https://pixabay.com/users/StockSnap-894430/",
+            "sourceUrl": "https://pixabay.com/photos/buildings-sunset-town-architecture-2602324/",
+            "license": "Pixabay Content License"
+          },
+          "visualSubject": "cobblestone street",
+          "visualDescription": "A narrow European-style cobblestone street at sunset with people walking.",
+          "visualStatus": "analyzed",
+          "photoReference": "PHOTO_018"
+        }
+      ],
+      "futurePackage": {
+        "title": "Cretan Memories",
+        "date": "December 31, 2036",
+        "letter": "Dear self, I hope you are still finding the light. Life here is simple, but it is mine. The wind still blows, the olives are still harvested, and the sea remains the same. Keep painting, keep swimming, and remember that you chose this peace for a reason. Don't worry about the future too much; it will come regardless of your planning. Just breathe.",
+        "objects": [
+          {
+            "id": 1,
+            "kind": "physical",
+            "title": "Ceramic bowl",
+            "date": "2036-12-10",
+            "content": "A small, hand-shaped clay bowl with a rustic finish.",
+            "meaning": "A reminder of the local craft and the slow process of creation.",
+            "imageQuery": "PHOTO_009",
+            "links": [],
+            "image": "/demo-photos/45a474d11c95177978f38979.jpg",
+            "imageSource": {
+              "provider": "Pixabay",
+              "author": "ottawagraphics",
+              "authorUrl": "https://pixabay.com/users/ottawagraphics-3815775/",
+              "sourceUrl": "https://pixabay.com/photos/pottery-handcraft-clay-art-craft-4618917/",
+              "license": "Pixabay Content License"
+            },
+            "visualSubject": "ceramic bowl",
+            "visualDescription": "A person's hands shaping a wet clay bowl on a pottery wheel.",
+            "visualStatus": "analyzed",
+            "photoReference": "PHOTO_009"
+          },
+          {
+            "id": 2,
+            "kind": "physical",
+            "title": "Sketchbook",
+            "date": "2036-12-30",
+            "content": "A well-worn spiral-bound sketchbook filled with watercolor studies.",
+            "meaning": "The primary record of my artistic journey on the island.",
+            "imageQuery": "PHOTO_010",
+            "links": [],
+            "image": "/demo-photos/7794a4d984506b24af78a4dd.jpg",
+            "imageSource": {
+              "provider": "Pixabay",
+              "author": "Pexels",
+              "authorUrl": "https://pixabay.com/users/Pexels-2286921/",
+              "sourceUrl": "https://pixabay.com/photos/art-watercolors-arts-and-crafts-1851483/",
+              "license": "Pixabay Content License"
+            },
+            "visualSubject": "sketchbook",
+            "visualDescription": "A spiral-bound sketchbook on a wooden surface with watercolor paints and brushes.",
+            "visualStatus": "analyzed",
+            "photoReference": "PHOTO_010"
+          },
+          {
+            "id": 3,
+            "kind": "receipt",
+            "title": "Art Supply Receipt",
+            "date": "2036-12-12",
+            "content": "Art Supplies Shop: Brushes (15.00), Paper (12.00), Paints (20.00). Total: 47.00 EUR. Paid by cash.",
+            "meaning": "The cost of maintaining my creative outlet.",
+            "imageQuery": "Art Supply Receipt",
+            "links": []
+          },
+          {
+            "id": 4,
+            "kind": "note",
+            "title": "Eleni's Recipe",
+            "date": "2036-12-08",
+            "content": "Handwritten recipe for local Cretan bread, given to me by Eleni.",
+            "meaning": "A symbol of the friendship and community I found here.",
+            "imageQuery": "Eleni's Recipe",
+            "links": []
+          },
+          {
+            "id": 5,
+            "kind": "postcard",
+            "title": "Harbor View",
+            "date": "2036-12-05",
+            "content": "A vintage-style postcard of the Chania harbor, kept as a souvenir.",
+            "meaning": "A reminder of the place that became my home.",
+            "imageQuery": "Harbor View",
+            "links": []
+          }
+        ],
+        "polaroids": []
+      },
+      "wallet": {
+        "currency": "EUR",
+        "openingBalance": 1500,
+        "otherIncome": 0,
+        "otherExpenses": 0,
+        "income": 200,
+        "expenses": 150,
+        "balance": 1550,
+        "categories": [
+          {
+            "name": "Food",
+            "amount": 80
+          },
+          {
+            "name": "Supplies",
+            "amount": 70
+          }
+        ],
+        "transactions": [
+          {
+            "name": "Market",
+            "category": "Food",
+            "amount": -40,
+            "date": "2036-12-04",
+            "receiptId": null,
+            "id": 1
+          },
+          {
+            "name": "Art Shop",
+            "category": "Supplies",
+            "amount": -47,
+            "date": "2036-12-12",
+            "receiptId": null,
+            "id": 2
+          },
+          {
+            "name": "Cafe",
+            "category": "Food",
+            "amount": -10,
+            "date": "2036-12-15",
+            "receiptId": null,
+            "id": 3
+          },
+          {
+            "name": "Harvest Pay",
+            "category": "Income",
+            "amount": 200,
+            "date": "2036-12-20",
+            "receiptId": null,
+            "id": 4
+          },
+          {
+            "name": "Market",
+            "category": "Food",
+            "amount": -30,
+            "date": "2036-12-28",
+            "receiptId": null,
+            "id": 5
+          },
+          {
+            "name": "Supplies",
+            "category": "Supplies",
+            "amount": -23,
+            "date": "2036-12-29",
+            "receiptId": null,
+            "id": 6
+          }
+        ],
+        "financialSimulation": true
+      },
+      "weather": {
+        "temperature": 15,
+        "high": 18,
+        "low": 10,
+        "condition": "cloudy",
+        "feelsLike": 14,
+        "humidity": 70,
+        "wind": 10,
+        "sunrise": "07:00",
+        "sunset": "17:00",
+        "hourly": [
+          {
+            "time": "08:00",
+            "temperature": 12,
+            "condition": "cloudy"
+          }
+        ]
+      },
+      "archiveTime": "2036-12-31",
+      "dayDate": "December 31, 2036"
+    },
+    "tag": "POSSIBILITY 02",
+    "generated": true,
+    "image": "/demo-photos/5eb2ffbb92c10ae7f8aad6fe.jpg",
+    "imageSource": {
+      "provider": "Pixabay",
+      "author": "Atlantios",
+      "authorUrl": "https://pixabay.com/users/Atlantios-4957810/",
+      "sourceUrl": "https://pixabay.com/photos/village-hills-greece-sky-sun-3317294/",
+      "license": "Pixabay Content License"
+    },
+    "visualSubject": "Mountainous landscape at sunset",
+    "visualDescription": "A sunburst over a mountainous landscape with a small village in the valley.",
+    "visualStatus": "analyzed",
+    "photoReference": "PHOTO_019",
+    "photoFirstVersion": "8.2",
+    "visualReport": {
+      "collected": 19,
+      "attached": 18,
+      "gallery": 8,
+      "physical": 2,
+      "places": 4,
+      "day": 4,
+      "cover": true,
+      "complete": true,
+      "missing": {
+        "gallery": 0,
+        "physical": 0,
+        "places": 0,
+        "day": 0
+      }
+    }
+  }
 ];
 
 export function getHackathonLives() {
-  return JSON.parse(
-    JSON.stringify(HACKATHON_LIVES)
-  );
+  return JSON.parse(JSON.stringify(HACKATHON_LIVES));
 }
