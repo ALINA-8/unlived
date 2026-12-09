@@ -1,91 +1,198 @@
 # UNLIVED
 
-An interactive archive of lives you haven't lived.
+**An interactive archive of lives you haven't lived.**
 
-UNLIVED is an experimental experience for exploring
-possible futures through fictional personal archives.
+Explore who you could become before deciding who you want to be.
 
-Rather than predicting the future or recommending
-a particular decision, it presents imagined lives
-through everyday digital and physical artifacts.
+[Live Demo](https://unlived-eight.vercel.app)
+
+Created for **GenHacks 2026**.
+
+## About
+
+UNLIVED is an AI-powered interactive experience that transforms personal decisions, interests, and aspirations into alternative fictional lives.
+
+The project was inspired by the paradox of choice: having more possibilities does not necessarily make choosing easier.
+
+Instead of predicting the future or recommending a particular decision, UNLIVED allows users to explore how different lifestyles might feel through everyday experiences, personal memories, and self-reflection.
 
 ## Features
 
-- Decision-based and interest-based exploration
-- AI-generated fictional future lives
-- Interactive smartphone archives
-- Photographs, conversations, notes and calendars
-- Fictional financial and everyday-life records
-- Physical keepsakes and future letters
-- Saved fragments and personal reflections
-- Local archive storage
-- Built-in demonstration experience
+- **Decision Mode** — explore alternative paths based on a specific decision.
+- **Explore Mode** — discover possible lifestyles based on personal interests.
+- **Interactive Smartphone** — photographs, conversations, notes, calendar, daily routines, finances, places, and timelines.
+- **Future Package** — personal letters, meaningful objects, receipts, and connected memories.
+- **Fragments** — collect moments that resonate with you.
+- **Reflection** — compare alternative lives according to your own values.
+- **Return to Yourself** — turn discoveries into small real-life experiments.
+- **Personal Library** — save and revisit generated lives.
+- **Built-in Demo** — explore a prepared archive without making live AI requests.
 
-## Technology
+## How It Works
 
-- React and Vite
-- Node.js and Express
-- Google Gemini
-- Multiple photographic search providers
-- Browser local storage
+UNLIVED uses a multi-stage, photo-first generation pipeline.
+
+1. Interpret the user's interests or decision.
+2. Plan independent alternative life paths.
+3. Search multiple photography providers.
+4. Analyze and verify candidate photographs.
+5. Reject unsuitable images and search for replacements.
+6. Generate narratives using selected photographs as context.
+7. Validate archive structure, financial calculations, and artifact connections.
+8. Deliver completed interactive archives progressively.
+
+Different AI models handle different tasks, including planning, visual analysis, and narrative generation.
+
+Fallback mechanisms help handle overloaded models, rate limits, and unavailable services.
 
 ## Architecture
 
+```text
+User Input
+    |
+    v
+Independent Life Planning
+    |
+    v
+Photo Collection and Visual Analysis
+    |
+    v
+Narrative Generation
+    |
+    v
+Archive Validation
+    |
+    v
+Interactive Life Archive
+    |
+    v
+Reflection and Personal Experiments
+```
+
+## Built With
+
 ### Frontend
 
-The frontend handles exploration, archive navigation,
-interactive artifacts, saved fragments and reflection.
+- React
+- JavaScript
+- CSS
+- HTML
+- Vite
+- LocalStorage
 
 ### Backend
 
-The backend handles AI generation, photographic discovery,
-visual inspection, archive validation and progressive
-delivery of generated lives.
+- Node.js
+- Express.js
+- REST APIs
 
-Photographs are collected and inspected before the
-corresponding fictional narratives are generated.
+### Artificial Intelligence
 
-## Local development
+- Google Gemini API
+- Groq API
 
-Install frontend dependencies:
+### Photography Providers
 
-    npm install
+- Pixabay
+- Unsplash
+- Openverse
+- Wikimedia Commons
 
-Install backend dependencies:
+### Deployment
 
-    cd server
-    npm install
+- Vercel — frontend
+- Render — backend
+- GitHub — source code
 
-Configure the required API credentials in server/.env.
-Never commit API credentials to version control.
+## Local Development
 
-Start the backend:
+### Requirements
 
-    cd server
-    node index.js
+- Node.js
+- npm
+- API credentials for the external services
 
-In a separate terminal, start the frontend:
+### 1. Clone the repository
 
-    npm run dev
+```bash
+git clone https://github.com/ALINA-8/unlived.git
+cd unlived
+npm install
+```
 
-Open http://localhost:5173.
+### 2. Configure the backend
 
-## Production build
+```bash
+cd server
+npm install
+```
 
-    npm run build
+Create a `.env` file inside the `server` directory:
 
-## Privacy and limitations
+```env
+GEMINI_API_KEY=your_key
+GROQ_API_KEY=your_key
+PIXABAY_API_KEY=your_key
+UNSPLASH_ACCESS_KEY=your_key
+OPENVERSE_CLIENT_ID=your_client_id
+OPENVERSE_CLIENT_SECRET=your_client_secret
+```
 
-Generated lives are fictional possibilities, not forecasts.
+Never commit real API credentials to GitHub.
 
-External AI and image providers process requests required
-for generation. Personal archives and reflections are
-stored locally in the browser.
+### 3. Start the backend
 
-Photographs retain their original source information.
+From the `server` directory:
 
-API availability, quotas and response times may affect
-generation performance.
+```bash
+node index.js
+```
 
-Public deployment requires secure environment variables,
-appropriate request limits and provider compliance.
+The local backend runs at:
+
+http://localhost:3001
+
+### 4. Start the frontend
+
+Open another terminal and navigate to the project root:
+
+```bash
+npm run dev
+```
+
+Open:
+
+http://localhost:5173
+
+## Privacy and Limitations
+
+UNLIVED generates fictional experiences, not predictions.
+
+Generated conversations, financial information, personal events, and future scenarios should not be interpreted as factual information or professional advice.
+
+Personal archives, fragments, and reflections are stored locally in the browser. Generation requests are processed by the backend and external AI services.
+
+The project uses free-tier services, so generation may be affected by API quotas, service availability, and hosting limitations.
+
+If live generation is temporarily unavailable, the built-in demo can still be explored without making AI requests.
+
+Photographs are sourced from external photography providers. Available attribution and licensing information is included in the application.
+
+## Development
+
+UNLIVED was developed as a solo hackathon project.
+
+The main technical challenges included coordinating multiple APIs, handling model overload, improving photograph relevance, maintaining narrative consistency, and designing an immersive experience without overwhelming the user.
+
+## Future Development
+
+- Faster and more reliable generation.
+- Improved visual analysis.
+- More interconnected personal narratives.
+- Multilingual support.
+- Improved accessibility.
+- Extended reflection and experiment tracking.
+
+---
+
+**The future is not something to predict. It's something to explore.**
